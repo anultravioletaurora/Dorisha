@@ -37,7 +37,7 @@ export default defineConfig({
 				styleOverrides: {
 					borderRadius: '0',
 					codeFontFamily: "'JetBrains Mono Variable', ui-monospace, monospace",
-					frames: { editorActiveTabIndicatorTopColor: 'var(--itasha-red)' },
+					frames: { editorActiveTabIndicatorTopColor: 'var(--itasha-pink)' },
 				},
 			},
 			sidebar: [

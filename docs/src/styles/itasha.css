@@ -1,13 +1,13 @@
 /*
  * Itasha docs theme: a mountain pass at night.
- * Tail-light red and sodium-lamp amber on a blue-black sky (dark), or a daylight run on white (light),
+ * Neon pink and sodium-lamp amber on a blue-black sky (dark), or a daylight run on white (light),
  * with expanded black-italic headings in the style of a racing livery.
  */
 
 :root {
-	--itasha-red: #d7141a;
-	--itasha-red-bright: #ff4a4f; /* red text on black: 6:1 */
-	--itasha-red-deep: #8f0b10;
+	--itasha-pink: #e0157a; /* white text on pink: 4.6:1 */
+	--itasha-pink-bright: #ff5fa8; /* pink text on night: 7:1 */
+	--itasha-pink-deep: #a30c57;
 	--itasha-ink: #0a0a0a;
 	--itasha-night: #080a12;
 	--itasha-asphalt: #1a1d27;
@@ -31,13 +31,13 @@
 	--sl-color-gray-6: #141722;
 	--sl-color-black: var(--itasha-night);
 
-	--sl-color-accent-low: #3d0708;
-	--sl-color-accent: var(--itasha-red);
-	--sl-color-accent-high: var(--itasha-red-bright);
+	--sl-color-accent-low: #3d0722;
+	--sl-color-accent: var(--itasha-pink);
+	--sl-color-accent-high: var(--itasha-pink-bright);
 
 	--sl-color-bg-nav: var(--itasha-night);
 	--sl-color-bg-sidebar: var(--itasha-night);
-	--sl-color-bg-accent: var(--itasha-red);
+	--sl-color-bg-accent: var(--itasha-pink);
 	--sl-color-text-invert: #ffffff;
 }
 
@@ -55,12 +55,12 @@
 	--itasha-asphalt: #e6e7ec;
 	--itasha-amber: #e09a00;
 
-	--sl-color-accent-low: #ffe0e1;
-	--sl-color-accent: var(--itasha-red);
-	--sl-color-accent-high: var(--itasha-red-deep);
+	--sl-color-accent-low: #ffe0ef;
+	--sl-color-accent: var(--itasha-pink);
+	--sl-color-accent-high: var(--itasha-pink-deep);
 
 	--sl-color-bg-sidebar: #ffffff;
-	--sl-color-bg-accent: var(--itasha-red);
+	--sl-color-bg-accent: var(--itasha-pink);
 	--sl-color-text-invert: #ffffff;
 }
 
@@ -76,7 +76,7 @@ header.header {
 	--sl-color-gray-6: #141722;
 	--sl-color-black: var(--itasha-night);
 	--sl-color-text: #c9c9c9;
-	--sl-color-text-accent: var(--itasha-red-bright);
+	--sl-color-text-accent: var(--itasha-pink-bright);
 	--sl-color-hairline: #2e2e2e;
 	--sl-color-hairline-light: #2e2e2e;
 	--sl-color-hairline-shade: #000;
@@ -84,7 +84,7 @@ header.header {
 
 	background: linear-gradient(
 		to top,
-		var(--itasha-red) 0 4px,
+		var(--itasha-pink) 0 4px,
 		#ffffff 4px 6px,
 		var(--itasha-ink) 6px
 	);
@@ -103,7 +103,7 @@ header.header {
 	--sl-color-gray-6: #f0f0f0;
 	--sl-color-black: #ffffff;
 	--sl-color-text: #333333;
-	--sl-color-text-accent: var(--itasha-red);
+	--sl-color-text-accent: var(--itasha-pink);
 	--sl-color-hairline: #f0f0f0;
 	--sl-color-hairline-light: #f0f0f0;
 	--sl-color-hairline-shade: #f0f0f0;
@@ -147,7 +147,7 @@ h1#_top {
 	flex: none;
 	width: 0.9em;
 	height: 0.55em;
-	background: var(--itasha-red);
+	background: var(--itasha-pink);
 	transform: skewX(-20deg);
 }
 
@@ -176,7 +176,7 @@ h1#_top {
 }
 
 .sidebar-content a[aria-current='page'] {
-	background: var(--itasha-red);
+	background: var(--itasha-pink);
 	color: #fff;
 	border-radius: 0;
 	clip-path: polygon(0.4rem 0, 100% 0, calc(100% - 0.4rem) 100%, 0 100%);
@@ -225,8 +225,8 @@ h1#_top {
 	letter-spacing: 0.04em;
 }
 .sl-link-button.primary {
-	background: var(--itasha-red);
-	border-color: var(--itasha-red);
+	background: var(--itasha-pink);
+	border-color: var(--itasha-pink);
 	color: #fff;
 }
 .sl-link-button.secondary {
@@ -235,11 +235,11 @@ h1#_top {
 	color: var(--sl-color-black);
 }
 
-/* Cards: square, with a red stripe along the top. */
+/* Cards: square, with a pink stripe along the top. */
 .card,
 .sl-link-card {
 	border-radius: 0 !important;
-	border-top: 4px solid var(--itasha-red) !important;
+	border-top: 4px solid var(--itasha-pink) !important;
 }
 .card .title {
 	font-family: var(--itasha-font-display);
@@ -249,10 +249,10 @@ h1#_top {
 	text-transform: uppercase;
 }
 .card .icon {
-	color: var(--itasha-red-bright);
+	color: var(--itasha-pink-bright);
 }
 :root[data-theme='light'] .card .icon {
-	color: var(--itasha-red);
+	color: var(--itasha-pink);
 }
 
 /* Pagination at the foot of each page. */
@@ -260,7 +260,7 @@ h1#_top {
 	border-radius: 0;
 }
 .pagination-links a:hover {
-	border-color: var(--itasha-red);
+	border-color: var(--itasha-pink);
 }
 
 /* Planned-feature badge tone. */
@@ -279,7 +279,7 @@ h1#_top {
 	margin-block: 3rem !important;
 	background: repeating-linear-gradient(
 		-70deg,
-		var(--itasha-red) 0 1.25rem,
+		var(--itasha-pink) 0 1.25rem,
 		transparent 1.25rem 2rem
 	);
 	mask-image: linear-gradient(to right, #000 30%, transparent);
@@ -288,6 +288,6 @@ h1#_top {
 /* One colour for every card, instead of Starlight's rotating accents. */
 .card-grid > .card,
 .card {
-	--sl-card-border: var(--itasha-red) !important;
+	--sl-card-border: var(--itasha-pink) !important;
 	--sl-card-bg: var(--sl-color-accent-low) !important;
 }

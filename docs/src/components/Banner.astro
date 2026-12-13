@@ -1,0 +1,37 @@
+---
+// Every page carries a status line until Targa ships. A page can still set its own `banner`.
+const { banner } = Astro.locals.starlightRoute.entry.data
+const content =
+	banner?.content ??
+	'<strong>In design.</strong> Targa isn’t released yet. These pages describe the planned API, which may change.'
+---
+
+<div class="targa-banner" data-pagefind-ignore>
+	<span class="flag" aria-hidden="true"></span>
+	<span set:html={content} />
+</div>
+
+<style>
+	.targa-banner {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.75rem;
+		padding: 0.45rem var(--sl-nav-pad-x);
+		background: var(--targa-red);
+		color: #fff;
+		font-size: var(--sl-text-sm);
+		text-align: center;
+		text-wrap: balance;
+	}
+	.targa-banner :global(a) {
+		color: #fff;
+	}
+	.flag {
+		flex: none;
+		width: 1.6rem;
+		height: 0.7rem;
+		transform: skewX(-20deg);
+		background: repeating-linear-gradient(90deg, #fff 0 0.35rem, transparent 0.35rem 0.55rem);
+	}
+</style>

@@ -1,0 +1,13 @@
+{
+	"$schema": "https://nitro.margelo.com/nitro.schema.json",
+	"environment": "bare",
+	"cxxNamespace": ["targa"],
+	"apple": {
+		"moduleName": "Targa"
+	},
+	"android": {
+		"namespace": ["targa"],
+		"cxxLibName": "Targa"
+	},
+	"ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

@@ -1,0 +1,40 @@
+---
+title: Upstream dependencies
+description: What has to land in NitroUI or Unistyles first.
+sidebar:
+  order: 3
+---
+
+Targa can't ship patches to NitroUI or Unistyles, so these need to land upstream or be worked around inside Targa.
+
+## Renderer and gestures
+
+- Touch location on tap and pan events.
+- Cubic Bézier animation curves.
+- iOS simultaneous recognition, so press feedback can combine with a pan.
+- iOS press recognizers that currently block list scrolling and enclosing pans.
+- Android vertical pans inside a `ScrollView`.
+- Per-edge hit slop.
+- Initial velocity for springs.
+- A root view background.
+
+## Text and fonts
+
+- Unistyles `Text` forwarding `letterSpacing`, `allowFontScaling` and `fontVariant`.
+- Dev font modules without the per-byte array literal.
+
+## Materials
+
+- A blur view for iOS < 26, unless Targa ships its own.
+- Material 3 Expressive on Android: shape-bounded ripples, native elevation, shape morphing and Material You colours.
+- Liquid Glass morphing between surfaces and the glass button styles.
+- A reactive Reduce Transparency setting.
+- Unistyles binding props on third-party native views such as the glass view.
+
+## Adaptive design
+
+- The real window size on iOS.
+- Fold and posture information on both platforms.
+- Hover and pointer events, cursor styles, keyboard shortcuts and a focus system.
+- Adaptive tab bars in `nitro-ui-navigation`.
+- Android configuration changes without losing state.

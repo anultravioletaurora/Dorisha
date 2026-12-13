@@ -1,0 +1,12 @@
+{
+	"name": "targa-workspace",
+	"private": true,
+	"type": "module",
+	"workspaces": ["packages/*"],
+	"scripts": {
+		"test": "bun test --cwd packages/targa",
+		"typecheck": "bun run --cwd packages/targa typecheck",
+		"docs": "bun run --cwd docs dev"
+	},
+	"packageManager": "bun@1.4.2"
+}

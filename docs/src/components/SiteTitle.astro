@@ -1,0 +1,35 @@
+---
+import { logos } from 'virtual:starlight/user-images'
+import config from 'virtual:starlight/user-config'
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute
+---
+
+<a href={siteTitleHref} class="targa-title" translate="no">
+	{config.logo && logos.dark && <img src={logos.dark.src} alt="" width="42" height="24" />}
+	<span>{siteTitle}</span>
+</a>
+
+<style>
+	.targa-title {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		text-decoration: none;
+		color: #fff;
+		white-space: nowrap;
+	}
+	img {
+		height: 1.5rem;
+		width: auto;
+	}
+	span {
+		font-family: var(--targa-font-display);
+		font-stretch: 125%;
+		font-style: italic;
+		font-weight: 900;
+		font-size: 1.45rem;
+		text-transform: uppercase;
+		letter-spacing: 0.02em;
+		line-height: 1;
+	}
+</style>

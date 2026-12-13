@@ -1,0 +1,162 @@
+---
+import { LinkButton } from '@astrojs/starlight/components'
+
+const { data } = Astro.locals.starlightRoute.entry
+const { title = data.title, tagline, actions = [] } = data.hero || {}
+
+const layers = [
+	{ part: 'Engine', name: 'NitroUI', note: 'Native views, layout, navigation, animations, recognizers' },
+	{ part: 'Transmission', name: 'Unistyles', note: 'StyleSheet, themes, breakpoints, variants' },
+	{ part: 'Top', name: 'Targa', note: 'The part you see and touch', active: true },
+]
+---
+
+<div class="targa-hero">
+	<div class="copy">
+		<p class="kicker">For NitroUI apps</p>
+		<h1 id="_top" data-page-title set:html={title} />
+		{tagline && <p class="tagline" set:html={tagline} />}
+		{
+			actions.length > 0 && (
+				<div class="actions">
+					{actions.map(({ link: href, text, variant, icon }) => (
+						<LinkButton {href} {variant} icon={icon}>
+							{text}
+						</LinkButton>
+					))}
+				</div>
+			)
+		}
+	</div>
+
+	<ol class="drivetrain" aria-label="Where Targa sits">
+		{
+			layers.map((l, i) => (
+				<li class:list={{ active: l.active }} style={`--i: ${i}`}>
+					<span class="part">{l.part}</span>
+					<span class="name">{l.name}</span>
+					<span class="note">{l.note}</span>
+				</li>
+			))
+		}
+	</ol>
+</div>
+
+<style>
+	.targa-hero {
+		position: relative;
+		display: grid;
+		gap: 3rem;
+		align-items: center;
+		padding-block: 2rem 3.5rem;
+	}
+	@media (min-width: 64rem) {
+		.targa-hero {
+			grid-template-columns: 1.15fr 1fr;
+			padding-block: 4rem 5rem;
+		}
+	}
+
+	.kicker {
+		display: inline-block;
+		margin: 0 0 1rem;
+		padding: 0.2rem 0.9rem 0.2rem 0.7rem;
+		background: var(--sl-color-white);
+		color: var(--sl-color-black);
+		font-family: var(--targa-font-display);
+		font-stretch: 112%;
+		font-style: italic;
+		font-weight: 800;
+		font-size: var(--sl-text-xs);
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		clip-path: polygon(0.5rem 0, 100% 0, calc(100% - 0.5rem) 100%, 0 100%);
+	}
+
+	h1,
+	h1#_top {
+		margin: 0;
+		font-family: var(--targa-font-display);
+		font-stretch: 125%;
+		font-style: italic;
+		font-weight: 900;
+		font-size: clamp(4rem, 14vw, 9.5rem);
+		line-height: 0.85;
+		letter-spacing: -0.01em;
+		text-transform: uppercase;
+		color: var(--targa-red);
+	}
+
+	.tagline {
+		max-width: 32rem;
+		margin: 1.5rem 0 0;
+		font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+		line-height: 1.45;
+		color: var(--sl-color-gray-2);
+	}
+	.tagline :global(strong) {
+		color: var(--sl-color-white);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1rem;
+		margin-top: 2rem;
+	}
+
+	/* The three-layer stack: engine, transmission, targa. */
+	.drivetrain {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.6rem;
+	}
+	.drivetrain li {
+		display: grid;
+		grid-template-columns: 7.5rem 1fr;
+		grid-template-areas: 'part name' 'part note';
+		column-gap: 1rem;
+		align-items: center;
+		margin: 0;
+		margin-inline-start: calc(var(--i) * 1.25rem);
+		padding: 0.9rem 1.5rem 0.9rem 1.25rem;
+		clip-path: polygon(0.9rem 0, 100% 0, calc(100% - 0.9rem) 100%, 0 100%);
+		background: var(--sl-color-gray-6);
+	}
+	.drivetrain li.active {
+		background: var(--targa-red);
+		color: #fff;
+	}
+	.part {
+		grid-area: part;
+		font-family: var(--targa-font-display);
+		font-stretch: 112%;
+		font-style: italic;
+		font-weight: 700;
+		font-size: var(--sl-text-xs);
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		opacity: 0.75;
+	}
+	.name {
+		grid-area: name;
+		font-family: var(--targa-font-display);
+		font-stretch: 125%;
+		font-style: italic;
+		font-weight: 900;
+		font-size: 1.5rem;
+		text-transform: uppercase;
+		line-height: 1.1;
+	}
+	.note {
+		grid-area: note;
+		font-size: var(--sl-text-sm);
+		opacity: 0.8;
+	}
+	.active .part,
+	.active .note {
+		opacity: 0.95;
+	}
+</style>

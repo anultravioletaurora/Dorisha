@@ -6,7 +6,7 @@ const { title = data.title, tagline, actions = [] } = data.hero || {}
 
 const layers = [
 	{ stage: 'Stage 1', part: 'Engine', name: 'NitroUI', note: 'Native views, layout, navigation, animations, recognizers' },
-	{ stage: 'Stage 2', part: 'Transmission', name: 'Unistyles', note: 'StyleSheet, themes, breakpoints, variants' },
+	{ stage: 'Stage 2', part: 'Body', name: 'Unistyles', note: 'StyleSheet, themes, breakpoints, variants' },
 	{ stage: 'Final stage', part: 'Wrap', name: 'Itasha', note: 'The art everyone sees', active: true },
 ]
 ---
@@ -206,7 +206,7 @@ const layers = [
 		}
 	}
 
-	/* The three-layer stack: engine, transmission, itasha. */
+	/* The three-layer stack: engine, body, wrap. */
 	.drivetrain {
 		position: relative;
 		z-index: 1;

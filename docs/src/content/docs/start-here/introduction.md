@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-NitroUI is the engine. Unistyles is the transmission. Itasha is the art wrapped over it (痛車, a car covered in custom art), the part everyone sees. It's the tooling that ties the two together, shaped like the tools web and cross-platform developers already know, starting with shadcn/ui.
+NitroUI is the engine. Unistyles is the body. Itasha is the art wrapped over it (痛車, a car covered in custom art), the part everyone sees. It's the tooling that ties the two together, shaped like the tools web and cross-platform developers already know, starting with shadcn/ui.
 
 Itasha doesn't replace NitroUI, Unistyles or Uniwind. When one of them can do something, Itasha calls it. See [Built on](../../project/built-on/). Itasha exists for the code every NitroUI app ends up writing for itself: theme plumbing, fonts, icons, native materials, pressables and the basic components.
 

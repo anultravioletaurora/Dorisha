@@ -16,7 +16,7 @@ Each existing project covers one piece: animation, styling or components. Itasha
 | Project | Covers | How Itasha relates |
 | --- | --- | --- |
 | NitroUI | renderer, navigation, layout, glass, animations, recognizers | the engine; Itasha never duplicates it |
-| Unistyles for NitroUI | StyleSheet, themes, breakpoints, variants | the transmission; Itasha configures and builds on it |
+| Unistyles for NitroUI | StyleSheet, themes, breakpoints, variants | the body; Itasha configures it and wraps over it |
 | nitro-motion | Framer Motion-style animation | complementary: use it for animation alongside Itasha |
 | nucss | real CSS on its own layout engine | an alternative to Unistyles; Itasha bets on Unistyles |
 | Uniwind | Tailwind `className` for React Native, from the author of Unistyles | complementary: the intended styling for Itasha's copied components, once it runs on NitroUI |

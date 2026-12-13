@@ -2,7 +2,7 @@
 
 Themes, colours, fonts and native materials for [NitroUI](https://github.com/margelo/nitro-ui) apps, from one config. Built on [Unistyles](https://unistyl.es/v3/other/nitro-ui).
 
-NitroUI is the engine. Unistyles is the transmission. Itasha is the wrap: the art everyone sees. The name comes from 痛車 (itasha), a car covered in custom art.
+NitroUI is the engine. Unistyles is the body. Itasha is the wrap over it: the art everyone sees. The name comes from 痛車 (itasha), a car covered in custom art.
 
 ```sh
 bun add itasha

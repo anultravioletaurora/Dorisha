@@ -7,7 +7,7 @@ sidebar:
 
 Itasha is glue. Almost everything it does sits on someone else's work, and it only exists because these projects do.
 
-## The engine and the transmission
+## The engine and the body
 
 - **NitroUI** renders real native views, handles layout and navigation, and runs native animations and gesture recognizers. Itasha never duplicates what NitroUI ships.
 - **nitro-ui-glass** provides Liquid Glass on iOS 26. Itasha's `Surface` uses it for the glass tier.

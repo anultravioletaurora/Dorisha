@@ -8,7 +8,7 @@ sidebar:
 ## Declare a family once
 
 ```ts
-import { defineFontFamily } from 'targa/config'
+import { defineFontFamily } from 'itasha/config'
 
 const body = defineFontFamily('figtree', {
 	400: { normal: Figtree400, italic: Figtree400Italic },
@@ -28,7 +28,7 @@ fonts: { body: defineFontFamily.fromFolder('assets/fonts/Figtree') }
 
 ## Metrics at build time
 
-`targa/bundler` reads each font's `unitsPerEm`, `hhea` ascent and descent and line gap when you build. Line-box and baseline maths then works for any typeface, instead of constants hand-tuned for one. Text sits where you expect, and icons line up with it.
+`itasha/bundler` reads each font's `unitsPerEm`, `hhea` ascent and descent and line gap when you build. Line-box and baseline maths then works for any typeface, instead of constants hand-tuned for one. Text sits where you expect, and icons line up with it.
 
 ## Switching at runtime
 
@@ -36,4 +36,4 @@ Users can change the font in settings. `useFont(weight, italic)` returns the cur
 
 ## Known gap
 
-Dev builds currently register fonts through a large per-byte array literal. Targa needs this fixed in NitroUI, or ships the bundler fix itself. See [Upstream dependencies](../../project/upstream/).
+Dev builds currently register fonts through a large per-byte array literal. Itasha needs this fixed in NitroUI, or ships the bundler fix itself. See [Upstream dependencies](../../project/upstream/).

@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "classes": {
+    "ItashaSystem": {
+      "android": {
+        "implementation": {
+          "className": "HybridItashaSystem"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridItashaSystem"
+        },
+        "language": "swift"
+      }
+    }
+  }
+}

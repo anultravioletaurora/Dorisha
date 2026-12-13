@@ -1,11 +1,11 @@
-name: Targa
+name: Itasha
 
 on:
   push:
     branches: [main]
-    paths: ['packages/**', 'package.json', 'bun.lock', '.github/workflows/targa.yml']
+    paths: ['packages/**', 'package.json', 'bun.lock', '.github/workflows/itasha.yml']
   pull_request:
-    paths: ['packages/**', 'package.json', 'bun.lock', '.github/workflows/targa.yml']
+    paths: ['packages/**', 'package.json', 'bun.lock', '.github/workflows/itasha.yml']
 
 jobs:
   test:
@@ -19,7 +19,7 @@ jobs:
       - name: Typecheck (source, tests and type-level tests)
         run: bun run typecheck
       - name: Test with coverage
-        run: bun test --cwd packages/targa --coverage
+        run: bun test --cwd packages/itasha --coverage
       - name: Package contents
-        working-directory: packages/targa
+        working-directory: packages/itasha
         run: npm publish --dry-run

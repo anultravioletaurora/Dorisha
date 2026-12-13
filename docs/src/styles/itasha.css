@@ -1,0 +1,293 @@
+/*
+ * Itasha docs theme: a mountain pass at night.
+ * Tail-light red and sodium-lamp amber on a blue-black sky (dark), or a daylight run on white (light),
+ * with expanded black-italic headings in the style of a racing livery.
+ */
+
+:root {
+	--itasha-red: #d7141a;
+	--itasha-red-bright: #ff4a4f; /* red text on black: 6:1 */
+	--itasha-red-deep: #8f0b10;
+	--itasha-ink: #0a0a0a;
+	--itasha-night: #080a12;
+	--itasha-asphalt: #1a1d27;
+	--itasha-amber: #ffb81c;
+	--itasha-font-display: 'Saira Variable', 'Arial Narrow', system-ui, sans-serif;
+
+	--sl-font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--sl-font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+	--sl-nav-height: 4rem;
+	--sl-content-width: 48rem;
+}
+
+/* Dark: black page. */
+:root {
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #ececec;
+	--sl-color-gray-2: #c9c9c9;
+	--sl-color-gray-3: #8f8f8f;
+	--sl-color-gray-4: #5c5c5c;
+	--sl-color-gray-5: #2a2d38;
+	--sl-color-gray-6: #141722;
+	--sl-color-black: var(--itasha-night);
+
+	--sl-color-accent-low: #3d0708;
+	--sl-color-accent: var(--itasha-red);
+	--sl-color-accent-high: var(--itasha-red-bright);
+
+	--sl-color-bg-nav: var(--itasha-night);
+	--sl-color-bg-sidebar: var(--itasha-night);
+	--sl-color-bg-accent: var(--itasha-red);
+	--sl-color-text-invert: #ffffff;
+}
+
+/* Light: white page. */
+:root[data-theme='light'] {
+	--sl-color-white: var(--itasha-ink);
+	--sl-color-gray-1: #1c1c1c;
+	--sl-color-gray-2: #333333;
+	--sl-color-gray-3: #555555;
+	--sl-color-gray-4: #8a8a8a;
+	--sl-color-gray-5: #d4d4d4;
+	--sl-color-gray-6: #f0f0f0;
+	--sl-color-gray-7: #f7f7f7;
+	--sl-color-black: #ffffff;
+	--itasha-asphalt: #e6e7ec;
+	--itasha-amber: #e09a00;
+
+	--sl-color-accent-low: #ffe0e1;
+	--sl-color-accent: var(--itasha-red);
+	--sl-color-accent-high: var(--itasha-red-deep);
+
+	--sl-color-bg-sidebar: #ffffff;
+	--sl-color-bg-accent: var(--itasha-red);
+	--sl-color-text-invert: #ffffff;
+}
+
+/* ── The roof: the header stays black in both modes, with a white pinstripe and a red stripe. ── */
+
+header.header {
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #ececec;
+	--sl-color-gray-2: #c9c9c9;
+	--sl-color-gray-3: #8f8f8f;
+	--sl-color-gray-4: #5c5c5c;
+	--sl-color-gray-5: #2a2d38;
+	--sl-color-gray-6: #141722;
+	--sl-color-black: var(--itasha-night);
+	--sl-color-text: #c9c9c9;
+	--sl-color-text-accent: var(--itasha-red-bright);
+	--sl-color-hairline: #2e2e2e;
+	--sl-color-hairline-light: #2e2e2e;
+	--sl-color-hairline-shade: #000;
+	--sl-color-bg-nav: var(--itasha-ink);
+
+	background: linear-gradient(
+		to top,
+		var(--itasha-red) 0 4px,
+		#ffffff 4px 6px,
+		var(--itasha-ink) 6px
+	);
+	border-bottom: 0;
+	color: #fff;
+}
+
+/* The search dialog lives inside the header; give it back the page's own colours in light mode. */
+:root[data-theme='light'] header.header dialog {
+	--sl-color-white: var(--itasha-ink);
+	--sl-color-gray-1: #1c1c1c;
+	--sl-color-gray-2: #333333;
+	--sl-color-gray-3: #555555;
+	--sl-color-gray-4: #8a8a8a;
+	--sl-color-gray-5: #d4d4d4;
+	--sl-color-gray-6: #f0f0f0;
+	--sl-color-black: #ffffff;
+	--sl-color-text: #333333;
+	--sl-color-text-accent: var(--itasha-red);
+	--sl-color-hairline: #f0f0f0;
+	--sl-color-hairline-light: #f0f0f0;
+	--sl-color-hairline-shade: #f0f0f0;
+	--sl-color-bg-nav: #f7f7f7;
+}
+
+header.header site-search > button {
+	border-radius: 0;
+	clip-path: polygon(0.5rem 0, 100% 0, calc(100% - 0.5rem) 100%, 0 100%);
+	padding-inline: 1rem;
+}
+
+/* ── Headings ── */
+
+.sl-markdown-content :is(h1, h2, h3, h4),
+h1#_top {
+	font-family: var(--itasha-font-display);
+	font-style: italic;
+	color: var(--sl-color-white);
+}
+
+h1#_top {
+	font-stretch: 125%;
+	font-weight: 900;
+	text-transform: uppercase;
+	letter-spacing: 0;
+	line-height: 1;
+}
+
+.sl-markdown-content h2 {
+	font-stretch: 115%;
+	font-weight: 850;
+	text-transform: uppercase;
+	letter-spacing: 0.01em;
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+}
+.sl-markdown-content h2::before {
+	content: '';
+	flex: none;
+	width: 0.9em;
+	height: 0.55em;
+	background: var(--itasha-red);
+	transform: skewX(-20deg);
+}
+
+.sl-markdown-content h3 {
+	font-stretch: 110%;
+	font-weight: 750;
+}
+
+.sl-markdown-content h4 {
+	font-stretch: 105%;
+	font-weight: 700;
+}
+
+/* ── Sidebar ── */
+
+.sidebar-content .large,
+.sidebar-content summary .group-label {
+	font-family: var(--itasha-font-display);
+	font-stretch: 115%;
+	font-style: italic;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-white);
+}
+
+.sidebar-content a[aria-current='page'] {
+	background: var(--itasha-red);
+	color: #fff;
+	border-radius: 0;
+	clip-path: polygon(0.4rem 0, 100% 0, calc(100% - 0.4rem) 100%, 0 100%);
+}
+
+/* ── Content details ── */
+
+.sl-markdown-content a:not(:where(.not-content *)) {
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+}
+
+.sl-markdown-content :not(pre) > code {
+	border-radius: 0;
+}
+
+.sl-markdown-content table {
+	border-collapse: collapse;
+}
+.sl-markdown-content th {
+	background: var(--sl-color-white);
+	color: var(--sl-color-black);
+	font-family: var(--itasha-font-display);
+	font-stretch: 110%;
+	font-style: italic;
+	font-weight: 750;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	font-size: var(--sl-text-xs);
+}
+
+.starlight-aside {
+	border-radius: 0;
+}
+
+/* Buttons: slanted like a livery panel. */
+.sl-link-button {
+	border-radius: 0;
+	clip-path: polygon(0.7rem 0, 100% 0, calc(100% - 0.7rem) 100%, 0 100%);
+	padding-inline: 1.75rem;
+	font-family: var(--itasha-font-display);
+	font-stretch: 112%;
+	font-style: italic;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+.sl-link-button.primary {
+	background: var(--itasha-red);
+	border-color: var(--itasha-red);
+	color: #fff;
+}
+.sl-link-button.secondary {
+	background: var(--sl-color-white);
+	border-color: var(--sl-color-white);
+	color: var(--sl-color-black);
+}
+
+/* Cards: square, with a red stripe along the top. */
+.card,
+.sl-link-card {
+	border-radius: 0 !important;
+	border-top: 4px solid var(--itasha-red) !important;
+}
+.card .title {
+	font-family: var(--itasha-font-display);
+	font-stretch: 112%;
+	font-style: italic;
+	font-weight: 800;
+	text-transform: uppercase;
+}
+.card .icon {
+	color: var(--itasha-red-bright);
+}
+:root[data-theme='light'] .card .icon {
+	color: var(--itasha-red);
+}
+
+/* Pagination at the foot of each page. */
+.pagination-links a {
+	border-radius: 0;
+}
+.pagination-links a:hover {
+	border-color: var(--itasha-red);
+}
+
+/* Planned-feature badge tone. */
+.sl-badge.caution {
+	border-radius: 0;
+}
+
+/* Splash page: let the hero run wider. */
+[data-has-hero] .content-panel:first-of-type .sl-container {
+	max-width: 76rem;
+}
+
+/* Speed stripes divider for the home page. */
+.speed-stripes {
+	height: 1.25rem;
+	margin-block: 3rem !important;
+	background: repeating-linear-gradient(
+		-70deg,
+		var(--itasha-red) 0 1.25rem,
+		transparent 1.25rem 2rem
+	);
+	mask-image: linear-gradient(to right, #000 30%, transparent);
+}
+
+/* One colour for every card, instead of Starlight's rotating accents. */
+.card-grid > .card,
+.card {
+	--sl-card-border: var(--itasha-red) !important;
+	--sl-card-bg: var(--sl-color-accent-low) !important;
+}

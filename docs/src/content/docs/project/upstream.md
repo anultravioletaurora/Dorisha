@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-Targa can't ship patches to NitroUI or Unistyles, so these need to land upstream or be worked around inside Targa.
+Itasha can't ship patches to NitroUI or Unistyles, so these need to land upstream or be worked around inside Itasha.
 
 ## Renderer and gestures
 
@@ -25,7 +25,7 @@ Targa can't ship patches to NitroUI or Unistyles, so these need to land upstream
 
 ## Materials
 
-- A blur view for iOS < 26, unless Targa ships its own.
+- A blur view for iOS < 26, unless Itasha ships its own.
 - Material 3 Expressive on Android: shape-bounded ripples, native elevation, shape morphing and Material You colours.
 - Liquid Glass morphing between surfaces and the glass button styles.
 - A reactive Reduce Transparency setting.

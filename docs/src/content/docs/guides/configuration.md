@@ -1,14 +1,14 @@
 ---
 title: Configuration and theming
-description: Themes, shadcn-style tokens and the single defineTarga config.
+description: Themes, shadcn-style tokens and the single defineItasha config.
 sidebar:
   order: 1
 ---
 
-`defineTarga` is the single source of truth for your theme. It configures [Unistyles](../../project/built-on/) for you, generates its typings, and, once Uniwind runs on NitroUI, the matching Tailwind theme too. Nothing about Unistyles is hidden: you still write `StyleSheet.create`, and you can skip `defineTarga` and configure Unistyles yourself.
+`defineItasha` is the single source of truth for your theme. It configures [Unistyles](../../project/built-on/) for you, generates its typings, and, once Uniwind runs on NitroUI, the matching Tailwind theme too. Nothing about Unistyles is hidden: you still write `StyleSheet.create`, and you can skip `defineItasha` and configure Unistyles yourself.
 
-```ts title="src/targa.ts"
-export default defineTarga({
+```ts title="src/itasha.ts"
+export default defineItasha({
 	palettes: { haze: hazePalette, ocean: oceanPalette },
 	modes: ['light', 'dark', 'oled'],
 	radius: 10,
@@ -20,7 +20,7 @@ export default defineTarga({
 
 ## Colour tokens
 
-Targa uses shadcn/ui's token names, so a shadcn theme feels familiar, and you can paste one in:
+Itasha uses shadcn/ui's token names, so a shadcn theme feels familiar, and you can paste one in:
 
 | Token | Used for |
 | --- | --- |
@@ -48,7 +48,7 @@ const haze = definePalette({
 })
 ```
 
-Two palettes and three modes give six typed themes (`haze_light`, `haze_dark`, …). You declare the palettes; Targa builds the matrix.
+Two palettes and three modes give six typed themes (`haze_light`, `haze_dark`, …). You declare the palettes; Itasha builds the matrix.
 
 ## Other tokens
 
@@ -56,7 +56,7 @@ Two palettes and three modes give six typed themes (`haze_light`, `haze_dark`, �
 
 ## Choosing a theme
 
-A theme comes from the system, a fixed choice, or the user's settings. The settings source plugs in, so Targa doesn't depend on any particular store:
+A theme comes from the system, a fixed choice, or the user's settings. The settings source plugs in, so Itasha doesn't depend on any particular store:
 
 ```ts
 settings: {
@@ -69,4 +69,4 @@ settings: {
 
 ## The provider
 
-`<TargaProvider>` wraps `registerApp` and sets the root view's background from the theme, so a dark app doesn't flash white on a cold start.
+`<ItashaProvider>` wraps `registerApp` and sets the root view's background from the theme, so a dark app doesn't flash white on a cold start.

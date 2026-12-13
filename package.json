@@ -1,11 +1,11 @@
 {
-	"name": "targa-workspace",
+	"name": "itasha-workspace",
 	"private": true,
 	"type": "module",
 	"workspaces": ["packages/*"],
 	"scripts": {
-		"test": "bun test --cwd packages/targa",
-		"typecheck": "bun run --cwd packages/targa typecheck",
+		"test": "bun test --cwd packages/itasha",
+		"typecheck": "bun run --cwd packages/itasha typecheck",
 		"docs": "bun run --cwd docs dev"
 	},
 	"packageManager": "bun@1.4.2"

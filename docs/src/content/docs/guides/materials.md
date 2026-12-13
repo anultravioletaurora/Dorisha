@@ -11,8 +11,8 @@ Each platform gets its own native design system, and the **newest** one: Liquid 
 
 ## Declaring materials
 
-```ts title="src/targa.ts"
-defineTarga({
+```ts title="src/itasha.ts"
+defineItasha({
 	materials: (theme) => ({
 		chrome: {
 			glass: { effect: 'regular', tint: theme.primary, tintAlpha: 0.8 },
@@ -62,7 +62,7 @@ A missing tier falls through to the next one, and every material must define `so
 
 ## Glass, translated to Material 3
 
-If a material defines `glass` but not `material`, Targa derives the Material 3 tier from it, so the two stay in step:
+If a material defines `glass` but not `material`, Itasha derives the Material 3 tier from it, so the two stay in step:
 
 | Glass | Material 3 |
 | --- | --- |
@@ -84,4 +84,4 @@ If a material defines `glass` but not `material`, Targa derives the Material 3 t
 
 ## Components with a material prop
 
-The registry's `Card`, `SheetContent` and toolbar components take `material`, and `Button variant='glass'` draws Liquid Glass on iOS and a filled tonal button on Android. Because the components are yours, adding a material to one of your own is a one-line change: wrap it in `<Surface>`. Toasts from [nitro-ui-toasts](https://anultravioletaurora.github.io/nitro-ui-toasts/) take the same material names through the Targa adapter. Native tab bars and headers from `nitro-ui-navigation` keep each platform's own look; Targa only passes them colours.
+The registry's `Card`, `SheetContent` and toolbar components take `material`, and `Button variant='glass'` draws Liquid Glass on iOS and a filled tonal button on Android. Because the components are yours, adding a material to one of your own is a one-line change: wrap it in `<Surface>`. Toasts from [nitro-ui-toasts](https://anultravioletaurora.github.io/nitro-ui-toasts/) take the same material names through the Itasha adapter. Native tab bars and headers from `nitro-ui-navigation` keep each platform's own look; Itasha only passes them colours.

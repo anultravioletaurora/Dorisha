@@ -1,23 +1,23 @@
 ---
 title: Quick start
-description: What a NitroUI app writes to use Targa.
+description: What a NitroUI app writes to use Itasha.
 sidebar:
   order: 2
 ---
 
 :::caution[Planned]
-Targa isn't on npm yet. This page shows the intended setup.
+Itasha isn't on npm yet. This page shows the intended setup.
 :::
 
 ## Set up
 
 ```sh
-bunx targa init
+bunx itasha init
 ```
 
-`init` installs Targa, adds its bundler plugin next to `unistyles/bundler` in `app.json`, writes a starter `src/targa.ts`, and asks which styling you want for components: Uniwind (`className`) or Unistyles (`StyleSheet`).
+`init` installs Itasha, adds its bundler plugin next to `unistyles/bundler` in `app.json`, writes a starter `src/itasha.ts`, and asks which styling you want for components: Uniwind (`className`) or Unistyles (`StyleSheet`).
 
-Targa is a NitroUI library with `nitro-ui` and `unistyles` as peer dependencies. The bundler plugin turns font folders into font families, reads font metrics, extracts the icon glyphs you use and generates the typings.
+Itasha is a NitroUI library with `nitro-ui` and `unistyles` as peer dependencies. The bundler plugin turns font folders into font families, reads font metrics, extracts the icon glyphs you use and generates the typings.
 
 Icons come from [nitro-ui-vector-icons](https://anultravioletaurora.github.io/nitro-ui-vector-icons/). Add the packs you want:
 
@@ -27,11 +27,11 @@ bun add @nitro-ui-vector-icons/material-design-icons
 
 ## Your config
 
-```ts title="src/targa.ts"
-import { defineTarga, defineFontFamily } from 'targa/config'
+```ts title="src/itasha.ts"
+import { defineItasha, defineFontFamily } from 'itasha/config'
 import MaterialDesignIcons from '@nitro-ui-vector-icons/material-design-icons'
 
-export default defineTarga({
+export default defineItasha({
 	palettes: { haze: hazePalette },
 	modes: ['light', 'dark'],
 	radius: 10,
@@ -45,20 +45,20 @@ Palettes use [shadcn's token names](../../guides/configuration/#colour-tokens): 
 ## Wrap the app
 
 ```tsx title="src/index.tsx"
-import { TargaProvider } from 'targa/theme'
-import targa from './targa'
+import { ItashaProvider } from 'itasha/theme'
+import itasha from './itasha'
 
 registerApp(() => (
-	<TargaProvider config={targa}>
+	<ItashaProvider config={itasha}>
 		<App />
-	</TargaProvider>
+	</ItashaProvider>
 ))
 ```
 
 ## Add components
 
 ```sh
-bunx targa add button card
+bunx itasha add button card
 ```
 
 The source lands in `src/components/ui/`. It's yours to edit.
@@ -66,7 +66,7 @@ The source lands in `src/components/ui/`. It's yours to edit.
 ## Build a screen
 
 ```tsx title="src/screens/now-playing.tsx"
-import { Text } from 'targa'
+import { Text } from 'itasha'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { toast } from 'nitro-ui-toasts'

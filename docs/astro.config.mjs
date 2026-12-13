@@ -2,30 +2,30 @@
 import { defineConfig } from 'astro/config'
 import starlight from '@astrojs/starlight'
 
-// GitHub Pages serves the site from https://anultravioletaurora.github.io/Targa/
+// GitHub Pages serves the site from https://anultravioletaurora.github.io/Itasha/
 export default defineConfig({
 	site: 'https://anultravioletaurora.github.io',
-	base: '/Targa',
+	base: '/Itasha',
 	trailingSlash: 'always',
 	integrations: [
 		starlight({
-			title: 'Targa',
+			title: 'Itasha',
 			description:
 				'The layer between NitroUI and your app: themes, fonts, icons, materials, components and native toasts from one config.',
 			logo: { src: './src/assets/mark.svg', alt: '' },
 			favicon: '/favicon.svg',
 			social: [
-				{ icon: 'github', label: 'GitHub', href: 'https://github.com/anultravioletaurora/Targa' },
+				{ icon: 'github', label: 'GitHub', href: 'https://github.com/anultravioletaurora/Itasha' },
 			],
 			editLink: {
-				baseUrl: 'https://github.com/anultravioletaurora/Targa/edit/main/docs/',
+				baseUrl: 'https://github.com/anultravioletaurora/Itasha/edit/main/docs/',
 			},
 			customCss: [
 				'@fontsource-variable/saira/wdth-italic.css',
 				'@fontsource-variable/saira/wdth.css',
 				'@fontsource-variable/inter',
 				'@fontsource-variable/jetbrains-mono',
-				'./src/styles/targa.css',
+				'./src/styles/itasha.css',
 			],
 			components: {
 				Banner: './src/components/Banner.astro',
@@ -37,7 +37,7 @@ export default defineConfig({
 				styleOverrides: {
 					borderRadius: '0',
 					codeFontFamily: "'JetBrains Mono Variable', ui-monospace, monospace",
-					frames: { editorActiveTabIndicatorTopColor: 'var(--targa-red)' },
+					frames: { editorActiveTabIndicatorTopColor: 'var(--itasha-red)' },
 				},
 			},
 			sidebar: [

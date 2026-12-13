@@ -11,7 +11,14 @@
 		"directory": "packages/targa"
 	},
 	"homepage": "https://anultravioletaurora.github.io/Targa/",
-	"keywords": ["nitro-ui", "unistyles", "theme", "fonts", "liquid-glass", "design-system"],
+	"keywords": [
+		"nitro-ui",
+		"unistyles",
+		"theme",
+		"fonts",
+		"liquid-glass",
+		"design-system"
+	],
 	"exports": {
 		".": "./src/index.ts",
 		"./config": "./src/config.ts",
@@ -28,13 +35,22 @@
 	"imports": {
 		"#nitro/*": "./nitrogen/generated/shared/javascript/*.cjs"
 	},
-	"files": ["src", "Package.swift", "ios", "android", "nitrogen/generated", "nitro.json", "README.md", "LICENSE"],
+	"files": [
+		"src",
+		"Package.swift",
+		"ios",
+		"android",
+		"nitrogen/generated",
+		"nitro.json",
+		"README.md",
+		"LICENSE"
+	],
 	"publishConfig": {
 		"access": "public"
 	},
 	"scripts": {
 		"test": "bun test",
-		"typecheck": "tsc --noEmit"
+		"typecheck": "tsc --noEmit && tsc -p __tests__/types"
 	},
 	"dependencies": {
 		"nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8"
@@ -49,11 +65,13 @@
 	"devDependencies": {
 		"@types/bun": "^1.4.5",
 		"@types/react": "19.3.0",
+		"@types/react-test-renderer": "^19.3.1",
 		"nitro-ui-cli": "0.6.1",
 		"nitro-ui-core": "0.6.1",
 		"nitro-ui-glass": "0.6.1",
 		"nitro-ui-renderer": "0.6.1",
 		"react": "19.3.0",
+		"react-test-renderer": "19.3.0",
 		"typescript": "7.0.2",
 		"unistyles": "0.1.0"
 	}

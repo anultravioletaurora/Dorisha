@@ -102,12 +102,16 @@ updatePalette('haze', (theme) => ({ ...theme, primary: '#ff066f' }))
 
 ## Tests
 
-Preload `targa/testing` in `bunfig.toml`. It loads `?targa-metrics` imports and stands in for the native module:
+Preload `targa/testing` in `bunfig.toml`. It loads `?targa-metrics` imports and stands in for the native module, as a @3x display with Reduce Transparency off:
 
 ```toml
 [test]
 preload = ["targa/testing"]
 ```
+
+`setReduceTransparency(true)` from `targa/testing` turns the simulated setting on, as a user would in Settings.
+
+Targa's own suite covers font parsing, the bundler and Bun plugins, theme resolution, the provider and every hook (rendered with React), materials on glass and solid devices, and the registered types (`bun run typecheck` compiles type-level tests). `bun test --coverage` enforces 95% line coverage.
 
 For types of `?targa-metrics` imports, add `/// <reference types="targa/env" />` to a declaration file.
 

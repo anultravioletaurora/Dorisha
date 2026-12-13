@@ -19,7 +19,11 @@ mock.module(new URL('./native.ts', import.meta.url).pathname, () => ({
 	},
 }))
 
-/** Turns the simulated Reduce Transparency setting on or off, as a user would in Settings. */
+/**
+ * Turns the simulated Reduce Transparency setting on or off, as a user would in Settings.
+ *
+ * @param enabled Whether Reduce Transparency is on.
+ */
 export function setReduceTransparency(enabled: boolean): void {
 	reduceTransparency = enabled
 	for (const listener of listeners) listener(enabled)

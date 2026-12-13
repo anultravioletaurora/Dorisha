@@ -25,13 +25,21 @@ import {
 import { setActiveFontMetrics } from '../fonts/active'
 import { DEFAULT_FONT_METRICS } from '../fonts/metrics'
 
+/** Everything `DorishaProvider` has resolved from the user's settings. */
 export interface DorishaState {
+	/** The config in use. */
 	config: RegisteredDorisha
+	/** The theme in use, such as `'haze_dark'`. */
 	name: ThemeName
+	/** The theme's values. */
 	theme: ThemeValues
+	/** The palette in use. */
 	palette: PaletteKey
+	/** The display mode in use, with `'system'` resolved. */
 	mode: DisplayMode
+	/** The appearance setting as the user chose it, which may be `'system'`. */
 	appearance: Appearance<DisplayMode>
+	/** The font family in use. */
 	font: FontFamilyName
 }
 
@@ -71,6 +79,16 @@ function useSettings(config: Dorisha): Required<DorishaSettings> {
  *
  * Styles from `StyleSheet.create` switch natively without rendering again. Components that read `useTheme()` render
  * again when the theme changes.
+ *
+ * @param props.config Your config. Defaults to the one `defineDorisha` last created.
+ * @param props.children Your app, which reads the theme through Dorisha's hooks.
+ *
+ * @example
+ * ```tsx
+ * <DorishaProvider config={dorisha}>
+ *   <App />
+ * </DorishaProvider>
+ * ```
  */
 export function DorishaProvider({ config, children }: { config?: RegisteredDorisha; children?: ReactNode }) {
 	const dorisha = (config ?? getDorisha()) as unknown as Dorisha
@@ -125,17 +143,30 @@ function useDorisha(): DorishaState {
 
 /** The current theme's values. The component renders again when the theme changes. */
 export const useTheme = (): ThemeValues => useDorisha().theme
+/** The name of the theme in use, such as `'haze_dark'`. */
 export const useThemeName = (): ThemeName => useDorisha().name
+/** The palette in use, such as `'haze'`. */
 export const usePalette = (): PaletteKey => useDorisha().palette
 /** The display mode in use: `'system'` already resolved to light or dark. */
 export const useDisplayMode = (): DisplayMode => useDorisha().mode
+/** The appearance setting as the user chose it: a display mode, or `'system'`. For the mode in use, see `useDisplayMode`. */
 export const useAppearance = (): Appearance<DisplayMode> => useDorisha().appearance
+/** The font family in use. */
 export const useFontFamily = (): FontFamilyName => useDorisha().font
+/**
+ * Everything `DorishaProvider` has resolved, in one object. Outside a provider, the config's initial settings.
+ * Prefer the narrower hooks, such as `useTheme`, where one is enough.
+ */
 export const useDorishaState = useDorisha
 
 /**
  * Changes a theme's values at runtime, for colours your app works out as it runs, such as a custom accent.
  * Styles update natively, and `useTheme()` readers render again.
+ *
+ * @param name The theme to change, such as `'haze_dark'`.
+ * @param updater Takes the theme's current values and returns its new ones.
+ *
+ * @example updateTheme('haze_dark', (theme) => ({ ...theme, primary: accent }))
  */
 export function updateTheme<Name extends ThemeName>(
 	name: Name,
@@ -150,7 +181,12 @@ export function updateTheme<Name extends ThemeName>(
 	for (const listener of themeListeners) listener()
 }
 
-/** `updateTheme` for every mode of one palette. */
+/**
+ * `updateTheme` for every mode of one palette.
+ *
+ * @param palette The palette whose themes to change.
+ * @param updater Called once per mode with that mode's current values.
+ */
 export function updatePalette(
 	palette: PaletteKey,
 	updater: (theme: ThemeValues, mode: DisplayMode) => ThemeValues,
@@ -161,7 +197,11 @@ export function updatePalette(
 	}
 }
 
-/** Styles for any theme key, which switch natively with the theme. */
+/**
+ * Styles for any theme key, which switch natively with the theme.
+ *
+ * @example <View style={themed.background('primary')} />
+ */
 export const themed = StyleSheet.create((theme) => {
 	const values = theme as unknown as Record<string, string>
 	return {

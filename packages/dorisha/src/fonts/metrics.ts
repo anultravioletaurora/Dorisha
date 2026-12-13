@@ -4,10 +4,15 @@
  * `lineHeight` is `ascent + descent + lineGap`: the line the platform lays one line of text in.
  */
 export interface FontMetrics {
+	/** Font units per em, from the `head` table. */
 	unitsPerEm: number
+	/** How far glyphs reach above the baseline. */
 	ascent: number
+	/** How far glyphs reach below the baseline, as a positive number. */
 	descent: number
+	/** Extra space the font asks for between lines. */
 	lineGap: number
+	/** The height of one line: `ascent + descent + lineGap`. */
 	lineHeight: number
 }
 
@@ -46,6 +51,9 @@ function tableOffsets(view: DataView): Map<string, number> {
  *
  * Apple's CoreText and Android's Minikin lay text out from `hhea`. When a font sets `USE_TYPO_METRICS`, or leaves
  * `hhea` empty, the `OS/2` typographic metrics are used instead.
+ *
+ * @param bytes The font file. For a collection (`.ttc`), its first font is read.
+ * @throws When the bytes aren't a TrueType or OpenType font.
  */
 export function readFontMetrics(bytes: Uint8Array): FontMetrics {
 	const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)

@@ -20,6 +20,8 @@ type LoadContext = { addWatchFile?(id: string): void }
  *
  * It reads a font's metrics when you build: `import metrics from './Figtree-Regular.otf?dorisha-metrics'`
  * gives `{ unitsPerEm, ascent, descent, lineGap, lineHeight }`, and nothing of the font file.
+ *
+ * @param _context The bundler's plugin context. Unused.
  */
 export default function dorishaBundlerPlugin(_context?: unknown) {
 	return {

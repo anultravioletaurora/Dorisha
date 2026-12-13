@@ -19,16 +19,25 @@ export function useReduceTransparency(): boolean {
 	return useSyncExternalStore(subscribeReduceTransparency, readReduceTransparency)
 }
 
+/** Props for `LiquidGlassView` that draw a material as glass. */
 export interface GlassProps {
+	/** The Liquid Glass variant. */
 	effect: LiquidGlassEffect
+	/** Whether the glass reacts to touches. */
 	interactive: boolean
+	/** The tint, already at the material's tint alpha. */
 	tintColor?: PackedColor
 }
 
+/**
+ * How a material draws on this device: `glass` with props for `LiquidGlassView`, or `solid` with a style for a plain
+ * view.
+ */
 export type ResolvedMaterial =
 	| { kind: 'glass'; props: GlassProps; style?: undefined }
 	| { kind: 'solid'; props?: undefined; style: StyleProp }
 
+/** Changes to how a material draws in one place. */
 export interface MaterialOptions {
 	/** A theme colour that replaces the material's glass tint and solid background. */
 	tint?: ThemeKey
@@ -38,12 +47,25 @@ const surfaceStyles = StyleSheet.create((theme) => ({
 	solid: (name: MaterialName) => getDorisha().materials(theme as never)[name]?.solid as never,
 }))
 
+/** The device a material is resolved for. */
 export interface MaterialEnvironment {
+	/** Whether the device can draw Liquid Glass: iOS 26 and later. */
 	glassSupported: boolean
+	/** Whether iOS's Reduce Transparency is on. */
 	reduceTransparency: boolean
 }
 
-/** `useMaterial` without hooks: how `name` draws with `theme` on a device like `environment`. */
+/**
+ * `useMaterial` without hooks: how `name` draws with `theme` on a device like `environment`. Useful in tests.
+ *
+ * @param config The config whose materials to read.
+ * @param theme The theme's values.
+ * @param name The material to resolve.
+ * @param options Changes for this one surface, such as a `tint`.
+ * @param environment The device to resolve for.
+ *
+ * @throws When the config has no material called `name`.
+ */
 export function resolveMaterial(
 	config: Dorisha,
 	theme: Record<string, unknown>,
@@ -85,6 +107,15 @@ export function resolveMaterial(
 /**
  * How a material draws on this device: Liquid Glass where it's supported, otherwise its `solid` style.
  * For components that branch themselves; most can use `<Surface>`.
+ *
+ * @param name The material to resolve.
+ * @param options Changes for this one surface, such as a `tint`.
+ *
+ * @example
+ * ```tsx
+ * const accent = useMaterial('accent')
+ * const shadow = accent.kind === 'solid' ? { boxShadow } : undefined
+ * ```
  */
 export function useMaterial(name: MaterialName, options: MaterialOptions = {}): ResolvedMaterial {
 	const { config, theme } = useDorishaState()
@@ -97,14 +128,23 @@ export function useMaterial(name: MaterialName, options: MaterialOptions = {}): 
 
 const GlassView = createUnistylesComponent(LiquidGlassView, 'View')
 
+/** A view's props, plus the material to draw it in. */
 export type SurfaceProps = Omit<ComponentProps<typeof View>, 'style' | 'children'> & {
+	/** The material to draw in. */
 	material: MaterialName
+	/** A theme colour that replaces the material's glass tint and solid background. */
 	tint?: ThemeKey
+	/** Styles on top of the material's own. */
 	style?: StyleProp
+	/** Views drawn on the surface. */
 	children?: ReactNode
 }
 
-/** A view drawn in one of your theme's materials: Liquid Glass on iOS 26 and later, its solid style elsewhere. */
+/**
+ * A view drawn in one of your theme's materials: Liquid Glass on iOS 26 and later, its solid style elsewhere.
+ *
+ * @example <Surface material="accent" tint="danger" layout={{ padding: 12 }} />
+ */
 export function Surface({ material, tint, style, children, ...props }: SurfaceProps) {
 	const resolved = useMaterial(material, { tint })
 	if (resolved.kind === 'glass') {

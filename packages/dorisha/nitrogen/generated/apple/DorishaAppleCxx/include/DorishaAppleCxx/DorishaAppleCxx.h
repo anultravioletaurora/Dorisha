@@ -9,6 +9,8 @@
 
 // Forward declaration of `HybridDorishaSystemSpec_cxx` to properly resolve imports.
 namespace Dorisha { class HybridDorishaSystemSpec_cxx; }
+// Forward declaration of `AccessibilitySettings` to properly resolve imports.
+namespace Dorisha { class AccessibilitySettings; }
 #include <NitroModules/Callback.hpp>
 #include <NitroModules/Result.hpp>
 #include <NitroModules/HybridObject.hpp>
@@ -29,9 +31,10 @@ namespace margelo::nitro::dorisha::swift_bridge {
   // Distinct specializations prevent duplicate Swift metadata across module headers.
   struct ResultTag {};
   using Result_void = Result<void, margelo::nitro::dorisha::swift_bridge::ResultTag>;
-  using Callback_void_bool = Callback<void(bool)>;
-  Result<void, margelo::nitro::dorisha::swift_bridge::ResultTag> callSync_Callback_void_bool(const Callback_void_bool& callback, bool param0) noexcept;
-  Callback_void_bool create_Callback_void_bool(std::function<Result<void, margelo::nitro::dorisha::swift_bridge::ResultTag>(bool param0)> closure);
+  using Callback_void___Dorisha__AccessibilitySettings = Callback<void(const ::Dorisha::AccessibilitySettings&)>;
+  Result<void, margelo::nitro::dorisha::swift_bridge::ResultTag> callSync_Callback_void___Dorisha__AccessibilitySettings(const Callback_void___Dorisha__AccessibilitySettings& callback, const void* NON_NULL param0) noexcept;
+  Promise<void> callAsync_Callback_void___Dorisha__AccessibilitySettings(const Callback_void___Dorisha__AccessibilitySettings& callback, const void* NON_NULL param0);
+  void callAndForget_Callback_void___Dorisha__AccessibilitySettings(const Callback_void___Dorisha__AccessibilitySettings& callback, const void* NON_NULL param0);
+  Callback_void___Dorisha__AccessibilitySettings create_Callback_void___Dorisha__AccessibilitySettings(std::function<Result<void, margelo::nitro::dorisha::swift_bridge::ResultTag>(const void* NON_NULL param0)> closure);
   using Result_double = Result<double, margelo::nitro::dorisha::swift_bridge::ResultTag>;
-  using Result_bool = Result<bool, margelo::nitro::dorisha::swift_bridge::ResultTag>;
 } // namespace margelo::nitro::dorisha::swift_bridge

@@ -59,8 +59,8 @@ namespace margelo::nitro::dorisha {
     // Methods
     // Static methods
     static double getDisplayScale();
-    static bool isReduceTransparencyEnabled();
-    static void setOnReduceTransparencyChange(const Callback<void(bool)>& listener);
+    static ::Dorisha::AccessibilitySettings getAccessibilitySettings();
+    static void setOnAccessibilitySettingsChange(const Callback<void(const ::Dorisha::AccessibilitySettings&)>& listener);
 
   protected:
     const std::shared_ptr<const HybridClass>& getHybridClass() override {

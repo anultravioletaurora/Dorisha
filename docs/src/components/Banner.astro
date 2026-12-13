@@ -1,9 +1,9 @@
 ---
-// Every page carries a status line until Dorisha ships. A page can still set its own `banner`.
+// Every page carries a status line. A page can still set its own `banner`.
 const { banner } = Astro.locals.starlightRoute.entry.data
 const content =
 	banner?.content ??
-	'<strong>In design.</strong> Dorisha isn’t released yet. These pages describe the planned API, which may change.'
+	'<strong>Early days.</strong> Themes, fonts, materials and accessibility are on npm. Pages for the rest describe the planned API, which may change.'
 ---
 
 <div class="dorisha-banner" data-pagefind-ignore>

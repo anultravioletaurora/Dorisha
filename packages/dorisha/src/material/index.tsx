@@ -1,23 +1,12 @@
-import { useSyncExternalStore, type ComponentProps, type ReactNode } from 'react'
+import type { ComponentProps, ReactNode } from 'react'
 import { isLiquidGlassSupported, LiquidGlassView, type LiquidGlassEffect } from 'nitro-ui-glass'
 import { createUnistylesComponent, StyleSheet, View, type StyleProp } from 'unistyles'
 import { glassTint, type PackedColor } from '../color'
 import { getDorisha, type MaterialName, type Dorisha, type ThemeKey } from '../config'
-import { isReduceTransparencyEnabled, onReduceTransparencyChange } from '../native'
+import { useReduceTransparency } from '../accessibility'
 import { themed, useDorishaState } from '../theme'
 
-let reduceTransparency: boolean | undefined
-const readReduceTransparency = () => (reduceTransparency ??= isReduceTransparencyEnabled())
-const subscribeReduceTransparency = (listener: () => void) =>
-	onReduceTransparencyChange((enabled) => {
-		reduceTransparency = enabled
-		listener()
-	})
-
-/** Whether iOS's Reduce Transparency is on. Always `false` on Android. */
-export function useReduceTransparency(): boolean {
-	return useSyncExternalStore(subscribeReduceTransparency, readReduceTransparency)
-}
+export { useReduceTransparency }
 
 /** Props for `LiquidGlassView` that draw a material as glass. */
 export interface GlassProps {

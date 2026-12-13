@@ -1,7 +1,7 @@
 {
 	"name": "dorisha",
-	"version": "0.1.1",
-	"description": "Themes, colours, fonts and native materials for NitroUI apps, from one config. Built on Unistyles.",
+	"version": "0.2.0",
+	"description": "Themes, colours, fonts, native materials and accessibility for NitroUI apps, from one config. Built on Unistyles.",
 	"license": "MIT",
 	"author": "Violet Caulfield",
 	"type": "module",
@@ -22,6 +22,7 @@
 	"exports": {
 		".": "./src/index.ts",
 		"./config": "./src/config.ts",
+		"./accessibility": "./src/accessibility.ts",
 		"./theme": "./src/theme/index.tsx",
 		"./fonts": "./src/fonts/index.ts",
 		"./material": "./src/material/index.tsx",

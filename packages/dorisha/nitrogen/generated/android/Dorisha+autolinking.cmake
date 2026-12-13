@@ -13,7 +13,8 @@ target_include_directories(Dorisha PRIVATE
 )
 target_sources(Dorisha PRIVATE
   "${CMAKE_CURRENT_LIST_DIR}/DorishaOnLoad.cpp"
-  "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JCallback_void_bool.cpp"
+  "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JAccessibilitySettings.cpp"
+  "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JCallback_void_AccessibilitySettings.cpp"
   "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JHybridDorishaSystemSpec.cpp"
   "${CMAKE_CURRENT_LIST_DIR}/../shared/c++/DorishaCxxModule.cpp"
 )

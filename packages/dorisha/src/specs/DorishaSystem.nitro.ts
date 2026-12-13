@@ -1,4 +1,5 @@
 import { Android, iOS, type HybridObject } from 'nitro-core'
+import type { AccessibilitySettings } from './AccessibilitySettings'
 
 export * from '#nitro/DorishaSystem'
 
@@ -8,8 +9,8 @@ export * from '#nitro/DorishaSystem'
 export declare class DorishaSystem extends HybridObject {
 	/** Device pixels per point. */
 	static getDisplayScale(): number
-	/** iOS's Reduce Transparency setting. Always `false` on Android, which has no such setting. */
-	static isReduceTransparencyEnabled(): boolean
-	/** Sets the one listener called when Reduce Transparency is turned on or off. */
-	static setOnReduceTransparencyChange(listener: (enabled: boolean) => void): void
+	/** The system accessibility settings, as they are now. */
+	static getAccessibilitySettings(): AccessibilitySettings
+	/** Sets the one listener called with every setting whenever any of them changes. */
+	static setOnAccessibilitySettingsChange(listener: (settings: AccessibilitySettings) => void): void
 }

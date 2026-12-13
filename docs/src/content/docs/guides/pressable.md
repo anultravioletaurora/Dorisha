@@ -2,7 +2,7 @@
 title: Pressable
 description: Pressables with React Native responder semantics, press styles and haptics.
 sidebar:
-  order: 6
+  order: 7
 ---
 
 ## usePressable

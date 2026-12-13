@@ -8,7 +8,8 @@
 #include <Dorisha/private/JHybridDorishaSystemSpec.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
-#include <Dorisha/private/JCallback_void_bool.hpp>
+#include <Dorisha/private/JAccessibilitySettings.hpp>
+#include <Dorisha/private/JCallback_void_AccessibilitySettings.hpp>
 #include <NitroModules/JNIConverter+Callback.hpp>
 
 namespace margelo::nitro::dorisha {
@@ -21,22 +22,22 @@ namespace margelo::nitro::dorisha {
     return __result;
   }
 
-  jboolean JHybridDorishaSystemSpec::isReduceTransparencyEnabled() {
-    static const auto __method = JHybridDorishaSystemSpec::JavaPart::javaClassStatic()->getStaticMethod<jboolean()>("isReduceTransparencyEnabled_cxx");
+  jni::local_ref<JAccessibilitySettings> JHybridDorishaSystemSpec::getAccessibilitySettings() {
+    static const auto __method = JHybridDorishaSystemSpec::JavaPart::javaClassStatic()->getStaticMethod<jni::local_ref<JAccessibilitySettings>()>("getAccessibilitySettings_cxx");
     auto __result = __method(JHybridDorishaSystemSpec::JavaPart::javaClassStatic());
     return __result;
   }
 
-  void JHybridDorishaSystemSpec::setOnReduceTransparencyChange(const jni::local_ref<JCallback<margelo::nitro::dorisha::JCallback_void_bool::JavaPart>>& listener) {
-    static const auto __method = JHybridDorishaSystemSpec::JavaPart::javaClassStatic()->getStaticMethod<void(jni::alias_ref<JCallback<margelo::nitro::dorisha::JCallback_void_bool::JavaPart>> /* listener */)>("setOnReduceTransparencyChange_cxx");
+  void JHybridDorishaSystemSpec::setOnAccessibilitySettingsChange(const jni::local_ref<JCallback<margelo::nitro::dorisha::JCallback_void_AccessibilitySettings::JavaPart>>& listener) {
+    static const auto __method = JHybridDorishaSystemSpec::JavaPart::javaClassStatic()->getStaticMethod<void(jni::alias_ref<JCallback<margelo::nitro::dorisha::JCallback_void_AccessibilitySettings::JavaPart>> /* listener */)>("setOnAccessibilitySettingsChange_cxx");
     __method(JHybridDorishaSystemSpec::JavaPart::javaClassStatic(), listener);
   }
 
   const std::shared_ptr<const HybridClass>& JHybridDorishaSystemSpec::Class::get() {
     static const auto hybridClass = HybridClass::create<Class>([](HybridClass& clazz) {
       clazz.registerStaticHybridMethod("getDisplayScale", &JHybridDorishaSystemSpec::getDisplayScale);
-      clazz.registerStaticHybridMethod("isReduceTransparencyEnabled", &JHybridDorishaSystemSpec::isReduceTransparencyEnabled);
-      clazz.registerStaticHybridMethod("setOnReduceTransparencyChange", &JHybridDorishaSystemSpec::setOnReduceTransparencyChange);
+      clazz.registerStaticHybridMethod("getAccessibilitySettings", &JHybridDorishaSystemSpec::getAccessibilitySettings);
+      clazz.registerStaticHybridMethod("setOnAccessibilitySettingsChange", &JHybridDorishaSystemSpec::setOnAccessibilitySettingsChange);
     });
     return hybridClass;
   }

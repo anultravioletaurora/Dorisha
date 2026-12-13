@@ -18,6 +18,11 @@ Dorisha can't ship patches to NitroUI or Unistyles, so these need to land upstre
 - Initial velocity for springs.
 - A root view background.
 
+## Accessibility
+
+- `accessible`, `accessibilityLabel`, `accessibilityHint` and `accessibilityRole` on every view, so screen readers can name and describe controls.
+- Accessibility actions and live regions.
+
 ## Text and fonts
 
 - Unistyles `Text` forwarding `letterSpacing`, `allowFontScaling` and `fontVariant`.

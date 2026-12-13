@@ -1,19 +1,17 @@
 ---
 title: Roadmap
-description: How the code moves from Re-Jellify into Dorisha.
+description: What Dorisha has shipped, and what comes next.
 sidebar:
   order: 2
 ---
 
-Dorisha is extracted from Re-Jellify rather than written from scratch.
+Dorisha grows in slices. Each one ships on npm before the next starts.
 
-1. **Inventory.** Tag each file in Re-Jellify's theme, fonts, icons, pressable and shared components as a *primitive* (library), a *registry component*, or *Jellify-only*.
-2. **Upstream the patches** listed in [Upstream dependencies](../upstream/), as NitroUI issues and pull requests.
-3. **Carve out inside Re-Jellify first.** Move the generic code into a workspace package and point Re-Jellify at it. The parity harness proves nothing changed.
-4. **Config pass.** Replace the hard-coded constants with `defineDorisha` options and move the palette to shadcn's token names.
-5. **Bundler plugin.** Font folders, font metrics, icon extraction and typings.
-6. **Registry and CLI.** Turn the generic components (button, card, sheet, slider, switch, …) into registry items with `init`, `add` and `diff`. Re-Jellify adds them back with `dorisha add` and keeps its parity tweaks in its own copies.
-7. **Uniwind flavour**, once Uniwind runs on NitroUI.
-8. **Publish**, then bring it into the next app.
+1. **Themes, fonts and materials.** Shipped in 0.1: `defineDorisha`, palettes and modes, font families with build-time metrics, and Liquid Glass with solid fallbacks.
+2. **Accessibility.** Every system accessibility setting, live: Bold Text, Increase Contrast, Reduce Motion, Reduce Transparency, screen readers and text size. Fonts and themes follow them on their own, and `checkContrast` tests your palettes against WCAG.
+3. **Upstream the patches** listed in [Upstream dependencies](../upstream/), as NitroUI issues and pull requests.
+4. **Bundler plugin.** Font folders, icon extraction and typings, on top of today's font metrics.
+5. **Registry and CLI.** The generic components (button, card, sheet, slider, …) as registry items with `init`, `add` and `diff`. Apps that need to match an older design keep their tweaks in their own copies.
+6. **Uniwind flavour**, once Uniwind runs on NitroUI.
 
-Re-Jellify keeps its own animation and gesture code, and its JavaScript toasts. Dorisha only takes the internal pieces its components need. Native toasts start fresh in nitro-ui-toasts.
+Animation, gestures and toasts stay out of Dorisha. Its components use a small internal motion layer, and native toasts live in nitro-ui-toasts.

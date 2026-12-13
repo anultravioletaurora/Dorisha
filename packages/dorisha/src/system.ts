@@ -1,11 +1,13 @@
+import type { AccessibilitySettings } from './specs/AccessibilitySettings'
+
 /** What Dorisha needs from the platform: the native module, or a stand-in in tests. */
 export interface SystemSpec {
 	/** Device pixels per point. */
 	getDisplayScale(): number
-	/** iOS's Reduce Transparency setting. */
-	isReduceTransparencyEnabled(): boolean
-	/** Sets the one listener called when Reduce Transparency is turned on or off. */
-	setOnReduceTransparencyChange(listener: (enabled: boolean) => void): void
+	/** The system accessibility settings, as they are now. */
+	getAccessibilitySettings(): AccessibilitySettings
+	/** Sets the one listener called with every setting whenever any of them changes. */
+	setOnAccessibilitySettingsChange(listener: (settings: AccessibilitySettings) => void): void
 }
 
 /**
@@ -15,8 +17,30 @@ export interface SystemSpec {
  */
 export function createSystem(spec: SystemSpec) {
 	let displayScale: number | undefined
-	const listeners = new Set<(enabled: boolean) => void>()
+	let settings: AccessibilitySettings | undefined
+	const listeners = new Set<(settings: AccessibilitySettings) => void>()
 	let observing = false
+
+	const getAccessibilitySettings = (): AccessibilitySettings => {
+		// Once observing, the listener keeps this current. Until then, read the platform each time.
+		if (observing && settings !== undefined) return settings
+		return (settings = spec.getAccessibilitySettings())
+	}
+
+	const onAccessibilitySettingsChange = (listener: (settings: AccessibilitySettings) => void): (() => void) => {
+		listeners.add(listener)
+		if (!observing) {
+			observing = true
+			settings = spec.getAccessibilitySettings()
+			spec.setOnAccessibilitySettingsChange((next) => {
+				settings = next
+				for (const l of listeners) l(next)
+			})
+		}
+		return () => {
+			listeners.delete(listener)
+		}
+	}
 
 	return {
 		/** Device pixels per point, read once. */
@@ -25,21 +49,23 @@ export function createSystem(spec: SystemSpec) {
 			return displayScale
 		},
 
+		/** The system accessibility settings. The same object until one of them changes. */
+		getAccessibilitySettings,
+
+		/** Calls `listener` with every setting whenever any of them changes. Returns an unsubscribe function. */
+		onAccessibilitySettingsChange,
+
 		/** iOS's Reduce Transparency setting. Always `false` on Android. */
-		isReduceTransparencyEnabled: (): boolean => spec.isReduceTransparencyEnabled(),
+		isReduceTransparencyEnabled: (): boolean => getAccessibilitySettings().reduceTransparency,
 
 		/** Calls `listener` when Reduce Transparency is turned on or off. Returns an unsubscribe function. */
 		onReduceTransparencyChange(listener: (enabled: boolean) => void): () => void {
-			listeners.add(listener)
-			if (!observing) {
-				observing = true
-				spec.setOnReduceTransparencyChange((enabled) => {
-					for (const l of listeners) l(enabled)
-				})
-			}
-			return () => {
-				listeners.delete(listener)
-			}
+			let last = getAccessibilitySettings().reduceTransparency
+			return onAccessibilitySettingsChange((next) => {
+				if (next.reduceTransparency === last) return
+				last = next.reduceTransparency
+				listener(last)
+			})
 		},
 	}
 }

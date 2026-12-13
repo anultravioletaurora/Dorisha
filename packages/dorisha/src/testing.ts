@@ -1,23 +1,62 @@
 import { mock } from 'bun:test'
 import './bun'
+import type { AccessibilitySettings } from './specs/AccessibilitySettings'
 
-let reduceTransparency = false
-const listeners = new Set<(enabled: boolean) => void>()
+/** The settings a device has before a test changes them: everything off, default text size. */
+export const DEFAULT_ACCESSIBILITY_SETTINGS: AccessibilitySettings = Object.freeze({
+	reduceTransparency: false,
+	reduceMotion: false,
+	boldText: false,
+	increaseContrast: false,
+	screenReader: false,
+	fontScale: 1,
+})
+
+let settings: AccessibilitySettings = DEFAULT_ACCESSIBILITY_SETTINGS
+const listeners = new Set<(settings: AccessibilitySettings) => void>()
 
 /**
  * Preload this in `bun test` (bunfig.toml `[test] preload`). It loads font metrics like the bundler does and
- * replaces Dorisha's native module: a @3x display with Reduce Transparency off.
+ * replaces Dorisha's native module: a @3x display with every accessibility setting off.
  */
 mock.module(new URL('./native.ts', import.meta.url).pathname, () => ({
 	getDisplayScale: () => 3,
-	isReduceTransparencyEnabled: () => reduceTransparency,
-	onReduceTransparencyChange: (listener: (enabled: boolean) => void) => {
+	getAccessibilitySettings: () => settings,
+	onAccessibilitySettingsChange: (listener: (settings: AccessibilitySettings) => void) => {
 		listeners.add(listener)
 		return () => {
 			listeners.delete(listener)
 		}
 	},
+	isReduceTransparencyEnabled: () => settings.reduceTransparency,
+	onReduceTransparencyChange: (listener: (enabled: boolean) => void) => {
+		let last = settings.reduceTransparency
+		const each = (next: AccessibilitySettings) => {
+			if (next.reduceTransparency === last) return
+			last = next.reduceTransparency
+			listener(last)
+		}
+		listeners.add(each)
+		return () => {
+			listeners.delete(each)
+		}
+	},
 }))
+
+/**
+ * Changes simulated accessibility settings, as a user would in Settings. Settings you leave out keep their value.
+ *
+ * @param changes The settings to change, such as `{ boldText: true }`.
+ */
+export function setAccessibilitySettings(changes: Partial<AccessibilitySettings>): void {
+	settings = { ...settings, ...changes }
+	for (const listener of listeners) listener(settings)
+}
+
+/** Puts every simulated accessibility setting back to its default. Call it after tests that change them. */
+export function resetAccessibilitySettings(): void {
+	setAccessibilitySettings(DEFAULT_ACCESSIBILITY_SETTINGS)
+}
 
 /**
  * Turns the simulated Reduce Transparency setting on or off, as a user would in Settings.
@@ -25,6 +64,5 @@ mock.module(new URL('./native.ts', import.meta.url).pathname, () => ({
  * @param enabled Whether Reduce Transparency is on.
  */
 export function setReduceTransparency(enabled: boolean): void {
-	reduceTransparency = enabled
-	for (const listener of listeners) listener(enabled)
+	setAccessibilitySettings({ reduceTransparency: enabled })
 }

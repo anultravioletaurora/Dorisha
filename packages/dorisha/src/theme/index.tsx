@@ -22,6 +22,7 @@ import {
 	type ThemeName,
 	type ThemeValues,
 } from '../config'
+import { useIncreaseContrast } from '../accessibility'
 import { setActiveFontMetrics } from '../fonts/active'
 import { DEFAULT_FONT_METRICS } from '../fonts/metrics'
 
@@ -31,8 +32,10 @@ export interface DorishaState {
 	config: RegisteredDorisha
 	/** The theme in use, such as `'haze_dark'`. */
 	name: ThemeName
-	/** The theme's values. */
+	/** The theme's values: its high-contrast copy while `contrast` is `true`. */
 	theme: ThemeValues
+	/** Whether the high-contrast copy of the theme is showing, because the user turned on Increase Contrast. */
+	contrast: boolean
 	/** The palette in use. */
 	palette: PaletteKey
 	/** The display mode in use, with `'system'` resolved. */
@@ -95,31 +98,35 @@ export function DorishaProvider({ config, children }: { config?: RegisteredDoris
 	const { palette, appearance, font } = useSettings(dorisha)
 	const systemScheme = useColorScheme()
 	const version = useSyncExternalStore(subscribeThemes, getThemeVersion)
+	const increaseContrast = useIncreaseContrast()
 
 	const mode = dorisha.resolveDisplayMode(appearance, systemScheme)
 	const name = dorisha.themeName(palette, mode)
+	const applied = dorisha.appliedThemeName(name, increaseContrast)
+	const contrast = applied !== name
 	const family = dorisha.fonts.families[font] ?? dorisha.fonts.families[dorisha.fonts.default]
 
 	// Set during render, so text laid out below this provider measures with the font it draws in.
 	setActiveFontMetrics(family?.metrics ?? DEFAULT_FONT_METRICS)
 
 	useLayoutEffect(() => {
-		UnistylesRuntime.setTheme(name as never)
-	}, [name])
+		UnistylesRuntime.setTheme(applied as never)
+	}, [applied])
 
 	const value = useMemo(
 		() =>
 			({
 				config: dorisha,
 				name,
-				theme: dorisha.themes[name],
+				theme: contrast ? dorisha.contrastThemes[name] : dorisha.themes[name],
+				contrast,
 				palette,
 				mode,
 				appearance,
 				font,
 			}) as unknown as DorishaState,
 		// version: a new object after updateTheme, so readers see the new values.
-		[dorisha, name, palette, mode, appearance, font, version],
+		[dorisha, name, contrast, palette, mode, appearance, font, version],
 	)
 
 	return <DorishaContext.Provider value={value}>{children}</DorishaContext.Provider>
@@ -134,6 +141,7 @@ function useDorisha(): DorishaState {
 		config,
 		name,
 		theme: config.themes[name],
+		contrast: false,
 		palette: config.initial.palette,
 		mode: config.resolveDisplayMode(config.initial.appearance, 'dark'),
 		appearance: config.initial.appearance,
@@ -177,6 +185,11 @@ export function updateTheme<Name extends ThemeName>(
 	const next = updater(themes[name]!)
 	themes[name] = next
 	UnistylesRuntime.updateTheme(name as never, () => next as never)
+	config.rebuildContrastTheme(name)
+	const contrast = config.contrastThemes[name]
+	if (contrast !== undefined) {
+		UnistylesRuntime.updateTheme(config.appliedThemeName(name, true) as never, () => contrast as never)
+	}
 	themeVersion++
 	for (const listener of themeListeners) listener()
 }

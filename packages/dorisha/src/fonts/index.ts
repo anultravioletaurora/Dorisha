@@ -1,7 +1,8 @@
 import type { FontAsset } from 'nitro-ui-renderer'
 import { getDorisha, type FontFamilyName, type Dorisha } from '../config'
+import { useBoldText } from '../accessibility'
 import { useFontFamily } from '../theme'
-import { getFontFace, type FontFamily } from './family'
+import { boldTextWeight, getFontFace, type FontFamily } from './family'
 import { DEFAULT_FONT_METRICS, type FontMetrics } from './metrics'
 
 export * from './family'
@@ -19,17 +20,27 @@ function familyOf(config: Dorisha, name: string): FontFamily | undefined {
  * @param family A family name. One the config lacks falls back to its default family.
  * @param weight Any numeric weight. Defaults to the config's `defaultWeight`.
  * @param italic Whether to use the italic face.
+ * @param boldText Whether Bold Text is on. With the config's `boldText: 'system'`, picks a face 200 heavier.
  *
  * @returns `undefined` only when the config has no font families.
  */
-export function getFont(family: FontFamilyName, weight?: number, italic?: boolean): FontAsset | undefined {
+export function getFont(
+	family: FontFamilyName,
+	weight?: number,
+	italic?: boolean,
+	boldText = false,
+): FontAsset | undefined {
 	const config = getDorisha()
 	const resolved = familyOf(config, family)
-	return resolved && getFontFace(resolved, weight ?? config.fonts.defaultWeight, italic)
+	if (resolved === undefined) return undefined
+	const requested = weight ?? config.fonts.defaultWeight
+	const bolder = boldText && config.fonts.boldText === 'system'
+	return getFontFace(resolved, bolder ? boldTextWeight(requested) : requested, italic)
 }
 
 /**
- * A face of the font family in use. Text using it renders again when the user picks another family.
+ * A face of the font family in use. Text using it renders again when the user picks another family, or turns
+ * Bold Text on or off: with the config's `boldText: 'system'`, Bold Text picks a face 200 heavier.
  *
  * @param weight Any numeric weight. Defaults to the config's `defaultWeight`.
  * @param italic Whether to use the italic face.
@@ -37,7 +48,7 @@ export function getFont(family: FontFamilyName, weight?: number, italic?: boolea
  * @example <Text font={useFont(600)}>Now playing</Text>
  */
 export function useFont(weight?: number, italic?: boolean): FontAsset | undefined {
-	return getFont(useFontFamily(), weight, italic)
+	return getFont(useFontFamily(), weight, italic, useBoldText())
 }
 
 /** The metrics of the font family in use. */

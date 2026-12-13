@@ -11,17 +11,15 @@ Dorisha doesn't replace NitroUI, Unistyles or Uniwind. When one of them can do s
 
 ## Why
 
-Re-Jellify had to build all of this before it could port a single screen, and the next app would need the same pieces. Copying them across means fixing every bug twice. Here's what Re-Jellify carries today that has nothing to do with Jellify:
+NitroUI was in need of a design system, so I built one. Every NitroUI app ends up writing the same pieces before it can build a single screen of its own, and copying them from app to app means fixing every bug twice:
 
-| Area | Size in Re-Jellify |
-| --- | --- |
-| Theme plumbing | ~450 lines across seven files |
-| Fonts | 28 imports, a weight table and hand-tuned line-box maths, ~200 lines |
-| Glass | the same `LiquidGlassView`-or-fallback branch, repeated in every surface |
-| Icons | ~170 lines plus a 7,450-line glyph map, now replaced by [nitro-ui-vector-icons](https://anultravioletaurora.github.io/nitro-ui-vector-icons/) except for the theming |
-| Pressable | responder semantics, press feedback and keyboard dismissal, ~280 lines |
-| Components | sheet, slider, button, text, switch, checkbox, radio, input and spinner, ~1,200 lines |
-| Native modules | haptics, reduced motion, status bar, insets, vector graphics, spinner, device info |
+- **Theme plumbing:** palettes, light and dark modes, switching themes natively, and the user's choice of each.
+- **Fonts:** every weight's face, and line-box maths so text sits where the font's metrics say.
+- **Materials:** Liquid Glass where the OS has it, and a solid fallback everywhere else.
+- **Accessibility:** following the user's Bold Text, Increase Contrast, Reduce Motion, Reduce Transparency and text size settings, and checking colour contrast.
+- **Icons**, themed. [nitro-ui-vector-icons](https://anultravioletaurora.github.io/nitro-ui-vector-icons/) draws the glyphs.
+- **Pressables:** responder semantics, press feedback and keyboard dismissal.
+- **Components:** sheet, slider, button, text, checkbox, radio, input and spinner.
 
 ## Goals
 
@@ -41,8 +39,8 @@ Re-Jellify had to build all of this before it could port a single screen, and th
 - **An optimising compiler.** The Unistyles bundler plugin already compiles views.
 - **Toasts, widgets and Live Activities.** These are their own libraries, [nitro-ui-toasts](https://anultravioletaurora.github.io/nitro-ui-toasts/) and [nitro-ui-widgets](https://anultravioletaurora.github.io/nitro-ui-widgets/), so apps that don't need them don't link their native code. Each takes your Dorisha theme in one line.
 - **A component kit you can't change.** Components are source you own, not a dependency you configure.
-- **App-specific quirks.** Parity with an older design (Re-Jellify's Tamagui line heights, say) lives in that app's own copies of the components.
+- **App-specific quirks.** Matching an older design pixel for pixel lives in that app's own copies of the components.
 
 ## Status
 
-Dorisha 0.1.0 is on npm (`bun add dorisha`) with the first slice: themes, colour palettes, fonts with build-time metrics, and Liquid Glass materials with solid fallbacks. Its [README](https://github.com/anultravioletaurora/Dorisha/tree/main/packages/dorisha) has the API as shipped. Icons, pressables, components, the registry and the CLI are still in design: those pages describe the planned API, and the [roadmap](../../project/roadmap/) covers how the code moves out of Re-Jellify.
+Dorisha is on npm (`bun add dorisha`) with the first slice: themes, colour palettes, fonts with build-time metrics, Liquid Glass materials with solid fallbacks, and the system accessibility settings. Its [README](https://github.com/anultravioletaurora/Dorisha/tree/main/packages/dorisha) has the API as shipped. Icons, pressables, components, the registry and the CLI are still in design: those pages describe the planned API, and the [roadmap](../../project/roadmap/) covers what comes next.

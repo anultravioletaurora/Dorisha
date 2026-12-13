@@ -68,6 +68,12 @@ export interface Material {
  */
 export type ReduceTransparencyPolicy = 'system' | 'solid'
 
+/**
+ * `'system'` picks a heavier weight, 200 up, when the user turns on Bold Text, as system fonts do.
+ * `'ignore'` keeps the weights you ask for.
+ */
+export type BoldTextPolicy = 'system' | 'ignore'
+
 type PaletteName<P> = keyof P & string
 type ModeName<P> = { [K in keyof P]: keyof P[K] & string }[keyof P]
 type PaletteValues<P> = { [K in keyof P]: P[K][keyof P[K]] }[keyof P]
@@ -93,11 +99,22 @@ export interface DorishaInput<
 		default: keyof Families & string
 		/** The weight `useFont()` uses when none is given. Defaults to 400. */
 		defaultWeight?: FontWeight
+		/** What `useFont()` does when the user turns on Bold Text. Defaults to `'system'`. */
+		boldText?: BoldTextPolicy
 	}
 	/** The roles surfaces play, such as `accent` or `backdrop`, worked out from each theme's values. */
 	materials?: (theme: PaletteValues<Palettes> & Derived) => Record<Materials, Material>
 	/** What glass does when Reduce Transparency is on. Defaults to `'system'`. */
 	reduceTransparency?: ReduceTransparencyPolicy
+	/**
+	 * Changes to a theme for users who turn on Increase Contrast (iOS) or high contrast text (Android), such as
+	 * darker text and stronger borders. Dorisha builds a high-contrast copy of every theme with them and switches to
+	 * it natively while the setting is on. Without this, themes stay the same.
+	 */
+	increaseContrast?: (
+		theme: PaletteValues<Palettes> & Derived,
+		context: { palette: PaletteName<Palettes>; mode: ModeName<Palettes> },
+	) => Partial<PaletteValues<Palettes> & Derived>
 	/** Used until settings say otherwise, and when there is no settings source. */
 	initial?: Partial<DorishaSettings<PaletteName<Palettes>, ModeName<Palettes>, keyof Families & string>>
 	/** Your store of the user's choices. Without one, Dorisha keeps to `initial`. */
@@ -144,11 +161,32 @@ export interface Dorisha<T extends DorishaTypes = DorishaTypes> {
 		default: T['font']
 		/** The weight `useFont()` uses when none is given. */
 		defaultWeight: FontWeight
+		/** What `useFont()` does when the user turns on Bold Text. */
+		boldText: BoldTextPolicy
 	}
 	/** Your materials for a theme's values. */
 	readonly materials: (theme: T['theme']) => Record<T['material'], Material>
 	/** What glass does when Reduce Transparency is on. */
 	readonly reduceTransparency: ReduceTransparencyPolicy
+	/** The high-contrast copy of each theme, when you gave `increaseContrast`. */
+	readonly contrastThemes: Partial<Record<T['themeName'], T['theme']>>
+	/**
+	 * Recomputes a theme's high-contrast copy from its values, after they change. Does nothing without
+	 * `increaseContrast`.
+	 *
+	 * @param name The theme whose copy to rebuild.
+	 */
+	rebuildContrastTheme(name: T['themeName']): void
+	/**
+	 * The name Unistyles knows a theme by: its own, or its high-contrast copy's while Increase Contrast is on and you
+	 * gave `increaseContrast`.
+	 *
+	 * @param name The theme in use.
+	 * @param increaseContrast Whether the user turned on Increase Contrast.
+	 *
+	 * @example dorisha.appliedThemeName('haze_dark', true) // 'haze_dark_contrast'
+	 */
+	appliedThemeName(name: T['themeName'], increaseContrast: boolean): string
 	/**
 	 * The name of a palette's theme in a mode.
 	 *
@@ -281,13 +319,24 @@ export function defineDorisha<
 	const modes = (input.modes ?? Object.keys(input.palettes[palettes[0]!]!)) as ModeName<Palettes>[]
 
 	const themes = {} as Record<Name, Theme>
+	const parts = {} as Record<Name, { palette: PaletteName<Palettes>; mode: ModeName<Palettes> }>
 	for (const palette of palettes) {
 		for (const mode of modes) {
 			const values = input.palettes[palette]![mode] as PaletteValues<Palettes> | undefined
 			if (values === undefined) throw new Error(`Palette "${palette}" has no "${mode}" mode.`)
-			themes[`${palette}_${mode}` as Name] = { ...values, ...input.derive?.(values) } as Theme
+			const name = `${palette}_${mode}` as Name
+			themes[name] = { ...values, ...input.derive?.(values) } as Theme
+			parts[name] = { palette, mode }
 		}
 	}
+
+	const contrastThemes: Partial<Record<Name, Theme>> = {}
+	const rebuildContrastTheme = (name: Name) => {
+		if (input.increaseContrast === undefined) return
+		contrastThemes[name] = { ...themes[name], ...input.increaseContrast(themes[name], parts[name]) } as Theme
+	}
+	for (const name of Object.keys(themes) as Name[]) rebuildContrastTheme(name)
+	const contrastName = (name: Name) => `${name}_contrast`
 
 	const families = (input.fonts?.families ?? {}) as Families
 	const defaultFont = (input.fonts?.default ?? Object.keys(families)[0]) as keyof Families & string
@@ -326,9 +375,14 @@ export function defineDorisha<
 			families,
 			default: defaultFont,
 			defaultWeight: input.fonts?.defaultWeight ?? 400,
+			boldText: input.fonts?.boldText ?? 'system',
 		},
 		materials: (input.materials ?? (() => ({}))) as (theme: Theme) => Record<Materials, Material>,
 		reduceTransparency: input.reduceTransparency ?? 'system',
+		contrastThemes,
+		rebuildContrastTheme,
+		appliedThemeName: (name: Name, increaseContrast: boolean) =>
+			increaseContrast && contrastThemes[name] !== undefined ? contrastName(name) : name,
 		themeName,
 		resolveDisplayMode,
 		resolveThemeName: (appearance, palette, systemScheme) =>
@@ -347,8 +401,13 @@ export function defineDorisha<
 	registered = dorisha as unknown as Dorisha
 	setActiveFontMetrics(families[defaultFont]?.metrics ?? DEFAULT_FONT_METRICS)
 
+	const unistylesThemes: Record<string, Theme> = { ...themes }
+	for (const [name, theme] of Object.entries(contrastThemes) as [Name, Theme][]) {
+		unistylesThemes[contrastName(name)] = theme
+	}
+
 	StyleSheet.configure({
-		themes: themes as never,
+		themes: unistylesThemes as never,
 		settings: { initialTheme: defaultThemeName as never },
 	})
 

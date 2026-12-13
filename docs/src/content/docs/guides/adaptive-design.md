@@ -2,7 +2,7 @@
 title: Adaptive design
 description: Foldables, tablets, desktop windows and smart displays.
 sidebar:
-  order: 10
+  order: 11
 ---
 
 Apps built with Dorisha should feel right on every screen, not just a portrait phone. The rule is **adapt to the window and the input, not to the device name**. A foldable's inner screen, an iPad in a narrow Split View and a resized desktop window get the same layout if they're the same size.

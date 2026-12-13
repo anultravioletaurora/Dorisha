@@ -14,7 +14,8 @@
 #include <Dorisha/private/JHybridDorishaSystemSpecJavaPart.hpp>
 #include <NitroModules/JNIConverter+Primitives.hpp>
 #include <NitroModules/JSIConverter+JNIPrimitives.hpp>
-#include <Dorisha/private/JCallback_void_bool.hpp>
+#include <Dorisha/private/JAccessibilitySettings.hpp>
+#include <Dorisha/private/JCallback_void_AccessibilitySettings.hpp>
 #include <NitroModules/JNIConverter+Callback.hpp>
 #include <Dorisha/private/JHybridDorishaSystemSpec.hpp>
 
@@ -71,8 +72,8 @@ namespace margelo::nitro::dorisha {
   public:
     // Constructor and static members
     static jdouble getDisplayScale();
-    static jboolean isReduceTransparencyEnabled();
-    static void setOnReduceTransparencyChange(const jni::local_ref<JCallback<margelo::nitro::dorisha::JCallback_void_bool::JavaPart>>& listener);
+    static jni::local_ref<JAccessibilitySettings> getAccessibilitySettings();
+    static void setOnAccessibilitySettingsChange(const jni::local_ref<JCallback<margelo::nitro::dorisha::JCallback_void_AccessibilitySettings::JavaPart>>& listener);
 
   protected:
     const std::shared_ptr<const HybridClass>& getHybridClass() override {

@@ -83,6 +83,18 @@ export function toFontWeight(weight: number): FontWeight {
 }
 
 /**
+ * The weight Bold Text asks for in place of `weight`: 200 heavier, at most 900. System fonts get about this much
+ * bolder when the user turns it on.
+ *
+ * @param weight The weight you asked for.
+ *
+ * @example boldTextWeight(400) // 600
+ */
+export function boldTextWeight(weight: number): FontWeight {
+	return toFontWeight(Math.min(900, toFontWeight(weight) + 200))
+}
+
+/**
  * The face of `family` for `weight`, rounded to the nearest of 100–900.
  *
  * @param family A family made by `defineFontFamily`.

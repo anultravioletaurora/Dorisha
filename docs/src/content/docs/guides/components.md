@@ -2,7 +2,7 @@
 title: Components
 description: shadcn-style components you copy into your app and own.
 sidebar:
-  order: 5
+  order: 6
 ---
 
 Dorisha's components work the way [shadcn/ui](https://ui.shadcn.com) does on the web: you don't install them from npm, you **add** them. The CLI copies each component's source into your app, and from then on it's your code. Edit it, restyle it or delete half of it. There's nothing to fork.

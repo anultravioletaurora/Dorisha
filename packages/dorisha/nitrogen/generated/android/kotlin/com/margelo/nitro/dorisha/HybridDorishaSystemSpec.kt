@@ -64,9 +64,9 @@ abstract class HybridDorishaSystemSpec: HybridObject() {
     // Static Methods
     fun getDisplayScale(): Double
 
-    fun isReduceTransparencyEnabled(): Boolean
+    fun getAccessibilitySettings(): AccessibilitySettings
 
-    fun setOnReduceTransparencyChange(listener: Callback<(enabled: Boolean) -> Unit>): Unit
+    fun setOnAccessibilitySettingsChange(listener: Callback<(settings: AccessibilitySettings) -> Unit>): Unit
   }
 
   protected companion object Bridge {
@@ -86,15 +86,15 @@ abstract class HybridDorishaSystemSpec: HybridObject() {
     @JvmStatic
     @DoNotStrip
     @Keep
-    private fun isReduceTransparencyEnabled_cxx(): Boolean {
-      return HybridDorishaSystem.isReduceTransparencyEnabled()
+    private fun getAccessibilitySettings_cxx(): AccessibilitySettings {
+      return HybridDorishaSystem.getAccessibilitySettings()
     }
 
     @JvmStatic
     @DoNotStrip
     @Keep
-    private fun setOnReduceTransparencyChange_cxx(listener: Callback<(enabled: Boolean) -> Unit>): Unit {
-      HybridDorishaSystem.setOnReduceTransparencyChange(listener)
+    private fun setOnAccessibilitySettingsChange_cxx(listener: Callback<(settings: AccessibilitySettings) -> Unit>): Unit {
+      HybridDorishaSystem.setOnAccessibilitySettingsChange(listener)
     }
   }
 }

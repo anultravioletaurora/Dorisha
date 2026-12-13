@@ -1,6 +1,6 @@
 # Dorisha
 
-Themes, colours, fonts and native materials for [NitroUI](https://github.com/margelo/nitro-ui) apps, from one config. Built on [Unistyles](https://unistyl.es/v3/other/nitro-ui).
+Themes, colours, fonts, native materials and accessibility for [NitroUI](https://github.com/margelo/nitro-ui) apps, from one config. Built on [Unistyles](https://unistyl.es/v3/other/nitro-ui).
 
 NitroUI is the engine. Unistyles is the body. Dorisha is the drift car you build from them. ドリ車 (dorisha) is Japanese car slang for a drift car.
 
@@ -100,18 +100,63 @@ updatePalette('haze', (theme) => ({ ...theme, primary: '#ff066f' }))
 - `lineBoxMetrics(fontSize, lineBox)` centres glyphs in a line box from the font's own metrics, as React Native and the web do. NitroUI's iOS labels otherwise put all the leading above the glyphs.
 - `<Surface material>` draws Liquid Glass on iOS 26 and later, and the material's `solid` style elsewhere. `useMaterial(name)` returns the same decision for components that branch themselves.
 
+## Accessibility
+
+Dorisha follows every system accessibility setting while the app runs, and applies the ones it owns:
+
+| Setting | iOS | Android | What Dorisha does |
+| --- | --- | --- | --- |
+| Bold Text | Bold Text | Font weight adjustment | `useFont` picks a face 200 heavier. Set `fonts.boldText: 'ignore'` to opt out. |
+| Increase Contrast | Increase Contrast | High contrast text, or contrast level (Android 14+) | Shows your `increaseContrast` themes, switched natively. |
+| Reduce Transparency | Reduce Transparency | — | `<Surface>` follows `reduceTransparency: 'system' \| 'solid'`. |
+| Reduce Motion | Reduce Motion | Remove animations | `useReduceMotion()`, for your animations. |
+| Screen reader | VoiceOver | TalkBack | `useScreenReader()`. |
+| Text size | Dynamic Type | Font size | `useFontScale()`: 1 is the default size. |
+
+```ts
+defineDorisha({
+	// …
+	increaseContrast: (theme, { mode }) => ({
+		foreground: mode === 'dark' ? '#ffffff' : '#000000',
+		border: theme.foreground,
+	}),
+})
+```
+
+```tsx
+import { useAccessibilitySettings, useReduceMotion } from 'dorisha/accessibility'
+
+const reduceMotion = useReduceMotion()
+animate(view, { opacity: 1 }, { duration: reduceMotion ? 0 : 250 })
+```
+
+`checkContrast(config, pairs)` measures colour pairs with WCAG 2's formula in every theme, high-contrast copies included, and returns each that falls short. Run it in a test so a palette change can't quietly make text hard to read:
+
+```ts
+import { CONTRAST_AA_LARGE, checkContrast } from 'dorisha/accessibility'
+
+expect(
+	checkContrast(dorisha, [
+		{ foreground: 'foreground', background: 'background' },
+		{ foreground: 'primary', background: 'background', minimum: CONTRAST_AA_LARGE },
+	]),
+).toEqual([])
+```
+
+`contrastRatio(a, b)` and `relativeLuminance(color)` from `dorisha/color` give the numbers directly.
+
 ## Tests
 
-Preload `dorisha/testing` in `bunfig.toml`. It loads `?dorisha-metrics` imports and stands in for the native module, as a @3x display with Reduce Transparency off:
+Preload `dorisha/testing` in `bunfig.toml`. It loads `?dorisha-metrics` imports and stands in for the native module, as a @3x display with every accessibility setting off:
 
 ```toml
 [test]
 preload = ["dorisha/testing"]
 ```
 
-`setReduceTransparency(true)` from `dorisha/testing` turns the simulated setting on, as a user would in Settings.
+`setAccessibilitySettings({ boldText: true })` from `dorisha/testing` changes simulated settings, as a user would in Settings, and `resetAccessibilitySettings()` turns them all off again. `setReduceTransparency(true)` still works.
 
-Dorisha's own suite covers font parsing, the bundler and Bun plugins, theme resolution, the provider and every hook (rendered with React), materials on glass and solid devices, and the registered types (`bun run typecheck` compiles type-level tests). `bun test --coverage` enforces 95% line coverage.
+Dorisha's own suite covers font parsing, the bundler and Bun plugins, theme resolution, the provider and every hook (rendered with React), materials on glass and solid devices, every accessibility setting and contrast check, and the registered types (`bun run typecheck` compiles type-level tests). `bun test --coverage` enforces 95% line coverage.
 
 For types of `?dorisha-metrics` imports, add `/// <reference types="dorisha/env" />` to a declaration file.
 

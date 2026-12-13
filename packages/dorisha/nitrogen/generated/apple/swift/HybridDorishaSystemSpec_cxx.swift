@@ -7,6 +7,7 @@
 internal import NitroModules
 internal import CxxStdlib
 internal import DorishaAppleCxx
+internal import NitroModulesAppleCxx
 
 /**
  * A class implementation that bridges HybridDorishaSystemSpec over to C++.
@@ -140,18 +141,21 @@ public final class HybridDorishaSystemSpec_cxx {
     }
   }
 
-  public class func isReduceTransparencyEnabled() -> bridge.Result_bool {
+  public class func getAccessibilitySettings(__onResult: UnsafeRawPointer) -> bridge.Result_void {
     do {
-      let value = try HybridDorishaSystem.isReduceTransparencyEnabled()
-      return bridge.Result_bool.withValue(value)
+      let value = try HybridDorishaSystem.getAccessibilitySettings()
+      withUnsafePointer(to: value) { pointer in
+        margelo.nitro.SwiftResultConsumer.consume(__onResult, UnsafeRawPointer(pointer))
+      }
+      return bridge.Result_void.withValue()
     } catch {
-      return bridge.Result_bool.withError(error.toCpp())
+      return bridge.Result_void.withError(error.toCpp())
     }
   }
 
-  public class func setOnReduceTransparencyChange(listener: UnsafeRawPointer) -> bridge.Result_void {
+  public class func setOnAccessibilitySettingsChange(listener: UnsafeRawPointer) -> bridge.Result_void {
     do {
-      try HybridDorishaSystem.setOnReduceTransparencyChange(listener: listener.load(as: margelo.nitro.dorisha.swift_bridge.Callback_void_bool.self))
+      try HybridDorishaSystem.setOnAccessibilitySettingsChange(listener: listener.load(as: margelo.nitro.dorisha.swift_bridge.Callback_void___Dorisha__AccessibilitySettings.self))
       return bridge.Result_void.withValue()
     } catch {
       return bridge.Result_void.withError(error.toCpp())

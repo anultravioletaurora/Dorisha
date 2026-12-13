@@ -2,7 +2,7 @@
 title: Native utilities
 description: Haptics, reduced motion, status bar and insets as Nitro modules.
 sidebar:
-  order: 9
+  order: 10
 ---
 
 The generic native pieces every app ends up writing, shipped as Nitro modules in `dorisha/native`:

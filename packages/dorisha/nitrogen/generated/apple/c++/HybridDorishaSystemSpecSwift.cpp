@@ -30,17 +30,19 @@ namespace margelo::nitro::dorisha {
     return std::move(__result.value());
   }
 
-  bool HybridDorishaSystemSpecSwift::isReduceTransparencyEnabled() {
-    auto __result = ::Dorisha::HybridDorishaSystemSpec_cxx::isReduceTransparencyEnabled();
+  ::Dorisha::AccessibilitySettings HybridDorishaSystemSpecSwift::getAccessibilitySettings() {
+    auto __result = receiveSwiftResult<::Dorisha::AccessibilitySettings>([&](const void* __onResult) {
+      return ::Dorisha::HybridDorishaSystemSpec_cxx::getAccessibilitySettings(__onResult);
+    });
     if (__result.hasError()) [[unlikely]] {
       std::rethrow_exception(__result.error());
     }
     return std::move(__result.value());
   }
 
-  void HybridDorishaSystemSpecSwift::setOnReduceTransparencyChange(const Callback<void(bool)>& listener) {
+  void HybridDorishaSystemSpecSwift::setOnAccessibilitySettingsChange(const Callback<void(const ::Dorisha::AccessibilitySettings&)>& listener) {
     auto __result = ([&](const void* listener) {
-      return ::Dorisha::HybridDorishaSystemSpec_cxx::setOnReduceTransparencyChange(listener);
+      return ::Dorisha::HybridDorishaSystemSpec_cxx::setOnAccessibilitySettingsChange(listener);
     })(std::addressof(listener));
     if (__result.hasError()) [[unlikely]] {
       std::rethrow_exception(__result.error());
@@ -50,8 +52,8 @@ namespace margelo::nitro::dorisha {
   const std::shared_ptr<const HybridClass>& HybridDorishaSystemSpecSwift::Class::get() {
     static const auto hybridClass = HybridClass::create<Class>([](HybridClass& clazz) {
       clazz.registerStaticHybridMethod("getDisplayScale", &HybridDorishaSystemSpecSwift::getDisplayScale);
-      clazz.registerStaticHybridMethod("isReduceTransparencyEnabled", &HybridDorishaSystemSpecSwift::isReduceTransparencyEnabled);
-      clazz.registerStaticHybridMethod("setOnReduceTransparencyChange", &HybridDorishaSystemSpecSwift::setOnReduceTransparencyChange);
+      clazz.registerStaticHybridMethod("getAccessibilitySettings", &HybridDorishaSystemSpecSwift::getAccessibilitySettings);
+      clazz.registerStaticHybridMethod("setOnAccessibilitySettingsChange", &HybridDorishaSystemSpecSwift::setOnAccessibilitySettingsChange);
     });
     return hybridClass;
   }

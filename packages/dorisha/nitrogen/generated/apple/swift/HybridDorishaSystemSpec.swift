@@ -23,8 +23,8 @@ public protocol HybridDorishaSystemSpec_protocol: HybridDorishaSystemSpec_base, 
 
   // Static Methods
   static func getDisplayScale() throws -> Double
-  static func isReduceTransparencyEnabled() throws -> Bool
-  static func setOnReduceTransparencyChange(listener: any Callback<(/* enabled */ Bool), Void>) throws -> Void
+  static func getAccessibilitySettings() throws -> AccessibilitySettings
+  static func setOnAccessibilitySettingsChange(listener: any Callback<(/* settings */ AccessibilitySettings), Void>) throws -> Void
 }
 
 public extension HybridDorishaSystemSpec_protocol {

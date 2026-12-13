@@ -5,10 +5,10 @@ sidebar:
   order: 5
 ---
 
-Itasha's components work the way [shadcn/ui](https://ui.shadcn.com) does on the web: you don't install them from npm, you **add** them. The CLI copies each component's source into your app, and from then on it's your code. Edit it, restyle it or delete half of it. There's nothing to fork.
+Dorisha's components work the way [shadcn/ui](https://ui.shadcn.com) does on the web: you don't install them from npm, you **add** them. The CLI copies each component's source into your app, and from then on it's your code. Edit it, restyle it or delete half of it. There's nothing to fork.
 
 ```sh
-bunx itasha add button card sheet
+bunx dorisha add button card sheet
 ```
 
 ```
@@ -18,7 +18,7 @@ src/components/ui/
 └─ sheet.tsx
 ```
 
-The parts that are hard to get right natively stay in the Itasha library and are imported by your components: font-aware `Text`, `Pressable` with responder semantics and haptics, `Surface` with native materials, `Icon`, and the motion layer sheets and sliders use. See [Architecture](../../project/architecture/).
+The parts that are hard to get right natively stay in the Dorisha library and are imported by your components: font-aware `Text`, `Pressable` with responder semantics and haptics, `Surface` with native materials, `Icon`, and the motion layer sheets and sliders use. See [Architecture](../../project/architecture/).
 
 ## What a component looks like
 
@@ -28,7 +28,7 @@ With **Uniwind** (Tailwind for React Native, from the author of Unistyles), comp
 
 ```tsx title="src/components/ui/button.tsx"
 import { cva, type VariantProps } from 'class-variance-authority'
-import { Pressable, type PressableProps } from 'itasha'
+import { Pressable, type PressableProps } from 'dorisha'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva('flex-row items-center justify-center gap-2 rounded-md', {
@@ -70,7 +70,7 @@ With **Unistyles**, the same component uses `variants` in `StyleSheet.create`:
 
 ```tsx title="src/components/ui/button.tsx"
 import { StyleSheet } from 'unistyles'
-import { Pressable, type PressableProps } from 'itasha'
+import { Pressable, type PressableProps } from 'dorisha'
 
 type Props = PressableProps & {
 	variant?: 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'glass'
@@ -115,7 +115,7 @@ const styles = StyleSheet.create((theme) => ({
 }))
 ```
 
-`bunx itasha init` asks which style you want, and `add` copies that flavour.
+`bunx dorisha init` asks which style you want, and `add` copies that flavour.
 
 ## The registry
 
@@ -147,15 +147,15 @@ Composition follows shadcn too: `Card` comes with `CardHeader`, `CardTitle`, `Ca
 
 ## Staying up to date
 
-Because your copy is yours, fixes don't reach it automatically. `itasha diff` shows what changed upstream in each component you've added, so you can pull in what you want:
+Because your copy is yours, fixes don't reach it automatically. `dorisha diff` shows what changed upstream in each component you've added, so you can pull in what you want:
 
 ```sh
-bunx itasha diff sheet
+bunx dorisha diff sheet
 ```
 
 ## Motion
 
-Sheets, sliders, switches and press feedback move with native springs from Itasha's internal motion layer. On Android they follow Material 3 Expressive's motion scheme; on iOS, the system's own glass and sheet springs. Set your own spring presets in `defineItasha`. There's no public animation API; see [Introduction](../../start-here/introduction/#non-goals).
+Sheets, sliders, switches and press feedback move with native springs from Dorisha's internal motion layer. On Android they follow Material 3 Expressive's motion scheme; on iOS, the system's own glass and sheet springs. Set your own spring presets in `defineDorisha`. There's no public animation API; see [Introduction](../../start-here/introduction/#non-goals).
 
 ## Accessibility
 

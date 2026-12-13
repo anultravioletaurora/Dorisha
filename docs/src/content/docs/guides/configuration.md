@@ -1,14 +1,14 @@
 ---
 title: Configuration and theming
-description: Themes, shadcn-style tokens and the single defineItasha config.
+description: Themes, shadcn-style tokens and the single defineDorisha config.
 sidebar:
   order: 1
 ---
 
-`defineItasha` is the single source of truth for your theme. It configures [Unistyles](../../project/built-on/) for you, generates its typings, and, once Uniwind runs on NitroUI, the matching Tailwind theme too. Nothing about Unistyles is hidden: you still write `StyleSheet.create`, and you can skip `defineItasha` and configure Unistyles yourself.
+`defineDorisha` is the single source of truth for your theme. It configures [Unistyles](../../project/built-on/) for you, generates its typings, and, once Uniwind runs on NitroUI, the matching Tailwind theme too. Nothing about Unistyles is hidden: you still write `StyleSheet.create`, and you can skip `defineDorisha` and configure Unistyles yourself.
 
-```ts title="src/itasha.ts"
-export default defineItasha({
+```ts title="src/dorisha.ts"
+export default defineDorisha({
 	palettes: { haze: hazePalette, ocean: oceanPalette },
 	modes: ['light', 'dark', 'oled'],
 	radius: 10,
@@ -20,7 +20,7 @@ export default defineItasha({
 
 ## Colour tokens
 
-Itasha uses shadcn/ui's token names, so a shadcn theme feels familiar, and you can paste one in:
+Dorisha uses shadcn/ui's token names, so a shadcn theme feels familiar, and you can paste one in:
 
 | Token | Used for |
 | --- | --- |
@@ -48,7 +48,7 @@ const haze = definePalette({
 })
 ```
 
-Two palettes and three modes give six typed themes (`haze_light`, `haze_dark`, …). You declare the palettes; Itasha builds the matrix.
+Two palettes and three modes give six typed themes (`haze_light`, `haze_dark`, …). You declare the palettes; Dorisha builds the matrix.
 
 ## Other tokens
 
@@ -56,7 +56,7 @@ Two palettes and three modes give six typed themes (`haze_light`, `haze_dark`, �
 
 ## Choosing a theme
 
-A theme comes from the system, a fixed choice, or the user's settings. The settings source plugs in, so Itasha doesn't depend on any particular store:
+A theme comes from the system, a fixed choice, or the user's settings. The settings source plugs in, so Dorisha doesn't depend on any particular store:
 
 ```ts
 settings: {
@@ -69,4 +69,4 @@ settings: {
 
 ## The provider
 
-`<ItashaProvider>` wraps `registerApp` and sets the root view's background from the theme, so a dark app doesn't flash white on a cold start.
+`<DorishaProvider>` wraps `registerApp` and sets the root view's background from the theme, so a dark app doesn't flash white on a cold start.

@@ -1,11 +1,11 @@
 {
-	"name": "itasha-workspace",
+	"name": "dorisha-workspace",
 	"private": true,
 	"type": "module",
 	"workspaces": ["packages/*"],
 	"scripts": {
-		"test": "bun test --cwd packages/itasha",
-		"typecheck": "bun run --cwd packages/itasha typecheck",
+		"test": "bun test --cwd packages/dorisha",
+		"typecheck": "bun run --cwd packages/dorisha typecheck",
 		"docs": "bun run --cwd docs dev"
 	},
 	"packageManager": "bun@1.4.2"

@@ -31,7 +31,7 @@ On a surface with a native material, the press is native too: a bounded ripple o
 
 ## Keyboard taps
 
-Itasha scroll views take `keyboardShouldPersistTaps` with React Native's values, so a tap outside an input dismisses the keyboard the way you expect.
+Dorisha scroll views take `keyboardShouldPersistTaps` with React Native's values, so a tap outside an input dismisses the keyboard the way you expect.
 
 ## Haptics
 

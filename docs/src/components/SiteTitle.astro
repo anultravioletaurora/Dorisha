@@ -4,13 +4,13 @@ import config from 'virtual:starlight/user-config'
 const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute
 ---
 
-<a href={siteTitleHref} class="itasha-title" translate="no">
+<a href={siteTitleHref} class="dorisha-title" translate="no">
 	{config.logo && logos.dark && <img src={logos.dark.src} alt="" width="42" height="24" />}
 	<span>{siteTitle}</span>
 </a>
 
 <style>
-	.itasha-title {
+	.dorisha-title {
 		display: flex;
 		align-items: center;
 		gap: 0.6rem;
@@ -23,7 +23,7 @@ const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute
 		width: auto;
 	}
 	span {
-		font-family: var(--itasha-font-display);
+		font-family: var(--dorisha-font-display);
 		font-stretch: 125%;
 		font-style: italic;
 		font-weight: 900;

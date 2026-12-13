@@ -7,11 +7,11 @@ const { title = data.title, tagline, actions = [] } = data.hero || {}
 const layers = [
 	{ stage: 'Stage 1', part: 'Engine', name: 'NitroUI', note: 'Native views, layout, navigation, animations, recognizers' },
 	{ stage: 'Stage 2', part: 'Body', name: 'Unistyles', note: 'StyleSheet, themes, breakpoints, variants' },
-	{ stage: 'Final stage', part: 'Wrap', name: 'Itasha', note: 'The art everyone sees', active: true },
+	{ stage: 'Final stage', part: 'Build', name: 'Dorisha', note: 'The drift car you build from them', active: true },
 ]
 ---
 
-<div class="itasha-hero">
+<div class="dorisha-hero">
 	<div class="copy">
 		<p class="kicker">
 			<svg class="sign" viewBox="0 0 40 40" aria-hidden="true">
@@ -19,7 +19,7 @@ const layers = [
 				<path d="M15 27V17a5 5 0 0 1 10 0v6m-3.5-3 3.5 3.5 3.5-3.5" />
 			</svg>
 			<span>For NitroUI apps</span>
-			<span class="jp" lang="ja">痛車</span>
+			<span class="jp" lang="ja">ドリ車</span>
 		</p>
 		<h1 id="_top" data-page-title set:html={title} />
 		{tagline && <p class="tagline" set:html={tagline} />}
@@ -42,10 +42,24 @@ const layers = [
 				id="pass-road"
 				d="M330 -20 C330 60 80 50 80 120 S330 190 330 260 S80 330 80 400 S300 460 300 560"
 			/>
+			<g class="skids">
+				<path transform="translate(-7 0)" d="M330 -20 C330 60 80 50 80 120 S330 190 330 260 S80 330 80 400 S300 460 300 560" />
+				<path transform="translate(7 0)" d="M330 -20 C330 60 80 50 80 120 S330 190 330 260 S80 330 80 400 S300 460 300 560" />
+			</g>
 			<path class="centre" d="M330 -20 C330 60 80 50 80 120 S330 190 330 260 S80 330 80 400 S300 460 300 560" />
+			<g class="smoke">
+				<circle cx="58" cy="118" r="26" style="--d: 0s" />
+				<circle cx="352" cy="262" r="30" style="--d: -1.8s" />
+				<circle cx="58" cy="402" r="26" style="--d: -3.6s" />
+			</g>
+			<defs>
+				<filter id="smoke-blur" x="-100%" y="-100%" width="300%" height="300%">
+					<feGaussianBlur stdDeviation="9" />
+				</filter>
+			</defs>
 			<path class="trail" pathLength="100" d="M330 -20 C330 60 80 50 80 120 S330 190 330 260 S80 330 80 400 S300 460 300 560" />
 		</svg>
-	<ol class="drivetrain" aria-label="Where Itasha sits">
+	<ol class="drivetrain" aria-label="Where Dorisha sits">
 		{
 			layers.map((l, i) => (
 				<li class:list={{ active: l.active }} style={`--i: ${i}`}>
@@ -63,7 +77,7 @@ const layers = [
 </div>
 
 <style>
-	.itasha-hero {
+	.dorisha-hero {
 		position: relative;
 		display: grid;
 		gap: 3rem;
@@ -71,10 +85,14 @@ const layers = [
 		padding-block: 2rem 3.5rem;
 	}
 	@media (min-width: 64rem) {
-		.itasha-hero {
-			grid-template-columns: 1.15fr 1fr;
+		.dorisha-hero {
+			grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
 			padding-block: 4rem 5rem;
 		}
+	}
+
+	.copy {
+		container-type: inline-size;
 	}
 
 	.kicker {
@@ -85,7 +103,7 @@ const layers = [
 		padding: 0.2rem 0.9rem 0.2rem 0.7rem;
 		background: var(--sl-color-white);
 		color: var(--sl-color-black);
-		font-family: var(--itasha-font-display);
+		font-family: var(--dorisha-font-display);
 		font-stretch: 112%;
 		font-style: italic;
 		font-weight: 800;
@@ -100,13 +118,13 @@ const layers = [
 		flex: none;
 	}
 	.sign rect {
-		fill: var(--itasha-amber);
-		stroke: var(--itasha-ink);
+		fill: var(--dorisha-amber);
+		stroke: var(--dorisha-ink);
 		stroke-width: 2;
 	}
 	.sign path {
 		fill: none;
-		stroke: var(--itasha-ink);
+		stroke: var(--dorisha-ink);
 		stroke-width: 2.6;
 		stroke-linecap: round;
 		stroke-linejoin: round;
@@ -120,15 +138,16 @@ const layers = [
 	h1,
 	h1#_top {
 		margin: 0;
-		font-family: var(--itasha-font-display);
+		font-family: var(--dorisha-font-display);
 		font-stretch: 125%;
 		font-style: italic;
 		font-weight: 900;
-		font-size: clamp(4rem, 14vw, 9.5rem);
+		font-size: clamp(2.5rem, 15.5cqi, 7.75rem);
+		white-space: nowrap;
 		line-height: 0.85;
 		letter-spacing: -0.01em;
 		text-transform: uppercase;
-		color: var(--itasha-pink);
+		color: var(--dorisha-pink);
 		/* Speed lines trailing the title */
 		background: repeating-linear-gradient(
 				180deg,
@@ -157,7 +176,7 @@ const layers = [
 		margin-top: 2rem;
 	}
 
-	/* A night mountain pass behind the stages, with a tail light running down it. */
+	/* A night mountain pass behind the stages: a tail light sliding down it, tyre marks and smoke at every hairpin. */
 	.course {
 		position: relative;
 		padding: 1.5rem 0;
@@ -175,20 +194,48 @@ const layers = [
 		stroke-linecap: round;
 	}
 	#pass-road {
-		stroke: var(--itasha-asphalt);
+		stroke: var(--dorisha-asphalt);
 		stroke-width: 34;
 	}
+	/* Tyre marks either side of the line, laid down through every corner */
+	.pass .skids path {
+		stroke: var(--dorisha-rubber);
+		stroke-width: 3.5;
+		stroke-dasharray: 60 10 120 14 40 8;
+	}
+	/* Tyre smoke rolling off each hairpin */
+	.pass .smoke circle {
+		fill: var(--dorisha-smoke);
+		filter: url(#smoke-blur);
+		transform-box: fill-box;
+		transform-origin: center;
+		animation: smoke 5.4s ease-out infinite;
+		animation-delay: var(--d);
+	}
+	@keyframes smoke {
+		0% {
+			opacity: 0;
+			transform: scale(0.5);
+		}
+		25% {
+			opacity: 0.85;
+		}
+		100% {
+			opacity: 0;
+			transform: scale(1.6) translateY(-10px);
+		}
+	}
 	.pass .centre {
-		stroke: var(--itasha-amber);
+		stroke: var(--dorisha-amber);
 		stroke-width: 2;
 		stroke-dasharray: 10 12;
 		opacity: 0.55;
 	}
 	.pass .trail {
-		stroke: var(--itasha-pink-bright);
+		stroke: var(--dorisha-pink-bright);
 		stroke-width: 4;
 		stroke-dasharray: 14 86;
-		filter: drop-shadow(0 0 6px var(--itasha-pink));
+		filter: drop-shadow(0 0 6px var(--dorisha-pink));
 		animation: downhill 5.5s linear infinite;
 	}
 	@keyframes downhill {
@@ -204,9 +251,13 @@ const layers = [
 			animation: none;
 			stroke-dashoffset: 40;
 		}
+		.pass .smoke circle {
+			animation: none;
+			opacity: 0.5;
+		}
 	}
 
-	/* The three-layer stack: engine, body, wrap. */
+	/* The three-layer stack: engine, body, build. */
 	.drivetrain {
 		position: relative;
 		z-index: 1;
@@ -228,18 +279,18 @@ const layers = [
 		clip-path: polygon(0.9rem 0, 100% 0, calc(100% - 0.9rem) 100%, 0 100%);
 		background: color-mix(in srgb, var(--sl-color-gray-6) 92%, transparent);
 		backdrop-filter: blur(6px);
-		border-inline-start: 0.35rem solid var(--itasha-amber);
+		border-inline-start: 0.35rem solid var(--dorisha-amber);
 	}
 	.drivetrain li.active {
 		/* Two-tone paint: white body over a black sill */
-		background: linear-gradient(0deg, var(--itasha-ink) 0 0.55rem, #f4f4f4 0.55rem 100%);
+		background: linear-gradient(0deg, var(--dorisha-ink) 0 0.55rem, #f4f4f4 0.55rem 100%);
 		padding-block-end: 1.35rem;
-		color: var(--itasha-ink);
-		border-inline-start-color: var(--itasha-pink);
+		color: var(--dorisha-ink);
+		border-inline-start-color: var(--dorisha-pink);
 	}
 	.part {
 		grid-area: part;
-		font-family: var(--itasha-font-display);
+		font-family: var(--dorisha-font-display);
 		font-stretch: 112%;
 		font-style: italic;
 		font-weight: 700;
@@ -250,17 +301,17 @@ const layers = [
 	}
 	.stage {
 		display: block;
-		color: var(--itasha-amber);
+		color: var(--dorisha-amber);
 		font-size: 0.7rem;
 		letter-spacing: 0.2em;
 		opacity: 1;
 	}
 	.active .stage {
-		color: var(--itasha-pink);
+		color: var(--dorisha-pink);
 	}
 	.name {
 		grid-area: name;
-		font-family: var(--itasha-font-display);
+		font-family: var(--dorisha-font-display);
 		font-stretch: 125%;
 		font-style: italic;
 		font-weight: 900;

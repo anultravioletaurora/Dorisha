@@ -5,12 +5,12 @@ sidebar:
   order: 9
 ---
 
-The generic native pieces every app ends up writing, shipped as Nitro modules in `itasha/native`:
+The generic native pieces every app ends up writing, shipped as Nitro modules in `dorisha/native`:
 
 - **Haptics** presets, used by pressables.
 - **Reduced motion** and **Reduce Transparency**, both reactive. Components snap instead of animating, and materials fall back to solid.
 - **Status bar** style, following the active theme.
-- **View insets** and display scale, including bottom insets the app registers (a tab bar, a mini player) so sheets sit above them. nitro-ui-toasts reads the same insets through the Itasha adapter.
+- **View insets** and display scale, including bottom insets the app registers (a tab bar, a mini player) so sheets sit above them. nitro-ui-toasts reads the same insets through the Dorisha adapter.
 - **Blur view**, for the iOS < 26 material tier.
 
 These are small. The heavy native work (toasts, widgets and Live Activities) lives in sibling libraries, so the core package stays light.

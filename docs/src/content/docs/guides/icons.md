@@ -5,9 +5,9 @@ sidebar:
   order: 3
 ---
 
-Itasha doesn't ship icons of its own. The packs come from [nitro-ui-vector-icons](https://anultravioletaurora.github.io/nitro-ui-vector-icons/), the NitroUI counterpart of react-native-vector-icons, and Itasha adds the part a theme needs: colours from your tokens, sizes from your scale, and baselines that line up with your text.
+Dorisha doesn't ship icons of its own. The packs come from [nitro-ui-vector-icons](https://anultravioletaurora.github.io/nitro-ui-vector-icons/), the NitroUI counterpart of react-native-vector-icons, and Dorisha adds the part a theme needs: colours from your tokens, sizes from your scale, and baselines that line up with your text.
 
-That's the gap you'd fill by hand with Tamagui and react-native-vector-icons: two libraries that don't know about each other, joined by an `Icon` wrapper in every app that reads the theme and passes plain values on. In Itasha, the wrapper is the library's.
+That's the gap you'd fill by hand with Tamagui and react-native-vector-icons: two libraries that don't know about each other, joined by an `Icon` wrapper in every app that reads the theme and passes plain values on. In Dorisha, the wrapper is the library's.
 
 ## Add a pack
 
@@ -15,12 +15,12 @@ That's the gap you'd fill by hand with Tamagui and react-native-vector-icons: tw
 bun add @nitro-ui-vector-icons/material-design-icons @nitro-ui-vector-icons/iconoir
 ```
 
-Pass the sets to `defineItasha`. One set:
+Pass the sets to `defineDorisha`. One set:
 
-```ts title="src/itasha.ts"
+```ts title="src/dorisha.ts"
 import MaterialDesignIcons from '@nitro-ui-vector-icons/material-design-icons'
 
-export default defineItasha({
+export default defineDorisha({
 	// …
 	icons: MaterialDesignIcons,
 })
@@ -28,12 +28,12 @@ export default defineItasha({
 
 Several sets, by key. The first is the default:
 
-```ts title="src/itasha.ts"
+```ts title="src/dorisha.ts"
 import MaterialDesignIcons from '@nitro-ui-vector-icons/material-design-icons'
 import Iconoir from '@nitro-ui-vector-icons/iconoir'
 import IconoirSolid from '@nitro-ui-vector-icons/iconoir/solid'
 
-export default defineItasha({
+export default defineDorisha({
 	// …
 	icons: { mdi: MaterialDesignIcons, iconoir: Iconoir, 'iconoir-solid': IconoirSolid },
 })
@@ -46,7 +46,7 @@ export default defineItasha({
 
 `name` is typed by `set`, so a misspelt icon, or a name from the wrong set, is a type error.
 
-Any set made with `createIconSet` from `@nitro-ui-vector-icons/common` works the same way, including your own fonts. Itasha reads the set's `font`, `metrics` and glyph map and draws the glyph with its own `Text`; it doesn't wrap the set's component.
+Any set made with `createIconSet` from `@nitro-ui-vector-icons/common` works the same way, including your own fonts. Dorisha reads the set's `font`, `metrics` and glyph map and draws the glyph with its own `Text`; it doesn't wrap the set's component.
 
 ## Colour follows the theme
 
@@ -60,7 +60,7 @@ Any set made with `createIconSet` from `@nitro-ui-vector-icons/common` works the
 
 It updates when the theme changes, like everything else that reads the theme.
 
-Leave `color` out and the icon takes the **current foreground**, like `currentColor` in CSS. It's `foreground` at the root. Itasha's `Text`, `Pressable` and `Surface` set it for their children, and so do the registry components: a default `Button` sets `primary-foreground`, an `outline` one `foreground`, a `destructive` one `destructive-foreground`. An icon inside a button matches the label without a prop:
+Leave `color` out and the icon takes the **current foreground**, like `currentColor` in CSS. It's `foreground` at the root. Dorisha's `Text`, `Pressable` and `Surface` set it for their children, and so do the registry components: a default `Button` sets `primary-foreground`, an `outline` one `foreground`, a `destructive` one `destructive-foreground`. An icon inside a button matches the label without a prop:
 
 ```tsx
 <Button variant='secondary'>
@@ -77,7 +77,7 @@ Your own components set it with `foreground`:
 </Surface>
 ```
 
-and read it with `useForeground()` from `itasha/theme`.
+and read it with `useForeground()` from `dorisha/theme`.
 
 ## Size follows the text
 
@@ -85,7 +85,7 @@ and read it with `useForeground()` from `itasha/theme`.
 
 ## Baselines that line up
 
-Each platform places icon-font glyphs a little differently, and next to a label they tend to sit high or low. Itasha places the glyph's em box from the set's `metrics` (units per em, ascent and descent), so an icon centred next to text sits on the same line on iOS and Android. nitro-ui-vector-icons exports the metrics with each set; for other fonts the bundler plugin reads them at build time.
+Each platform places icon-font glyphs a little differently, and next to a label they tend to sit high or low. Dorisha places the glyph's em box from the set's `metrics` (units per em, ascent and descent), so an icon centred next to text sits on the same line on iOS and Android. nitro-ui-vector-icons exports the metrics with each set; for other fonts the bundler plugin reads them at build time.
 
 ## Only the icons you use
 
@@ -103,7 +103,7 @@ import home from '@nitro-ui-vector-icons/iconoir/svg/regular/home.svg'
 <Tab.Screen name='Home' component={Home} options={{ tabBarIcon: home }} />
 ```
 
-The SVGs are single-colour, and the tab bar tints them. `ItashaProvider` sets the tab bar's active and inactive tints from `primary` and `muted-foreground`, so they follow the theme too.
+The SVGs are single-colour, and the tab bar tints them. `DorishaProvider` sets the tab bar's active and inactive tints from `primary` and `muted-foreground`, so they follow the theme too.
 
 ## Props
 

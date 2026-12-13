@@ -1,30 +1,30 @@
 ---
-// Every page carries a status line until Itasha ships. A page can still set its own `banner`.
+// Every page carries a status line until Dorisha ships. A page can still set its own `banner`.
 const { banner } = Astro.locals.starlightRoute.entry.data
 const content =
 	banner?.content ??
-	'<strong>In design.</strong> Itasha isn’t released yet. These pages describe the planned API, which may change.'
+	'<strong>In design.</strong> Dorisha isn’t released yet. These pages describe the planned API, which may change.'
 ---
 
-<div class="itasha-banner" data-pagefind-ignore>
+<div class="dorisha-banner" data-pagefind-ignore>
 	<span class="flag" aria-hidden="true"></span>
 	<span set:html={content} />
 </div>
 
 <style>
-	.itasha-banner {
+	.dorisha-banner {
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		gap: 0.75rem;
 		padding: 0.45rem var(--sl-nav-pad-x);
-		background: var(--itasha-pink);
+		background: var(--dorisha-pink);
 		color: #fff;
 		font-size: var(--sl-text-sm);
 		text-align: center;
 		text-wrap: balance;
 	}
-	.itasha-banner :global(a) {
+	.dorisha-banner :global(a) {
 		color: #fff;
 	}
 	.flag {

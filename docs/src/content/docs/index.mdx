@@ -1,17 +1,17 @@
 ---
-title: Itasha
+title: Dorisha
 description: The layer between NitroUI and your app. Themes, fonts, icons, materials and components from one config.
 template: splash
 hero:
-  title: Itasha
-  tagline: NitroUI is the engine. Unistyles is the body. Itasha is the art wrapped over it, the part everyone sees, so a new app gets themes, fonts, icons, native materials and components from one config file.
+  title: Dorisha
+  tagline: NitroUI is the engine. Unistyles is the body. Dorisha is the drift car you build from them, so a new app gets themes, fonts, icons, native materials and components from one config file.
   actions:
     - text: Get started
       link: start-here/introduction/
       variant: primary
       icon: right-arrow
     - text: View on GitHub
-      link: https://github.com/anultravioletaurora/Itasha
+      link: https://github.com/anultravioletaurora/Dorisha
       variant: secondary
       icon: external
 ---
@@ -23,16 +23,16 @@ import { Card, CardGrid } from '@astrojs/starlight/components'
 ## Add components, own the code
 
 ```sh
-bunx itasha add button card sheet
+bunx dorisha add button card sheet
 ```
 
 ## One config, everything reads from it
 
-```ts title="src/itasha.ts"
-import { defineItasha, defineFontFamily } from 'itasha/config'
+```ts title="src/dorisha.ts"
+import { defineDorisha, defineFontFamily } from 'dorisha/config'
 import MaterialDesignIcons from '@nitro-ui-vector-icons/material-design-icons'
 
-export default defineItasha({
+export default defineDorisha({
 	palettes: { haze: hazePalette, ocean: oceanPalette },
 	modes: ['light', 'dark', 'oled'],
 	radius: 10,
@@ -45,7 +45,7 @@ export default defineItasha({
 
 <CardGrid>
 	<Card title="Themes and tokens" icon="setting">
-		Palettes × modes with shadcn's token names, and typed Unistyles themes, generated from one `defineItasha`.
+		Palettes × modes with shadcn's token names, and typed Unistyles themes, generated from one `defineDorisha`.
 	</Card>
 	<Card title="Fonts" icon="pencil">
 		Point it at a folder. Font metrics are read at build time, so line heights and baselines are right for any typeface.
@@ -57,7 +57,7 @@ export default defineItasha({
 		React Native's responder semantics, Tamagui's `pressStyle`, haptics, and native ripples or glass on material surfaces.
 	</Card>
 	<Card title="Components you own" icon="puzzle">
-		`itasha add button`, shadcn-style: the source lands in your app with familiar variants and composition. Edit anything.
+		`dorisha add button`, shadcn-style: the source lands in your app with familiar variants and composition. Edit anything.
 	</Card>
 	<Card title="Every screen" icon="laptop">
 		Window classes, fold postures and pointer input, so phones, foldables, tablets and desktop windows all fit.
@@ -68,12 +68,12 @@ export default defineItasha({
 
 ## Built in production first
 
-Itasha is being extracted from Re-Jellify, a full NitroUI app with a parity harness, rather than designed in the abstract. It's in design now. Read the [introduction](start-here/introduction/) for what it is and isn't, or the [roadmap](project/roadmap/) for how it gets built.
+Dorisha is being extracted from Re-Jellify, a full NitroUI app with a parity harness, rather than designed in the abstract. It's in design now. Read the [introduction](start-here/introduction/) for what it is and isn't, or the [roadmap](project/roadmap/) for how it gets built.
 
 ## Built on, and alongside
 
-Itasha sits on [NitroUI, Unistyles and Uniwind](project/built-on/) and adds no styling engine of its own.
+Dorisha sits on [NitroUI, Unistyles and Uniwind](project/built-on/) and adds no styling engine of its own.
 
 ### Sibling libraries
 
-Two NitroUI libraries pair with Itasha but don't need it: [nitro-ui-toasts](https://anultravioletaurora.github.io/nitro-ui-toasts/) for native, themable toasts, and [nitro-ui-widgets](https://anultravioletaurora.github.io/nitro-ui-widgets/) for home screen widgets and Live Activities. With Itasha installed, both pick up your theme in one line.
+Two NitroUI libraries pair with Dorisha but don't need it: [nitro-ui-toasts](https://anultravioletaurora.github.io/nitro-ui-toasts/) for native, themable toasts, and [nitro-ui-widgets](https://anultravioletaurora.github.io/nitro-ui-widgets/) for home screen widgets and Live Activities. With Dorisha installed, both pick up your theme in one line.

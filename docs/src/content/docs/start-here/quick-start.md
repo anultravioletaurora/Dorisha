@@ -1,23 +1,23 @@
 ---
 title: Quick start
-description: What a NitroUI app writes to use Itasha.
+description: What a NitroUI app writes to use Dorisha.
 sidebar:
   order: 2
 ---
 
 :::caution[Planned]
-Itasha isn't on npm yet. This page shows the intended setup.
+Dorisha isn't on npm yet. This page shows the intended setup.
 :::
 
 ## Set up
 
 ```sh
-bunx itasha init
+bunx dorisha init
 ```
 
-`init` installs Itasha, adds its bundler plugin next to `unistyles/bundler` in `app.json`, writes a starter `src/itasha.ts`, and asks which styling you want for components: Uniwind (`className`) or Unistyles (`StyleSheet`).
+`init` installs Dorisha, adds its bundler plugin next to `unistyles/bundler` in `app.json`, writes a starter `src/dorisha.ts`, and asks which styling you want for components: Uniwind (`className`) or Unistyles (`StyleSheet`).
 
-Itasha is a NitroUI library with `nitro-ui` and `unistyles` as peer dependencies. The bundler plugin turns font folders into font families, reads font metrics, extracts the icon glyphs you use and generates the typings.
+Dorisha is a NitroUI library with `nitro-ui` and `unistyles` as peer dependencies. The bundler plugin turns font folders into font families, reads font metrics, extracts the icon glyphs you use and generates the typings.
 
 Icons come from [nitro-ui-vector-icons](https://anultravioletaurora.github.io/nitro-ui-vector-icons/). Add the packs you want:
 
@@ -27,11 +27,11 @@ bun add @nitro-ui-vector-icons/material-design-icons
 
 ## Your config
 
-```ts title="src/itasha.ts"
-import { defineItasha, defineFontFamily } from 'itasha/config'
+```ts title="src/dorisha.ts"
+import { defineDorisha, defineFontFamily } from 'dorisha/config'
 import MaterialDesignIcons from '@nitro-ui-vector-icons/material-design-icons'
 
-export default defineItasha({
+export default defineDorisha({
 	palettes: { haze: hazePalette },
 	modes: ['light', 'dark'],
 	radius: 10,
@@ -45,20 +45,20 @@ Palettes use [shadcn's token names](../../guides/configuration/#colour-tokens): 
 ## Wrap the app
 
 ```tsx title="src/index.tsx"
-import { ItashaProvider } from 'itasha/theme'
-import itasha from './itasha'
+import { DorishaProvider } from 'dorisha/theme'
+import dorisha from './dorisha'
 
 registerApp(() => (
-	<ItashaProvider config={itasha}>
+	<DorishaProvider config={dorisha}>
 		<App />
-	</ItashaProvider>
+	</DorishaProvider>
 ))
 ```
 
 ## Add components
 
 ```sh
-bunx itasha add button card
+bunx dorisha add button card
 ```
 
 The source lands in `src/components/ui/`. It's yours to edit.
@@ -66,7 +66,7 @@ The source lands in `src/components/ui/`. It's yours to edit.
 ## Build a screen
 
 ```tsx title="src/screens/now-playing.tsx"
-import { Text } from 'itasha'
+import { Text } from 'dorisha'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { toast } from 'nitro-ui-toasts'

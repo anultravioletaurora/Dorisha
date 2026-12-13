@@ -5,11 +5,11 @@ sidebar:
   order: 10
 ---
 
-Apps built with Itasha should feel right on every screen, not just a portrait phone. The rule is **adapt to the window and the input, not to the device name**. A foldable's inner screen, an iPad in a narrow Split View and a resized desktop window get the same layout if they're the same size.
+Apps built with Dorisha should feel right on every screen, not just a portrait phone. The rule is **adapt to the window and the input, not to the device name**. A foldable's inner screen, an iPad in a narrow Split View and a resized desktop window get the same layout if they're the same size.
 
 ## Window classes
 
-Itasha uses Material's window size classes as its default Unistyles breakpoints, and maps iOS size classes onto them, so both platforms use the same words.
+Dorisha uses Material's window size classes as its default Unistyles breakpoints, and maps iOS size classes onto them, so both platforms use the same words.
 
 | Class | Width (dp/pt) | Typical device | Navigation | Panes |
 | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Itasha uses Material's window size classes as its default Unistyles breakpoints,
 | `large` | 1200–1599 | large tablet, desktop window | sidebar | 2, plus a supporting pane |
 | `xlarge` | ≥ 1600 | desktop, external display | sidebar | 3 |
 
-Height classes (`compact` < 480, `medium`, `expanded` ≥ 900) catch landscape phones and tabletop half-screens. Override the thresholds in `defineItasha({ breakpoints })`.
+Height classes (`compact` < 480, `medium`, `expanded` ≥ 900) catch landscape phones and tabletop half-screens. Override the thresholds in `defineDorisha({ breakpoints })`.
 
 ## Knowing where you are
 
@@ -46,7 +46,7 @@ Folding, unfolding, resizing and rotating keep scroll position, focus and playba
 ## Components adapt for you
 
 - **Sheet:** a bottom sheet on `compact`; a side sheet or dialog on Android and a form sheet or popover on iOS when there's room.
-- **Toasts** ([nitro-ui-toasts](https://anultravioletaurora.github.io/nitro-ui-toasts/)): island or cutout on phones; a corner on tablets and desktops; never across a hinge. Itasha passes the window class and fold state through its adapter.
+- **Toasts** ([nitro-ui-toasts](https://anultravioletaurora.github.io/nitro-ui-toasts/)): island or cutout on phones; a corner on tablets and desktops; never across a hinge. Dorisha passes the window class and fold state through its adapter.
 - **Buttons and lists:** larger at a distance, never below 48 dp / 44 pt touch targets.
 - **Menus:** `<ContextMenu>` opens on long press with touch and on right-click with a pointer, using native menus.
 

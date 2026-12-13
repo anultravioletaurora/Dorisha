@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "classes": {
+    "DorishaSystem": {
+      "android": {
+        "implementation": {
+          "className": "HybridDorishaSystem"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridDorishaSystem"
+        },
+        "language": "swift"
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import type { FontAsset } from 'nitro-ui-renderer'
-import { getDorisha, type FontFamilyName, type Dorisha } from '../config'
+import { getDorisha, type FontFamilyName, type Dorisha, type RegisteredFontAsset } from '../config'
 import { useBoldText } from '../accessibility'
 import { useFontFamily } from '../theme'
 import { boldTextWeight, getFontFace, type FontFamily } from './family'
@@ -22,20 +22,22 @@ function familyOf(config: Dorisha, name: string): FontFamily | undefined {
  * @param italic Whether to use the italic face.
  * @param boldText Whether Bold Text is on. With the config's `boldText: 'system'`, picks a face 200 heavier.
  *
- * @returns `undefined` only when the config has no font families.
+ * @returns `undefined` only when the config has no font families. Typed as a `FontAsset` once your registered
+ * config declares families.
  */
 export function getFont(
 	family: FontFamilyName,
 	weight?: number,
 	italic?: boolean,
 	boldText = false,
-): FontAsset | undefined {
+): RegisteredFontAsset {
 	const config = getDorisha()
 	const resolved = familyOf(config, family)
-	if (resolved === undefined) return undefined
 	const requested = weight ?? config.fonts.defaultWeight
 	const bolder = boldText && config.fonts.boldText === 'system'
-	return getFontFace(resolved, bolder ? boldTextWeight(requested) : requested, italic)
+	const face: FontAsset | undefined =
+		resolved && getFontFace(resolved, bolder ? boldTextWeight(requested) : requested, italic)
+	return face as RegisteredFontAsset
 }
 
 /**
@@ -47,7 +49,7 @@ export function getFont(
  *
  * @example <Text font={useFont(600)}>Now playing</Text>
  */
-export function useFont(weight?: number, italic?: boolean): FontAsset | undefined {
+export function useFont(weight?: number, italic?: boolean): RegisteredFontAsset {
 	return getFont(useFontFamily(), weight, italic, useBoldText())
 }
 

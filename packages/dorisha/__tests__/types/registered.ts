@@ -12,6 +12,7 @@ import type {
 } from '../../src/config'
 import { useTheme, useThemeName, updateTheme, themed } from '../../src/theme'
 import { useMaterial } from '../../src/material'
+import { getFont, useFont } from '../../src/fonts'
 
 type Equal<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false
 const assert = <T extends true>() => undefined as unknown as T
@@ -47,6 +48,8 @@ assert<Equal<ThemeKey, 'background' | 'primary' | 'background-focus'>>()
 assert<Equal<ThemeValues['primary'], string>>()
 assert<Equal<ReturnType<typeof useThemeName>, ThemeName>>()
 assert<Equal<ReturnType<typeof useTheme>, ThemeValues>>()
+assert<Equal<ReturnType<typeof useFont>, FontAsset>>()
+assert<Equal<ReturnType<typeof getFont>, FontAsset>>()
 
 themed.background('primary')
 updateTheme('ocean_dark', (t) => ({ ...t, primary: '#fff' }))

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'unistyles'
-import type { ColorValue } from 'nitro-ui-renderer'
+import type { ColorValue, FontAsset } from 'nitro-ui-renderer'
 import type { LiquidGlassEffect } from 'nitro-ui-glass'
 import type { FontFamily, FontWeight } from './fonts/family'
 import { setActiveFontMetrics } from './fonts/active'
@@ -258,6 +258,16 @@ export type DisplayMode = RegisteredTypes['mode']
 export type FontFamilyName = RegisteredTypes['font']
 /** One of your materials' names. */
 export type MaterialName = RegisteredTypes['material']
+
+/**
+ * What `getFont` and `useFont` return: always a face once your registered config declares font families, and
+ * possibly `undefined` before you register one or when it has none.
+ */
+export type RegisteredFontAsset = string extends FontFamilyName
+	? FontAsset | undefined
+	: [FontFamilyName] extends [never]
+		? FontAsset | undefined
+		: FontAsset
 
 let registered: Dorisha | undefined
 

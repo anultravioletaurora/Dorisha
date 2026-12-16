@@ -67,6 +67,8 @@ abstract class HybridDorishaSystemSpec: HybridObject() {
     fun getAccessibilitySettings(): AccessibilitySettings
 
     fun setOnAccessibilitySettingsChange(listener: Callback<(settings: AccessibilitySettings) -> Unit>): Unit
+
+    fun setStatusBarScheme(scheme: StatusBarScheme): Unit
   }
 
   protected companion object Bridge {
@@ -95,6 +97,13 @@ abstract class HybridDorishaSystemSpec: HybridObject() {
     @Keep
     private fun setOnAccessibilitySettingsChange_cxx(listener: Callback<(settings: AccessibilitySettings) -> Unit>): Unit {
       HybridDorishaSystem.setOnAccessibilitySettingsChange(listener)
+    }
+
+    @JvmStatic
+    @DoNotStrip
+    @Keep
+    private fun setStatusBarScheme_cxx(scheme: StatusBarScheme): Unit {
+      HybridDorishaSystem.setStatusBarScheme(scheme)
     }
   }
 }

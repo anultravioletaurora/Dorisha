@@ -17,6 +17,7 @@
 #include <Dorisha/private/JAccessibilitySettings.hpp>
 #include <Dorisha/private/JCallback_void_AccessibilitySettings.hpp>
 #include <NitroModules/JNIConverter+Callback.hpp>
+#include <Dorisha/private/JStatusBarScheme.hpp>
 #include <Dorisha/private/JHybridDorishaSystemSpec.hpp>
 
 namespace margelo::nitro::dorisha {
@@ -74,6 +75,7 @@ namespace margelo::nitro::dorisha {
     static jdouble getDisplayScale();
     static jni::local_ref<JAccessibilitySettings> getAccessibilitySettings();
     static void setOnAccessibilitySettingsChange(const jni::local_ref<JCallback<margelo::nitro::dorisha::JCallback_void_AccessibilitySettings::JavaPart>>& listener);
+    static void setStatusBarScheme(const jni::local_ref<JStatusBarScheme>& scheme);
 
   protected:
     const std::shared_ptr<const HybridClass>& getHybridClass() override {

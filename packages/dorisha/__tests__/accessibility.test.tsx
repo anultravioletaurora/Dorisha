@@ -16,7 +16,13 @@ import { CONTRAST_AA, CONTRAST_AA_LARGE, CONTRAST_AAA, contrastRatio, relativeLu
 import { defineDorisha, defineFontFamily } from '../src/config'
 import { boldTextWeight, getFont, useFont } from '../src/fonts'
 import { DorishaProvider, updateTheme, useDorishaState, useTheme } from '../src/theme'
-import { DEFAULT_ACCESSIBILITY_SETTINGS, resetAccessibilitySettings, setAccessibilitySettings } from '../src/testing'
+import { onReduceTransparencyChange } from '../src/native'
+import {
+	DEFAULT_ACCESSIBILITY_SETTINGS,
+	resetAccessibilitySettings,
+	setAccessibilitySettings,
+	setReduceTransparency,
+} from '../src/testing'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -104,6 +110,20 @@ describe('accessibility hooks', () => {
 			screenReader: true,
 			fontScale: 1.35,
 		})
+	})
+})
+
+describe('dorisha/testing', () => {
+	it('calls Reduce Transparency listeners only when that setting changes, until they unsubscribe', () => {
+		const seen: boolean[] = []
+		const stop = onReduceTransparencyChange((enabled) => seen.push(enabled))
+		setReduceTransparency(true)
+		setAccessibilitySettings({ boldText: true })
+		setReduceTransparency(false)
+		stop()
+		setReduceTransparency(true)
+		expect(seen).toEqual([true, false])
+		resetAccessibilitySettings()
 	})
 })
 

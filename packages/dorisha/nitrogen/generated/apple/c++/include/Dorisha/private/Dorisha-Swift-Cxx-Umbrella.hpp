@@ -30,4 +30,5 @@
 #include <Dorisha/private/HybridDorishaSystemSpec_cxx-Swift.hpp>
 #include <Dorisha/private/AccessibilitySettings-Swift.hpp>
 #include <NitroModules/Callback.hpp>
+#include <Dorisha/private/StatusBarScheme-Swift.hpp>
 #include <NitroModules/Result.hpp>

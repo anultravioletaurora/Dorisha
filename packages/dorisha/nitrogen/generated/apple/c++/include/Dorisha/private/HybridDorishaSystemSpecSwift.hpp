@@ -61,6 +61,7 @@ namespace margelo::nitro::dorisha {
     static double getDisplayScale();
     static ::Dorisha::AccessibilitySettings getAccessibilitySettings();
     static void setOnAccessibilitySettingsChange(const Callback<void(const ::Dorisha::AccessibilitySettings&)>& listener);
+    static void setStatusBarScheme(::Dorisha::StatusBarScheme scheme);
 
   protected:
     const std::shared_ptr<const HybridClass>& getHybridClass() override {

@@ -1,5 +1,6 @@
 import { mock } from 'bun:test'
 import './bun'
+import type { ColorScheme } from './config'
 import type { AccessibilitySettings } from './specs/AccessibilitySettings'
 
 /** The settings a device has before a test changes them: everything off, default text size. */
@@ -13,6 +14,7 @@ export const DEFAULT_ACCESSIBILITY_SETTINGS: AccessibilitySettings = Object.free
 })
 
 let settings: AccessibilitySettings = DEFAULT_ACCESSIBILITY_SETTINGS
+let platformColorScheme: PlatformColorScheme | undefined
 const listeners = new Set<(settings: AccessibilitySettings) => void>()
 
 /**
@@ -21,6 +23,9 @@ const listeners = new Set<(settings: AccessibilitySettings) => void>()
  */
 mock.module(new URL('./native.ts', import.meta.url).pathname, () => ({
 	getDisplayScale: () => 3,
+	setPlatformColorScheme: (chosen: ColorScheme | 'system', inUse: ColorScheme) => {
+		platformColorScheme = { chosen, inUse }
+	},
 	getAccessibilitySettings: () => settings,
 	onAccessibilitySettingsChange: (listener: (settings: AccessibilitySettings) => void) => {
 		listeners.add(listener)
@@ -65,4 +70,22 @@ export function resetAccessibilitySettings(): void {
  */
 export function setReduceTransparency(enabled: boolean): void {
 	setAccessibilitySettings({ reduceTransparency: enabled })
+}
+
+/** What `DorishaProvider` last told the platform. */
+export interface PlatformColorScheme {
+	/** The scheme of the display mode the user chose, or `'system'` when it's left to the device. */
+	chosen: ColorScheme | 'system'
+	/** The scheme of the display mode showing, which the status bar icons contrast with. */
+	inUse: ColorScheme
+}
+
+/** What `DorishaProvider` last told the platform about the colour scheme, or `undefined` before it has. */
+export function getPlatformColorScheme(): PlatformColorScheme | undefined {
+	return platformColorScheme
+}
+
+/** Forgets what `DorishaProvider` told the platform, so a test can check whether it says anything. */
+export function resetPlatformColorScheme(): void {
+	platformColorScheme = undefined
 }

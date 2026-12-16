@@ -12,6 +12,8 @@ namespace Dorisha { class HybridDorishaSystemSpec_cxx; }
 // Forward declaration of `AccessibilitySettings` to properly resolve imports.
 namespace Dorisha { class AccessibilitySettings; }
 #include <NitroModules/Callback.hpp>
+// Forward declaration of `StatusBarScheme` to properly resolve imports.
+namespace Dorisha { class StatusBarScheme; }
 #include <NitroModules/Result.hpp>
 #include <NitroModules/HybridObject.hpp>
 // Forward declaration of `HybridDorishaSystemSpecSwift` to properly resolve imports.

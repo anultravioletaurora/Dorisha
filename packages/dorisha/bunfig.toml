@@ -3,3 +3,5 @@ preload = ["./__tests__/support/setup.ts", "./src/testing.ts"]
 root = "./__tests__"
 coverageThreshold = { lines = 0.95, functions = 0.9 }
 coverageSkipTestFiles = true
+# Mocks and fixtures for the tests, not code Dorisha ships
+coveragePathIgnorePatterns = ["__tests__/support/**"]

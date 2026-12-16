@@ -161,4 +161,13 @@ public final class HybridDorishaSystemSpec_cxx {
       return bridge.Result_void.withError(error.toCpp())
     }
   }
+
+  public class func setStatusBarScheme(scheme: StatusBarScheme) -> bridge.Result_void {
+    do {
+      try HybridDorishaSystem.setStatusBarScheme(scheme: scheme)
+      return bridge.Result_void.withValue()
+    } catch {
+      return bridge.Result_void.withError(error.toCpp())
+    }
+  }
 }

@@ -49,11 +49,19 @@ namespace margelo::nitro::dorisha {
     }
   }
 
+  void HybridDorishaSystemSpecSwift::setStatusBarScheme(::Dorisha::StatusBarScheme scheme) {
+    auto __result = ::Dorisha::HybridDorishaSystemSpec_cxx::setStatusBarScheme(scheme);
+    if (__result.hasError()) [[unlikely]] {
+      std::rethrow_exception(__result.error());
+    }
+  }
+
   const std::shared_ptr<const HybridClass>& HybridDorishaSystemSpecSwift::Class::get() {
     static const auto hybridClass = HybridClass::create<Class>([](HybridClass& clazz) {
       clazz.registerStaticHybridMethod("getDisplayScale", &HybridDorishaSystemSpecSwift::getDisplayScale);
       clazz.registerStaticHybridMethod("getAccessibilitySettings", &HybridDorishaSystemSpecSwift::getAccessibilitySettings);
       clazz.registerStaticHybridMethod("setOnAccessibilitySettingsChange", &HybridDorishaSystemSpecSwift::setOnAccessibilitySettingsChange);
+      clazz.registerStaticHybridMethod("setStatusBarScheme", &HybridDorishaSystemSpecSwift::setStatusBarScheme);
     });
     return hybridClass;
   }

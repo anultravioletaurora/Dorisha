@@ -23,6 +23,7 @@ import {
 	type ThemeValues,
 } from '../config'
 import { useIncreaseContrast } from '../accessibility'
+import { setPlatformColorScheme } from '../native'
 import { setActiveFontMetrics } from '../fonts/active'
 import { DEFAULT_FONT_METRICS } from '../fonts/metrics'
 
@@ -83,6 +84,10 @@ function useSettings(config: Dorisha): Required<DorishaSettings> {
  * Styles from `StyleSheet.create` switch natively without rendering again. Components that read `useTheme()` render
  * again when the theme changes.
  *
+ * The platform follows the user's choice as well: the status bar shows dark icons on a light theme and light icons on
+ * a dark one, and native sheets, menus and alerts match. Turn this off with `platformColorScheme: false` in
+ * `defineDorisha`.
+ *
  * @param props.config Your config. Defaults to the one `defineDorisha` last created.
  * @param props.children Your app, which reads the theme through Dorisha's hooks.
  *
@@ -112,6 +117,14 @@ export function DorishaProvider({ config, children }: { config?: RegisteredDoris
 	useLayoutEffect(() => {
 		UnistylesRuntime.setTheme(applied as never)
 	}, [applied])
+
+	// The platform follows the user's choice too: the status bar, and native sheets, menus and alerts. 'system' stays
+	// with the device, which keeps useColorScheme() reporting the device for 'system' to resolve against.
+	const scheme = dorisha.colorScheme(palette, mode)
+	useLayoutEffect(() => {
+		if (!dorisha.platformColorScheme) return
+		setPlatformColorScheme(appearance === 'system' ? 'system' : scheme, scheme)
+	}, [dorisha, appearance, scheme])
 
 	const value = useMemo(
 		() =>

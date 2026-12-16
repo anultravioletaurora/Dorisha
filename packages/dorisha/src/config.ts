@@ -4,6 +4,7 @@ import type { LiquidGlassEffect } from 'nitro-ui-glass'
 import type { FontFamily, FontWeight } from './fonts/family'
 import { setActiveFontMetrics } from './fonts/active'
 import { DEFAULT_FONT_METRICS } from './fonts/metrics'
+import { relativeLuminance } from './color'
 
 export { defineFontFamily, type FontFamily, type FontWeight } from './fonts/family'
 export type { FontMetrics } from './fonts/metrics'
@@ -12,6 +13,9 @@ type Values = Record<string, ColorValue>
 
 /** The colours of one palette in each display mode. */
 export type PaletteModes = Record<string, Values>
+
+/** Whether a display mode is light or dark to the platform: its status bar, and native sheets, menus and alerts. */
+export type ColorScheme = 'light' | 'dark'
 
 /** `'system'` follows the device's light or dark setting. */
 export type Appearance<Mode extends string = string> = 'system' | Mode
@@ -115,6 +119,19 @@ export interface DorishaInput<
 		theme: PaletteValues<Palettes> & Derived,
 		context: { palette: PaletteName<Palettes>; mode: ModeName<Palettes> },
 	) => Partial<PaletteValues<Palettes> & Derived>
+	/**
+	 * Whether each display mode is light or dark to the platform, for modes Dorisha can't tell by itself. `light` and
+	 * `dark` are what they say. Any other mode, such as `oled`, is judged by its theme's `background` colour, and is
+	 * dark without one.
+	 *
+	 * @example { sepia: 'light' }
+	 */
+	colorSchemes?: Partial<Record<ModeName<Palettes>, ColorScheme>>
+	/**
+	 * Whether `DorishaProvider` tells the platform which display mode the user chose, so the status bar and native
+	 * sheets, menus and alerts follow it rather than the device. Defaults to `true`.
+	 */
+	platformColorScheme?: boolean
 	/** Used until settings say otherwise, and when there is no settings source. */
 	initial?: Partial<DorishaSettings<PaletteName<Palettes>, ModeName<Palettes>, keyof Families & string>>
 	/** Your store of the user's choices. Without one, Dorisha keeps to `initial`. */
@@ -218,6 +235,18 @@ export interface Dorisha<T extends DorishaTypes = DorishaTypes> {
 		palette: T['palette'],
 		systemScheme: 'light' | 'dark' | null | undefined,
 	): T['themeName']
+	/**
+	 * Whether a theme is light or dark to the platform: from `colorSchemes`, then the mode's name (`light` or `dark`),
+	 * then the theme's `background` colour.
+	 *
+	 * @param palette A palette's name.
+	 * @param mode A display mode's name.
+	 *
+	 * @example dorisha.colorScheme('haze', 'oled') // 'dark'
+	 */
+	colorScheme(palette: T['palette'], mode: T['mode']): ColorScheme
+	/** Whether `DorishaProvider` tells the platform which display mode the user chose. */
+	readonly platformColorScheme: boolean
 	/**
 	 * Whether `key` names a value every theme has, such as `'primary'`.
 	 *
@@ -374,6 +403,17 @@ export function defineDorisha<
 
 	const themeKeys = Object.keys(themes[defaultThemeName]) as (keyof Theme & string)[]
 
+	const colorSchemes = (input.colorSchemes ?? {}) as Partial<Record<string, ColorScheme>>
+	const colorScheme = (palette: PaletteName<Palettes>, mode: ModeName<Palettes>): ColorScheme => {
+		const chosen = colorSchemes[mode]
+		if (chosen !== undefined) return chosen
+		if (mode === 'light' || mode === 'dark') return mode as ColorScheme
+		const background = (themes[themeName(palette, mode)] as Values | undefined)?.background
+		if (background === undefined) return 'dark'
+		// Light when dark text reads better on it than light text: above the luminance where the two contrast equally.
+		return relativeLuminance(background) > 0.179 ? 'light' : 'dark'
+	}
+
 	const dorisha = {
 		themes,
 		palettes,
@@ -397,6 +437,8 @@ export function defineDorisha<
 		resolveDisplayMode,
 		resolveThemeName: (appearance, palette, systemScheme) =>
 			themeName(palette, resolveDisplayMode(appearance, systemScheme)),
+		colorScheme,
+		platformColorScheme: input.platformColorScheme ?? true,
 		isThemeKey: (key: string): key is keyof Theme & string => key in themes[defaultThemeName],
 		themeKeys,
 	} satisfies Dorisha<{

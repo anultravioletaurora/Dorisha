@@ -16,6 +16,7 @@ target_sources(Dorisha PRIVATE
   "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JAccessibilitySettings.cpp"
   "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JCallback_void_AccessibilitySettings.cpp"
   "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JHybridDorishaSystemSpec.cpp"
+  "${CMAKE_CURRENT_LIST_DIR}/../android/c++/JStatusBarScheme.cpp"
   "${CMAKE_CURRENT_LIST_DIR}/../shared/c++/DorishaCxxModule.cpp"
 )
 

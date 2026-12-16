@@ -17,7 +17,7 @@ import {
 	useTheme,
 	useThemeName,
 } from '../src/theme'
-import { setReduceTransparency } from '../src/testing'
+import { getPlatformColorScheme, resetPlatformColorScheme, setReduceTransparency } from '../src/testing'
 import { device } from './support/setup'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
@@ -64,8 +64,9 @@ const palettes = {
 
 let store = createStore({ palette: 'haze', appearance: 'system', font: 'allo' })
 
-function makeDorisha() {
+function makeDorisha(options: { platformColorScheme?: boolean } = {}) {
 	return defineDorisha({
+		...options,
 		palettes,
 		modes: ['light', 'dark', 'oled'],
 		fonts: { families: { allo, figtree }, default: 'allo', defaultWeight: 300 },
@@ -163,6 +164,26 @@ describe('DorishaProvider', () => {
 		expect(seen.name).toBe('ocean_dark')
 		expect(seen.primary).toBe('#4fc3f7')
 		expect(setTheme).toHaveBeenLastCalledWith('ocean_dark')
+	})
+
+	it("tells the platform the user's choice, and the scheme in use for the status bar", async () => {
+		await mount()
+		expect(getPlatformColorScheme()).toEqual({ chosen: 'system', inUse: 'light' })
+		await act(async () => store.set({ appearance: 'oled' }))
+		expect(getPlatformColorScheme()).toEqual({ chosen: 'dark', inUse: 'dark' })
+		await act(async () => store.set({ appearance: 'light' }))
+		expect(getPlatformColorScheme()).toEqual({ chosen: 'light', inUse: 'light' })
+		await act(async () => store.set({ appearance: 'system' }))
+		expect(getPlatformColorScheme()).toEqual({ chosen: 'system', inUse: 'light' })
+	})
+
+	it('leaves the platform to the device when the config opts out', async () => {
+		dorisha = makeDorisha({ platformColorScheme: false })
+		resetPlatformColorScheme()
+		store.set({ appearance: 'dark' })
+		await mount()
+		expect(seen.name).toBe('haze_dark')
+		expect(getPlatformColorScheme()).toBeUndefined()
 	})
 
 	it('does not render again for an unrelated store update with equal settings', async () => {

@@ -1,3 +1,5 @@
+import { Appearance } from 'nitro-ui-renderer'
+import type { ColorScheme } from './config'
 import type { AccessibilitySettings } from './specs/AccessibilitySettings'
 import { DorishaSystem } from './specs/DorishaSystem.nitro'
 import { createSystem } from './system'
@@ -32,3 +34,15 @@ export const isReduceTransparencyEnabled: () => boolean = system.isReduceTranspa
  */
 export const onReduceTransparencyChange: (listener: (enabled: boolean) => void) => () => void =
 	system.onReduceTransparencyChange
+
+/**
+ * Tells the platform which colour scheme the user chose, so native sheets, menus and alerts follow it, and shows the
+ * status bar icons for the scheme in use: dark on a light app, light on a dark one. `DorishaProvider` calls this.
+ *
+ * @param chosen The scheme of the display mode the user chose, or `'system'` to leave it to the device.
+ * @param inUse The scheme of the display mode showing now.
+ */
+export function setPlatformColorScheme(chosen: ColorScheme | 'system', inUse: ColorScheme): void {
+	Appearance.setColorScheme(chosen === 'system' ? 'auto' : chosen)
+	DorishaSystem.setStatusBarScheme(inUse)
+}

@@ -10,7 +10,10 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.view.accessibility.AccessibilityManager
+import androidx.core.view.WindowCompat
+import androidx.fragment.app.FragmentActivity
 import com.margelo.nitro.core.Callback
+import com.margelo.nitro.renderer.ActivityAttachment
 import com.margelo.nitro.renderer.AndroidHost
 
 class HybridDorishaSystem : HybridDorishaSystemSpec() {
@@ -58,6 +61,33 @@ class HybridDorishaSystem : HybridDorishaSystemSpec() {
         @Suppress("UNCHECKED_CAST")
         (listener as? Callback.Arity1<AccessibilitySettings, Unit>)?.callAndForget(settings)
       }
+    }
+
+    private var statusBarScheme: StatusBarScheme? = null
+
+    // The activity can be recreated, or replaced after a reload, with the theme's status bar icons again.
+    private val statusBarAttachment by lazy {
+      object : ActivityAttachment {
+        override fun onActivityAttached(activity: FragmentActivity) = applyStatusBarScheme(activity)
+
+        override fun onActivityDetached() = Unit
+      }.also { AndroidHost.register(it) }
+    }
+
+    override fun setStatusBarScheme(scheme: StatusBarScheme) {
+      statusBarScheme = scheme
+      main.post {
+        statusBarAttachment
+        runCatching { AndroidHost.activity }.getOrNull()?.let(::applyStatusBarScheme)
+      }
+    }
+
+    // Dark icons on a light app, light icons on a dark one.
+    private fun applyStatusBarScheme(activity: FragmentActivity) {
+      val scheme = statusBarScheme ?: return
+      val window = activity.window
+      WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightStatusBars =
+        scheme == StatusBarScheme.LIGHT
     }
 
     override fun setOnAccessibilitySettingsChange(listener: Callback<(AccessibilitySettings) -> Unit>) {

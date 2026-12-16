@@ -25,6 +25,7 @@ public protocol HybridDorishaSystemSpec_protocol: HybridDorishaSystemSpec_base, 
   static func getDisplayScale() throws -> Double
   static func getAccessibilitySettings() throws -> AccessibilitySettings
   static func setOnAccessibilitySettingsChange(listener: any Callback<(/* settings */ AccessibilitySettings), Void>) throws -> Void
+  static func setStatusBarScheme(scheme: StatusBarScheme) throws -> Void
 }
 
 public extension HybridDorishaSystemSpec_protocol {

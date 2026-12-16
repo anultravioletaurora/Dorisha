@@ -41,14 +41,49 @@ With Uniwind they become classes (`bg-primary`, `text-muted-foreground`, `border
 A palette provides the tokens for each mode:
 
 ```ts
+const hazeDark = { background: '#0a0a0a', foreground: '#fafafa', primary: '#a78bfa', /* … */ }
+
 const haze = definePalette({
 	light: { background: '#ffffff', foreground: '#0a0a0a', primary: '#6d28d9', /* … */ },
-	dark: { background: '#0a0a0a', foreground: '#fafafa', primary: '#a78bfa', /* … */ },
-	oled: { extends: 'dark', background: '#000000' },
+	dark: hazeDark,
+	oled: { ...hazeDark, background: '#000000' },
 })
 ```
 
 Two palettes and three modes give six typed themes (`haze_light`, `haze_dark`, …). You declare the palettes; Dorisha builds the matrix.
+
+## Light and dark on the platform
+
+The user's appearance choice reaches the platform too, with nothing to set up. When they pick a mode in your settings, `<DorishaProvider>` tells iOS and Android, so:
+
+- the status bar shows dark icons on a light theme and light icons on a dark one, even when the device is set the other way;
+- native sheets, menus, alerts and pickers take the same light or dark look.
+
+`'system'` leaves it to the device, and everything follows the device as it changes.
+
+Dorisha works out whether each mode is light or dark. `light` and `dark` are what they say. Any other mode, such as `oled` or `sepia`, is judged by its theme's `background`: a light background makes a light mode. A mode without a `background` counts as dark. Name the scheme yourself when the background doesn't tell:
+
+```ts
+defineDorisha({
+	palettes,
+	colorSchemes: { sepia: 'light' },
+})
+```
+
+`dorisha.colorScheme(palette, mode)` returns the scheme for any theme, if you need it elsewhere.
+
+To keep native UI on the device's setting whatever the user picks, opt out:
+
+```ts
+defineDorisha({ palettes, platformColorScheme: false })
+```
+
+### How it's applied
+
+- **iOS**: the app's windows take the chosen interface style (`overrideUserInterfaceStyle`), and the status bar follows it.
+- **Android**: the app's night mode follows the choice (`AppCompatDelegate`), and Dorisha sets the status bar icons on the activity's window. It sets them again when the activity is recreated, so this works whether or not your activity handles `uiMode` changes itself.
+
+Both go through NitroUI's `Appearance.setColorScheme`. Don't call it yourself while this is on, or the two will fight over the scheme.
 
 ## Other tokens
 

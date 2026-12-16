@@ -79,6 +79,41 @@ describe('defineDorisha', () => {
 		expect(dorisha.settings.get()).toEqual(dorisha.initial)
 	})
 
+	it('knows light and dark modes by name, and judges others by their background', () => {
+		expect(dorisha.colorScheme('haze', 'light')).toBe('light')
+		expect(dorisha.colorScheme('haze', 'dark')).toBe('dark')
+		expect(dorisha.colorScheme('haze', 'oled')).toBe('dark')
+		const sepia = defineDorisha({
+			palettes: {
+				paper: {
+					light: palette('#ffffff', '#000000'),
+					sepia: palette('#f4ecd8', '#5b4636'),
+					dim: palette('#2b2b2b', '#cccccc'),
+				},
+			},
+		})
+		expect(sepia.colorScheme('paper', 'sepia')).toBe('light')
+		expect(sepia.colorScheme('paper', 'dim')).toBe('dark')
+		expect(sepia.platformColorScheme).toBe(true)
+	})
+
+	it('takes a scheme you give a mode over its name or background', () => {
+		const custom = defineDorisha({
+			palettes: { haze: palettes.haze },
+			colorSchemes: { oled: 'light', dark: 'light' },
+			platformColorScheme: false,
+		})
+		expect(custom.colorScheme('haze', 'oled')).toBe('light')
+		expect(custom.colorScheme('haze', 'dark')).toBe('light')
+		expect(custom.colorScheme('haze', 'light')).toBe('light')
+		expect(custom.platformColorScheme).toBe(false)
+	})
+
+	it('counts a mode without a background as dark', () => {
+		const plain = defineDorisha({ palettes: { mono: { light: { ink: '#000000' }, night: { ink: '#ffffff' } } } })
+		expect(plain.colorScheme('mono', 'night')).toBe('dark')
+	})
+
 	it('rejects a palette missing a mode', () => {
 		expect(() =>
 			defineDorisha({

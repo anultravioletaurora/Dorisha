@@ -11,6 +11,7 @@
 #include <Dorisha/private/JAccessibilitySettings.hpp>
 #include <Dorisha/private/JCallback_void_AccessibilitySettings.hpp>
 #include <NitroModules/JNIConverter+Callback.hpp>
+#include <Dorisha/private/JStatusBarScheme.hpp>
 
 namespace margelo::nitro::dorisha {
 
@@ -33,11 +34,17 @@ namespace margelo::nitro::dorisha {
     __method(JHybridDorishaSystemSpec::JavaPart::javaClassStatic(), listener);
   }
 
+  void JHybridDorishaSystemSpec::setStatusBarScheme(const jni::local_ref<JStatusBarScheme>& scheme) {
+    static const auto __method = JHybridDorishaSystemSpec::JavaPart::javaClassStatic()->getStaticMethod<void(jni::alias_ref<JStatusBarScheme> /* scheme */)>("setStatusBarScheme_cxx");
+    __method(JHybridDorishaSystemSpec::JavaPart::javaClassStatic(), scheme);
+  }
+
   const std::shared_ptr<const HybridClass>& JHybridDorishaSystemSpec::Class::get() {
     static const auto hybridClass = HybridClass::create<Class>([](HybridClass& clazz) {
       clazz.registerStaticHybridMethod("getDisplayScale", &JHybridDorishaSystemSpec::getDisplayScale);
       clazz.registerStaticHybridMethod("getAccessibilitySettings", &JHybridDorishaSystemSpec::getAccessibilitySettings);
       clazz.registerStaticHybridMethod("setOnAccessibilitySettingsChange", &JHybridDorishaSystemSpec::setOnAccessibilitySettingsChange);
+      clazz.registerStaticHybridMethod("setStatusBarScheme", &JHybridDorishaSystemSpec::setStatusBarScheme);
     });
     return hybridClass;
   }

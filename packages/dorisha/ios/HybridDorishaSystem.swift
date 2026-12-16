@@ -23,6 +23,9 @@ final class HybridDorishaSystem: HybridDorishaSystemSpec {
     return DispatchQueue.main.sync { MainActor.assumeIsolated(read) }
   }
 
+  /// The status bar follows the interface style, which `Appearance.setColorScheme` already sets.
+  static func setStatusBarScheme(scheme: StatusBarScheme) throws {}
+
   static func getDisplayScale() throws -> Double {
     onMain { Double(UIScreen.main.scale) }
   }

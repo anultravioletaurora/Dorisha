@@ -1,4 +1,36 @@
+# Dependencies
 node_modules/
+
+# macOS and editors
 .DS_Store
-packages/*/.build/
-packages/*/.swiftpm/
+.idea/
+*.swp
+
+# Swift packages and Xcode
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# NitroUI's disposable build settings, wrapper packages and build output
+.nitro/
+
+# Android and Gradle
+.gradle/
+.kotlin/
+.cxx/
+local.properties
+**/android/**/build/
+*.apk
+*.aab
+
+# Tests and CI
+coverage/
+harness-*.log
+*.tsbuildinfo
+
+# Local environment
+.env
+.env.*
+!.env.example

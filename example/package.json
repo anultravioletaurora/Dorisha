@@ -17,11 +17,11 @@
 		"nitro-ui-core": "0.6.1",
 		"nitro-ui-glass": "0.6.1",
 		"nitro-ui-renderer": "0.6.1",
-		"react": "19.3.0",
+		"react": "19.3.1",
 		"unistyles": "0.1.0"
 	},
 	"devDependencies": {
-		"@types/react": "19.3.0",
+		"@types/react": "19.3.4",
 		"nitro-ui-harness": "0.6.1",
 		"typescript": "7.0.2"
 	}

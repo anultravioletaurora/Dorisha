@@ -1,5 +1,16 @@
 import type { AccessibilitySettings } from './specs/AccessibilitySettings'
 
+const SETTING_KEYS = [
+	'reduceTransparency',
+	'reduceMotion',
+	'boldText',
+	'increaseContrast',
+	'screenReader',
+	'fontScale',
+] as const satisfies readonly (keyof AccessibilitySettings)[]
+
+const sameSettings = (a: AccessibilitySettings, b: AccessibilitySettings) => SETTING_KEYS.every((key) => a[key] === b[key])
+
 /** What Dorisha needs from the platform: the native module, or a stand-in in tests. */
 export interface SystemSpec {
 	/** Device pixels per point. */
@@ -24,7 +35,11 @@ export function createSystem(spec: SystemSpec) {
 	const getAccessibilitySettings = (): AccessibilitySettings => {
 		// Once observing, the listener keeps this current. Until then, read the platform each time.
 		if (observing && settings !== undefined) return settings
-		return (settings = spec.getAccessibilitySettings())
+		// The platform returns a new object on every read. Keep the last one while nothing in it changed, so
+		// useSyncExternalStore sees the same snapshot and doesn't render in a loop.
+		const next = spec.getAccessibilitySettings()
+		if (settings !== undefined && sameSettings(settings, next)) return settings
+		return (settings = next)
 	}
 
 	const onAccessibilitySettingsChange = (listener: (settings: AccessibilitySettings) => void): (() => void) => {

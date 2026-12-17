@@ -15,18 +15,17 @@ let cxxSettings: [CXXSetting] = [
 ]
 let swiftSources = ["ios", "\(generated)/apple/swift"]
 let bridgeSources = ["c++", "Dorisha-Swift-Cxx-Bridge.cpp", "DorishaAutolinking.cpp"]
-// Handwritten C++ in cpp/ is shared with Android and compiles with the generated shared C++.
-let userCxxSources = ["cpp"].filter(exists)
+// Handwritten C++ in cpp/ is shared with Android and compiles with the generated shared C++. Dorisha always ships it,
+// so it isn't checked with FileManager: an app links cpp/ into its wrapper package as a symlink, and Xcode's sandboxed
+// manifest evaluation can't see through it, so a check would quietly drop the folder.
+let userCxxSources = ["cpp"]
 let cxxSources = ["\(generated)/shared/c++"] + userCxxSources
 func userHeaderSearchPaths(relativeTo targetPath: String) -> [CXXSetting] {
   let packageDirectory = URL(fileURLWithPath: Context.packageDirectory)
   let targetComponents = packageDirectory.appendingPathComponent(targetPath).standardizedFileURL.pathComponents
   return userCxxSources.map { source in
-    let sourceURL = packageDirectory.appendingPathComponent(source)
-    var isDirectory: ObjCBool = false
-    FileManager.default.fileExists(atPath: sourceURL.path, isDirectory: &isDirectory)
-    let directory = isDirectory.boolValue ? sourceURL : sourceURL.deletingLastPathComponent()
-    let headerComponents = directory.standardizedFileURL.pathComponents
+    // Every entry is a directory, and its headers sit at its top level
+    let headerComponents = packageDirectory.appendingPathComponent(source).standardizedFileURL.pathComponents
     let commonCount = zip(targetComponents, headerComponents).prefix { $0.0 == $0.1 }.count
     let relativeComponents =
       Array(repeating: "..", count: targetComponents.count - commonCount)
@@ -96,12 +95,6 @@ let package = Package(
   ],
   cxxLanguageStandard: .cxx20
 )
-
-func exists(_ path: String) -> Bool {
-  FileManager.default.fileExists(
-    atPath: URL(fileURLWithPath: Context.packageDirectory).appendingPathComponent(path).path
-  )
-}
 
 func excludes(in path: String, keeping sources: [String]) -> [String] {
   var parents: Set<String> = [""]

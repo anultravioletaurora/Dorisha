@@ -37,6 +37,24 @@ describe('createSystem', () => {
 		expect(system.isReduceTransparencyEnabled()).toBe(false)
 	})
 
+	it('keeps the same settings object before listening while nothing changes, as useSyncExternalStore needs', () => {
+		// Like the native module: a new object on every read
+		let boldText = false
+		const spec = {
+			getDisplayScale: () => 3,
+			getAccessibilitySettings: () => ({ ...DEFAULT_ACCESSIBILITY_SETTINGS, boldText }),
+			setOnAccessibilitySettingsChange: () => {},
+		}
+		const system = createSystem(spec)
+		const first = system.getAccessibilitySettings()
+		expect(system.getAccessibilitySettings()).toBe(first)
+		boldText = true
+		const second = system.getAccessibilitySettings()
+		expect(second).not.toBe(first)
+		expect(second.boldText).toBe(true)
+		expect(system.getAccessibilitySettings()).toBe(second)
+	})
+
 	it('keeps one settings object while listening, and a new one after each change', () => {
 		const { spec, change } = fakeSpec()
 		const system = createSystem(spec)

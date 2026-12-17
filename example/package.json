@@ -1,0 +1,28 @@
+{
+	"name": "dorisha-example",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"postinstall": "nitro-ui prepare",
+		"start": "nitro-ui start",
+		"ios": "nitro-ui ios",
+		"android": "nitro-ui android",
+		"test:ios": "nitro-ui test --platform ios",
+		"test:android": "nitro-ui test --platform android",
+		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"dorisha": "workspace:*",
+		"nitro-ui-cli": "0.6.1",
+		"nitro-ui-core": "0.6.1",
+		"nitro-ui-glass": "0.6.1",
+		"nitro-ui-renderer": "0.6.1",
+		"react": "19.3.0",
+		"unistyles": "0.1.0"
+	},
+	"devDependencies": {
+		"@types/react": "19.3.0",
+		"nitro-ui-harness": "0.6.1",
+		"typescript": "7.0.2"
+	}
+}

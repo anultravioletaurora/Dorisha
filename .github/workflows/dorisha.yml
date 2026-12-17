@@ -1,0 +1,163 @@
+name: Dorisha
+
+on:
+  push:
+    branches: [main]
+    paths: ['packages/**', 'example/**', 'package.json', 'bun.lock', '.github/workflows/dorisha.yml']
+  pull_request:
+    paths: ['packages/**', 'example/**', 'package.json', 'bun.lock', '.github/workflows/dorisha.yml']
+  workflow_dispatch:
+    inputs:
+      test_pattern:
+        description: 'Harness test name pattern (-t), empty for all'
+        required: false
+        default: ''
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  BUN_VERSION: 1.4.2
+
+jobs:
+  typecheck:
+    name: Typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      # The example's postinstall prepares native projects; type checks don't need them
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - name: Package, tests and type-level tests
+        run: bun run typecheck
+      - name: Example app
+        run: bun run --cwd example typecheck
+
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile --ignore-scripts
+      # Includes color-native.test.ts, which compiles cpp/ColorMath.hpp and checks it against the JS copy
+      - name: Test with coverage
+        run: bun test --cwd packages/dorisha --coverage
+
+  package:
+    name: Package contents
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - name: Publish dry run
+        working-directory: packages/dorisha
+        run: npm publish --dry-run
+      - name: Native sources are in the tarball
+        working-directory: packages/dorisha
+        run: |
+          files=$(npm pack --dry-run --json | jq -r '.[0].files[].path')
+          for required in Package.swift cpp/ColorMath.hpp cpp/HybridDorishaColor.hpp ios/HybridDorishaSystem.swift \
+            android/src/main/java/com/margelo/nitro/dorisha/HybridDorishaSystem.kt nitro.json; do
+            grep -qx "$required" <<<"$files" || { echo "::error::$required is missing from the package"; exit 1; }
+          done
+
+  android:
+    name: Android emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - name: Android SDK packages NitroUI builds with
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "ndk;29.0.14206865" "cmake;3.22.1" > /dev/null
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - run: bun install --frozen-lockfile
+      - name: Harness tests
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          TEST_PATTERN: ${{ inputs.test_pattern }}
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          working-directory: example
+          script: bash -c 'args=(--platform android --device emulator-5554 --launch-timeout 300000); [[ -n "$TEST_PATTERN" ]] && args+=(-t "$TEST_PATTERN"); bunx nitro-ui test "${args[@]}" 2>&1 | tee ../harness-android.log; exit ${PIPESTATUS[0]}'
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: harness-android
+          path: harness-android.log
+          retention-days: 14
+
+  ios:
+    name: iOS simulator
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - name: Select Xcode 27
+        run: |
+          xcode=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
+          if [[ -z "$xcode" ]]; then
+            echo "::error::NitroUI needs Xcode 27, and this runner image has: $(ls -d /Applications/Xcode*.app | xargs -n1 basename | tr '\n' ' ')"
+            exit 1
+          fi
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+      - run: bun install --frozen-lockfile
+      - name: Create and boot a simulator
+        id: sim
+        run: |
+          runtime=$(xcrun simctl list runtimes available | awk '/^iOS/ {id=$NF} END {print id}')
+          device=$(xcrun simctl list devicetypes | awk -F'[()]' '/iPhone [0-9]+ Pro \(/ {id=$2} END {print id}')
+          udid=$(xcrun simctl create "Dorisha Harness $GITHUB_RUN_ID" "$device" "$runtime")
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+      - name: Harness tests
+        working-directory: example
+        env:
+          TEST_PATTERN: ${{ inputs.test_pattern }}
+        run: |
+          args=(--platform ios --device ${{ steps.sim.outputs.udid }} --launch-timeout 300000)
+          [[ -n "$TEST_PATTERN" ]] && args+=(-t "$TEST_PATTERN")
+          bunx nitro-ui test "${args[@]}" 2>&1 | tee ../harness-ios.log
+          exit ${PIPESTATUS[0]}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: harness-ios
+          path: harness-ios.log
+          retention-days: 14

@@ -31,7 +31,7 @@ Dorisha can't ship patches to NitroUI or Unistyles, so these need to land upstre
 ## Materials
 
 - A blur view for iOS < 26, unless Dorisha ships its own.
-- Material 3 Expressive on Android: shape-bounded ripples, native elevation, shape morphing and Material You colours.
+- Material 3 Expressive on Android: shape-bounded ripples, native elevation, shape morphing and Material You colors.
 - Liquid Glass morphing between surfaces and the glass button styles.
 - A reactive Reduce Transparency setting.
 - Unistyles binding props on third-party native views such as the glass view.

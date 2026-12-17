@@ -78,10 +78,10 @@ If a material defines `glass` but not `material`, Dorisha derives the Material 3
 
 - Material 3 colour roles are generated from your theme's source colour with Google's HCT tonal-palette algorithm. Apps that already define the roles can supply them instead.
 - `tonal.dynamicColor: true` uses the wallpaper-based Material You palette on Android 12+.
-- Glass tint, M3 roles and solid colours all follow the active Unistyles theme. A theme switch updates them natively, without a re-render.
+- Glass tint, M3 roles and solid colors all follow the active Unistyles theme. A theme switch updates them natively, without a re-render.
 - Glass follows the *app's* light or dark mode, not the system's.
 - Text and icons on a surface default to its `on*` colour, with a dev-mode contrast check.
 
 ## Components with a material prop
 
-The registry's `Card`, `SheetContent` and toolbar components take `material`, and `Button variant='glass'` draws Liquid Glass on iOS and a filled tonal button on Android. Because the components are yours, adding a material to one of your own is a one-line change: wrap it in `<Surface>`. Toasts from [nitro-ui-toasts](https://anultravioletaurora.github.io/nitro-ui-toasts/) take the same material names through the Dorisha adapter. Native tab bars and headers from `nitro-ui-navigation` keep each platform's own look; Dorisha only passes them colours.
+The registry's `Card`, `SheetContent` and toolbar components take `material`, and `Button variant='glass'` draws Liquid Glass on iOS and a filled tonal button on Android. Because the components are yours, adding a material to one of your own is a one-line change: wrap it in `<Surface>`. Toasts from [nitro-ui-toasts](https://anultravioletaurora.github.io/nitro-ui-toasts/) take the same material names through the Dorisha adapter. Native tab bars and headers from `nitro-ui-navigation` keep each platform's own look; Dorisha only passes them colors.

@@ -96,7 +96,7 @@ header.header {
 	color: #fff;
 }
 
-/* The search dialog lives inside the header; give it back the page's own colours in light mode. */
+/* The search dialog lives inside the header; give it back the page's own colors in light mode. */
 :root[data-theme='light'] header.header dialog {
 	--sl-color-white: var(--dorisha-ink);
 	--sl-color-gray-1: #1c1c1c;

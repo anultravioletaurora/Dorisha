@@ -11,7 +11,7 @@ export type { FontMetrics } from './fonts/metrics'
 
 type Values = Record<string, ColorValue>
 
-/** The colours of one palette in each display mode. */
+/** The colors of one palette in each display mode. */
 export type PaletteModes = Record<string, Values>
 
 /** Whether a display mode is light or dark to the platform: its status bar, and native sheets, menus and alerts. */
@@ -52,7 +52,7 @@ export interface GlassMaterial {
 	effect?: LiquidGlassEffect
 	/** A colour to tint the glass with. Untinted when left out. */
 	tint?: ColorValue
-	/** How strongly `tint` colours the glass, from 0 to 1. Defaults to 0.8. */
+	/** How strongly `tint` colors the glass, from 0 to 1. Defaults to 0.8. */
 	tintAlpha?: number
 	/** Whether the glass reacts to touches, as a button's does. Defaults to `false`. */
 	interactive?: boolean
@@ -89,7 +89,7 @@ export interface DorishaInput<
 	Families extends Record<string, FontFamily>,
 	Materials extends string,
 > {
-	/** Each palette's colours per display mode, in any shape your app uses. */
+	/** Each palette's colors per display mode, in any shape your app uses. */
 	palettes: Palettes
 	/** Mode order. Defaults to the first palette's keys. `'system'` resolves to `'dark'` or `'light'`. */
 	modes?: readonly ModeName<Palettes>[]
@@ -140,7 +140,7 @@ export interface DorishaInput<
 
 /** The types a config is built from. `defineDorisha` infers them from its input. */
 export interface DorishaTypes {
-	/** One theme's values: palette colours plus derived ones. */
+	/** One theme's values: palette colors plus derived ones. */
 	theme: Values
 	/** A theme's name, `${palette}_${mode}`. */
 	themeName: string
@@ -273,7 +273,7 @@ export type RegisteredDorisha = Register extends { dorisha: infer T } ? T : Dori
 /** The types of the registered config. */
 export type RegisteredTypes = RegisteredDorisha extends Dorisha<infer T> ? T : DorishaTypes
 
-/** One theme's values: your palette's colours plus what `derive` adds. */
+/** One theme's values: your palette's colors plus what `derive` adds. */
 export type ThemeValues = RegisteredTypes['theme']
 /** The name of one of a theme's values, such as `'primary'`. */
 export type ThemeKey = keyof ThemeValues & string

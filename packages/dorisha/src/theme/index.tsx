@@ -181,7 +181,7 @@ export const useFontFamily = (): FontFamilyName => useDorisha().font
 export const useDorishaState = useDorisha
 
 /**
- * Changes a theme's values at runtime, for colours your app works out as it runs, such as a custom accent.
+ * Changes a theme's values at runtime, for colors your app works out as it runs, such as a custom accent.
  * Styles update natively, and `useTheme()` readers render again.
  *
  * @param name The theme to change, such as `'haze_dark'`.

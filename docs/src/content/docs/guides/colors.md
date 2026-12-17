@@ -1,11 +1,11 @@
 ---
-title: Colours
-description: Lighter, darker and mixed colours from your palette, contrast checks, and the colour maths behind them.
+title: Colors
+description: Lighter, darker and mixed colors from your palette, contrast checks, and the colour maths behind them.
 sidebar:
   order: 2
 ---
 
-`dorisha/color` makes variations of your palette's colours, so you don't hand-write every shade, and measures contrast the way accessibility guidelines do.
+`dorisha/color` makes variations of your palette's colors, so you don't hand-write every shade, and measures contrast the way accessibility guidelines do.
 
 ```ts
 import { contrastRatio, darken, lighten, mix, withAlpha } from 'dorisha/color'
@@ -120,11 +120,11 @@ Both steps use matrices Ottosson fitted to colour-appearance data. Coming back r
 With that:
 
 - **`lighten` and `darken`** change L alone. Because OKLab keeps hue steady as lightness changes, the colour stays the same hue and colourfulness, just lighter or darker.
-- **`mix`** moves each of L, a and b the same fraction of the way, a straight line through the space. Lightness changes evenly, so black and white meet at `#636363`, and colours stay vivid instead of turning grey. It's what CSS `color-mix(in oklab, …)` does. Alpha mixes linearly on its own; CSS premultiplies alpha, so mixes with translucent colours can differ slightly from a browser's.
+- **`mix`** moves each of L, a and b the same fraction of the way, a straight line through the space. Lightness changes evenly, so black and white meet at `#636363`, and colors stay vivid instead of turning grey. It's what CSS `color-mix(in oklab, …)` does. Alpha mixes linearly on its own; CSS premultiplies alpha, so mixes with translucent colors can differ slightly from a browser's.
 
-### Colours sRGB can't show
+### Colors sRGB can't show
 
-Some OKLab colours have no sRGB equivalent: lightening a vivid blue can ask for more blue than the screen has. Dorisha clips each linear channel to the displayable range, which keeps the result on screen but can shift its hue a little at the extremes. Ottosson's [gamut clipping post](https://bottosson.github.io/posts/gamutclipping/) covers mappings that keep the hue at the cost of more maths.
+Some OKLab colors have no sRGB equivalent: lightening a vivid blue can ask for more blue than the screen has. Dorisha clips each linear channel to the displayable range, which keeps the result on screen but can shift its hue a little at the extremes. Ottosson's [gamut clipping post](https://bottosson.github.io/posts/gamutclipping/) covers mappings that keep the hue at the cost of more maths.
 
 ## Where it runs
 
@@ -135,7 +135,7 @@ In `bun test`, `dorisha/testing` puts a JS copy of the same maths in place of th
 ## Further reading
 
 - [A perceptual color space for image processing](https://bottosson.github.io/posts/oklab/), Björn Ottosson's introduction to OKLab: [the conversion code](https://bottosson.github.io/posts/oklab/#converting-from-linear-srgb-to-oklab), [how it was derived](https://bottosson.github.io/posts/oklab/#how-oklab-was-derived) and [how it blends](https://bottosson.github.io/posts/oklab/#blending-colors).
-- [sRGB gamut clipping](https://bottosson.github.io/posts/gamutclipping/), on colours sRGB can't show.
+- [sRGB gamut clipping](https://bottosson.github.io/posts/gamutclipping/), on colors sRGB can't show.
 - [CSS Color 4: OKLab and OKLCh](https://www.w3.org/TR/css-color-4/#ok-lab), [sample conversion code](https://www.w3.org/TR/css-color-4/#color-conversion-code) and [choosing an interpolation space](https://www.w3.org/TR/css-color-4/#interpolation-space).
 - [CSS Color 5: `color-mix()`](https://www.w3.org/TR/css-color-5/#color-mix).
 - WCAG 2.1's definitions of [relative luminance](https://www.w3.org/TR/WCAG21/#dfn-relative-luminance) and [contrast ratio](https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio), and [Understanding 1.4.3](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html), on why 4.5:1.

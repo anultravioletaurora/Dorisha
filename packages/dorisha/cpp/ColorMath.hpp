@@ -1,12 +1,12 @@
 // Dorisha's colour maths. Plain C++20 with no Nitro dependency, so the tests can compile it on their own.
-// Colours are NitroUI's packed 0xRRGGBBAA, carried as a double because that is how JS numbers arrive.
+// Colors are NitroUI's packed 0xRRGGBBAA, carried as a double because that is how JS numbers arrive.
 // src/color-math.ts mirrors this file for tests that run without the native module: change both together.
 //
 // Two colour models, each with the spec it follows:
 //   - WCAG 2 relative luminance and contrast ratio, for accessibility checks.
 //     https://www.w3.org/TR/WCAG21/#dfn-relative-luminance
 //     https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio
-//   - OKLab, Björn Ottosson's perceptual colour space, for lighter, darker and mixed colours.
+//   - OKLab, Björn Ottosson's perceptual colour space, for lighter, darker and mixed colors.
 //     https://bottosson.github.io/posts/oklab/
 //     https://www.w3.org/TR/css-color-4/#ok-lab
 #pragma once
@@ -25,7 +25,7 @@ struct Rgba {
 /**
  * An OKLab colour. `l` is perceived lightness from 0 (black) to 1 (white). `a` runs from green (negative) to red
  * (positive) and `b` from blue (negative) to yellow (positive); together they carry hue and chroma, and both are 0
- * for greys. sRGB colours keep `a` and `b` within about ±0.4.
+ * for greys. sRGB colors keep `a` and `b` within about ±0.4.
  */
 struct Lab {
 	double l, a, b;
@@ -162,7 +162,7 @@ inline Rgba fromOklab(const Lab& lab, double alpha) {
 /**
  * Interpolates in OKLab: L, a and b each move `amount` (0–1) of the way from `from` to `to`, a straight line through
  * the colour space, like CSS `color-mix(in oklab, …)`. Alpha interpolates linearly and separately; CSS premultiplies it,
- * so mixes with translucent colours can differ slightly from a browser's.
+ * so mixes with translucent colors can differ slightly from a browser's.
  *
  * @see https://bottosson.github.io/posts/oklab/#blending-colors
  * @see https://www.w3.org/TR/css-color-5/#color-mix

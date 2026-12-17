@@ -39,7 +39,7 @@ Uniwind brings Tailwind's `className` to React Native, from the author of Unisty
 | --- | --- |
 | `XStack`, `YStack`, `ZStack` | `XStack` and `YStack` in the registry |
 | tokens (`'$4'`, `'$background'`) | theme values, or Tailwind classes with Uniwind |
-| your own `Icon` wrapping react-native-vector-icons to apply theme colours | Dorisha's `Icon` takes tokens and inherits the current foreground, with packs from [nitro-ui-vector-icons](https://anultravioletaurora.github.io/nitro-ui-vector-icons/) |
+| your own `Icon` wrapping react-native-vector-icons to apply theme colors | Dorisha's `Icon` takes tokens and inherits the current foreground, with packs from [nitro-ui-vector-icons](https://anultravioletaurora.github.io/nitro-ui-vector-icons/) |
 | `pressStyle={{ scale: 0.95 }}` | `pressStyle` on Dorisha's `Pressable` |
 | `Sheet` with `snapPoints` | `snapPoints` on `Sheet`, with shadcn's composition |
 | the optimising compiler | not needed: Unistyles' bundler plugin compiles views |
@@ -47,7 +47,7 @@ Uniwind brings Tailwind's `className` to React Native, from the author of Unisty
 
 ## Sonner and Burnt
 
-Toasts live in the sibling library [nitro-ui-toasts](https://anultravioletaurora.github.io/nitro-ui-toasts/), which borrows Sonner's API (`toast.show()`, `toast.promise()`) and Burnt's native feel, and adds theming. With Dorisha installed, it uses your theme's fonts, colours and materials.
+Toasts live in the sibling library [nitro-ui-toasts](https://anultravioletaurora.github.io/nitro-ui-toasts/), which borrows Sonner's API (`toast.show()`, `toast.promise()`) and Burnt's native feel, and adds theming. With Dorisha installed, it uses your theme's fonts, colors and materials.
 
 ## react-native-paper and Material 3
 

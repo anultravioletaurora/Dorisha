@@ -13,7 +13,7 @@
  *   on yellow, and halfway between red and green in sRGB is a muddy brown. OKLab is built so that equal distances look
  *   like equal differences. Its L axis is perceived lightness from 0 (black) to 1 (white), and its a and b axes carry
  *   hue and colourfulness (green to red, and blue to yellow). Changing L alone keeps the hue, and a straight line
- *   between two colours stays vivid.
+ *   between two colors stays vivid.
  *
  * Both start the same way: sRGB channels are gamma-encoded for display, so they're first decoded to linear light,
  * which is proportional to how much light the screen gives off.
@@ -142,7 +142,7 @@ export function contrastRatio(foreground: ColorValue, background: ColorValue): n
  *
  * @see {@link https://bottosson.github.io/posts/oklab/#converting-from-linear-srgb-to-oklab | Converting from linear
  * sRGB to OKLab}, the matrices this uses.
- * @see {@link https://bottosson.github.io/posts/gamutclipping/ | sRGB gamut clipping}, on mapping colours sRGB can't
+ * @see {@link https://bottosson.github.io/posts/gamutclipping/ | sRGB gamut clipping}, on mapping colors sRGB can't
  * show, and smarter ways than per-channel clipping.
  */
 export function lighten(color: ColorValue, amount: number): PackedColor {
@@ -168,9 +168,9 @@ export function darken(color: ColorValue, amount: number): PackedColor {
  * A colour between two others, mixed in OKLab: each of L, a and b moves `amount` of the way from `from` to `to`, a
  * straight line through the colour space.
  *
- * Mixing sRGB numbers directly goes through colours that look wrong. Black and white meet at `#808080`, which looks
- * lighter than halfway (OKLab's midpoint is `#636363`), and complementary colours meet in grey or brown. A straight
- * line in OKLab keeps lightness changing evenly and colours vivid. It's what CSS `color-mix(in oklab, …)` does.
+ * Mixing sRGB numbers directly goes through colors that look wrong. Black and white meet at `#808080`, which looks
+ * lighter than halfway (OKLab's midpoint is `#636363`), and complementary colors meet in grey or brown. A straight
+ * line in OKLab keeps lightness changing evenly and colors vivid. It's what CSS `color-mix(in oklab, …)` does.
  *
  * Alpha mixes linearly, on its own. CSS premultiplies alpha before mixing, so a mix with a translucent colour can
  * differ slightly from the browser's.

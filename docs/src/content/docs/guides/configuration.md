@@ -38,7 +38,7 @@ With Uniwind they become classes (`bg-primary`, `text-muted-foreground`, `border
 
 ## Colour helpers
 
-`dorisha/color` makes lighter, darker and mixed variations of your palette's colours, in C++ shared by iOS and Android. Use them in `derive` to add values to every theme. [Colours](../colors/) covers each helper and the colour maths behind them.
+`dorisha/color` makes lighter, darker and mixed variations of your palette's colors, in C++ shared by iOS and Android. Use them in `derive` to add values to every theme. [Colors](../colors/) covers each helper and the colour maths behind them.
 
 ## Palettes × modes
 

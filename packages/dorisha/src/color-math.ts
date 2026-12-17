@@ -3,7 +3,7 @@
 // cpp/ColorMath.hpp explains each step, and the `dorisha/color` module docs explain the colour models.
 
 /**
- * The colour maths `dorisha/color` calls, with colours as packed 0xRRGGBBAA numbers.
+ * The colour maths `dorisha/color` calls, with colors as packed 0xRRGGBBAA numbers.
  *
  * @see {@link https://www.w3.org/TR/WCAG21/#dfn-relative-luminance | WCAG 2.1: relative luminance}
  * @see {@link https://bottosson.github.io/posts/oklab/ | OKLab}
@@ -60,7 +60,7 @@ const toOklab = ([red, green, blue]: Rgba): Lab => {
 	]
 }
 
-/** OKLab back to sRGB, clipping each linear channel to 0–1 so colours outside sRGB stay displayable. */
+/** OKLab back to sRGB, clipping each linear channel to 0–1 so colors outside sRGB stay displayable. */
 const fromOklab = ([L, a, b]: Lab, alpha: number): Rgba => {
 	const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3
 	const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3

@@ -5,9 +5,26 @@
     "": {
       "name": "dorisha-workspace",
     },
+    "example": {
+      "name": "dorisha-example",
+      "dependencies": {
+        "dorisha": "workspace:*",
+        "nitro-ui-cli": "0.6.1",
+        "nitro-ui-core": "0.6.1",
+        "nitro-ui-glass": "0.6.1",
+        "nitro-ui-renderer": "0.6.1",
+        "react": "19.3.0",
+        "unistyles": "0.1.0",
+      },
+      "devDependencies": {
+        "@types/react": "19.3.0",
+        "nitro-ui-harness": "0.6.1",
+        "typescript": "7.0.2",
+      },
+    },
     "packages/dorisha": {
       "name": "dorisha",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "dependencies": {
         "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
       },
@@ -223,6 +240,8 @@
     "devlop": ["devlop@1.1.0", "", { "dependencies": { "dequal": "^2.0.0" } }, "sha512-RWmIqhcFf1lRYBvNmr7qTNuyCt/7/ns2jbpp1+PalgE/rDQcBT0fioSMUpJ93irlUhC5hrg4cYqe6U+0ImW0rA=="],
 
     "dorisha": ["dorisha@workspace:packages/dorisha"],
+
+    "dorisha-example": ["dorisha-example@workspace:example"],
 
     "emoji-regex": ["emoji-regex@10.6.0", "", {}, "sha512-toUI84YS5YmxW219erniWD0CIVOo46xGKColeNQRgOzDorgBi1v4D71/OFzgD9GO2UGKIv1C3Sp8DAn0+j5w7A=="],
 

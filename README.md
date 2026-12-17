@@ -17,6 +17,7 @@ bun add dorisha
 | Path | What it is |
 | --- | --- |
 | [`packages/dorisha`](packages/dorisha) | The library: config, themes, fonts, materials, accessibility, and a small native module. |
+| [`example`](example) | A NitroUI app that shows off theme switching and colour shifting, and runs the on-device harness tests. |
 | [`docs`](docs) | The documentation site, built with [Astro Starlight](https://starlight.astro.build) and served from GitHub Pages. |
 
 ## Development
@@ -26,6 +27,15 @@ bun install
 bun test            # the suite, with 95% line coverage enforced in CI
 bun run typecheck   # source, tests and type-level tests
 bun run docs        # the documentation site, locally
+```
+
+The [example app](example) runs Dorisha on a real device, and its harness tests check the native module, theme switching and materials on an iOS simulator and an Android emulator:
+
+```sh
+cd example
+bun run ios --device <simulator-UDID>
+bun run test:ios --device <simulator-UDID>
+bun run test:android --device <adb-serial>
 ```
 
 ## Licence

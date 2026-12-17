@@ -2,11 +2,16 @@
 	"name": "dorisha-workspace",
 	"private": true,
 	"type": "module",
-	"workspaces": ["packages/*"],
+	"workspaces": [
+		"packages/*",
+		"example"
+	],
 	"scripts": {
 		"test": "bun test --cwd packages/dorisha",
 		"typecheck": "bun run --cwd packages/dorisha typecheck",
-		"docs": "bun run --cwd docs dev"
+		"docs": "bun run --cwd docs dev",
+		"example:ios": "bun run --cwd example ios",
+		"example:android": "bun run --cwd example android"
 	},
 	"packageManager": "bun@1.4.2"
 }

@@ -1,0 +1,7 @@
+{
+	"name": "DorishaExample",
+	"modules": ["node_modules/dorisha", "node_modules/nitro-ui-glass"],
+	"bundler": {
+		"plugins": ["unistyles/bundler", "dorisha/bundler"]
+	}
+}

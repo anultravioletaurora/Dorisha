@@ -8,6 +8,7 @@
 #include <Dorisha/DorishaAutolinking.hpp>
 #include <NitroModules/HybridClassRegistry.hpp>
 
+#include <Dorisha/HybridDorishaColorSpec.hpp>
 #include <Dorisha/private/HybridDorishaSystemSpecSwift.hpp>
 
 namespace margelo::nitro::dorisha {
@@ -15,6 +16,7 @@ namespace margelo::nitro::dorisha {
     using namespace margelo::nitro;
     using namespace margelo::nitro::dorisha;
 
+    HybridClassRegistry::registerHybridClass("dorisha.DorishaColor", HybridDorishaColorSpec::Class::get());
     HybridClassRegistry::registerHybridClass("dorisha.DorishaSystem", HybridDorishaSystemSpecSwift::Class::get());
   }
 } // namespace margelo::nitro::dorisha

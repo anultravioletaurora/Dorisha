@@ -1,10 +1,15 @@
 import { Appearance } from 'nitro-ui-renderer'
 import type { ColorScheme } from './config'
+import type { ColorMath } from './color-math'
 import type { AccessibilitySettings } from './specs/AccessibilitySettings'
+import { DorishaColor } from './specs/DorishaColor.nitro'
 import { DorishaSystem } from './specs/DorishaSystem.nitro'
 import { createSystem } from './system'
 
 const system = createSystem(DorishaSystem)
+
+/** The colour maths behind `dorisha/color`, in shared C++. */
+export const getColorMath = (): ColorMath => DorishaColor
 
 /** Device pixels per point, read once. */
 export const getDisplayScale: () => number = system.getDisplayScale

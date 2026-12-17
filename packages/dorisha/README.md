@@ -146,6 +146,28 @@ expect(
 
 `contrastRatio(a, b)` and `relativeLuminance(color)` from `dorisha/color` give the numbers directly.
 
+## Colour helpers
+
+`dorisha/color` makes variations of a colour, in C++ shared by iOS and Android:
+
+```ts
+import { darken, lighten, mix, withAlpha } from 'dorisha/color'
+
+lighten(theme.primary, 0.1) // a step lighter
+darken(theme.primary, 0.1) // a step darker
+mix(theme.background, theme.primary, 0.15) // the background, tinted with the accent
+withAlpha(theme.foreground, 0.5)
+```
+
+`lighten`, `darken` and `mix` work in OKLab, where lightness tracks what the eye sees: a 0.1 step looks the same on yellow as on blue, and mixes don't go grey in the middle. They take any colour NitroUI understands and return its packed 0xRRGGBBAA number, which every style and theme value accepts. Use them in `derive` to build theme values from a palette:
+
+```ts
+defineDorisha({
+	palettes,
+	derive: (palette) => ({ 'primary-pressed': darken(palette.primary, 0.08) }),
+})
+```
+
 ## Tests
 
 Preload `dorisha/testing` in `bunfig.toml`. It loads `?dorisha-metrics` imports and stands in for the native module, as a @3x display with every accessibility setting off:

@@ -1,5 +1,6 @@
 import { mock } from 'bun:test'
 import './bun'
+import { jsColorMath } from './color-math'
 import type { ColorScheme } from './config'
 import type { AccessibilitySettings } from './specs/AccessibilitySettings'
 
@@ -19,9 +20,10 @@ const listeners = new Set<(settings: AccessibilitySettings) => void>()
 
 /**
  * Preload this in `bun test` (bunfig.toml `[test] preload`). It loads font metrics like the bundler does and
- * replaces Dorisha's native module: a @3x display with every accessibility setting off.
+ * replaces Dorisha's native module: a @3x display with every accessibility setting off, and colour maths in JS.
  */
 mock.module(new URL('./native.ts', import.meta.url).pathname, () => ({
+	getColorMath: () => jsColorMath,
 	getDisplayScale: () => 3,
 	setPlatformColorScheme: (chosen: ColorScheme | 'system', inUse: ColorScheme) => {
 		platformColorScheme = { chosen, inUse }

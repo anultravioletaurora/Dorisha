@@ -1,4 +1,7 @@
 import { processColor, type ColorValue } from 'nitro-ui-renderer'
+import { getColorMath } from './native'
+
+// Parsing and alpha are a few bit operations, so they stay in JS. The rest runs in C++ (cpp/ColorMath.hpp).
 
 /** A colour as NitroUI's packed 0xRRGGBBAA number. */
 export type PackedColor = number
@@ -34,22 +37,13 @@ export const CONTRAST_AA_LARGE = 3
 /** WCAG AAA's minimum contrast for body text. */
 export const CONTRAST_AAA = 7
 
-const channels = (packed: number) => [(packed >>> 24) & 0xff, (packed >>> 16) & 0xff, (packed >>> 8) & 0xff, packed & 0xff]
-
-const linear = (channel: number) => {
-	const c = channel / 255
-	return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
-}
-
-const luminanceOf = ([r, g, b]: number[]) => 0.2126 * linear(r!) + 0.7152 * linear(g!) + 0.0722 * linear(b!)
-
 /**
  * A colour's relative luminance, as WCAG 2 defines it: 0 for black, 1 for white. Alpha is ignored.
  *
  * @param color Any colour value.
  */
 export function relativeLuminance(color: ColorValue): number {
-	return luminanceOf(channels(processColor(color)))
+	return getColorMath().relativeLuminance(processColor(color))
 }
 
 /**
@@ -59,13 +53,48 @@ export function relativeLuminance(color: ColorValue): number {
  * @param foreground The text or icon colour.
  * @param background The colour behind it, taken as opaque.
  *
- * @example contrastRatio('#ffffff', '#4b0fd6') // 9.6
+ * @example contrastRatio('#ffffff', '#4b0fd6') // 9.0
  */
 export function contrastRatio(foreground: ColorValue, background: ColorValue): number {
-	const back = channels(processColor(background))
-	const [r, g, b, a] = channels(processColor(foreground))
-	const alpha = a! / 255
-	const front = [r!, g!, b!].map((c, i) => c * alpha + back[i]! * (1 - alpha))
-	const [lighter, darker] = [luminanceOf(front), luminanceOf(back)].sort((x, y) => y - x)
-	return (lighter! + 0.05) / (darker! + 0.05)
+	return getColorMath().contrastRatio(processColor(foreground), processColor(background))
+}
+
+/**
+ * Makes a colour lighter by raising its OKLab lightness, which tracks how light a colour looks, so the same amount
+ * looks like the same step whatever the hue. Hue, chroma and alpha stay. Lightness runs from 0 (black) to 1 (white):
+ * going past 1 gives white.
+ *
+ * @param color Any colour value.
+ * @param amount How much lightness to add, from 0 to 1. A tenth is a clear step.
+ *
+ * @example lighten(theme.primary, 0.1) // a pressed or hovered primary on a dark theme
+ */
+export function lighten(color: ColorValue, amount: number): PackedColor {
+	return getColorMath().lighten(processColor(color), amount)
+}
+
+/**
+ * Makes a colour darker by lowering its OKLab lightness. The opposite of `lighten`: going past 0 gives black.
+ *
+ * @param color Any colour value.
+ * @param amount How much lightness to take away, from 0 to 1.
+ *
+ * @example darken(theme.primary, 0.1) // a pressed primary on a light theme
+ */
+export function darken(color: ColorValue, amount: number): PackedColor {
+	return getColorMath().darken(processColor(color), amount)
+}
+
+/**
+ * A colour between two others, mixed in OKLab so the midpoints don't turn grey or muddy as sRGB mixes do. Alpha
+ * mixes linearly.
+ *
+ * @param from The colour at 0.
+ * @param to The colour at 1.
+ * @param amount How far from `from` towards `to`, from 0 to 1.
+ *
+ * @example mix(theme.background, theme.primary, 0.15) // a background tinted with the accent
+ */
+export function mix(from: ColorValue, to: ColorValue, amount: number): PackedColor {
+	return getColorMath().mix(processColor(from), processColor(to), amount)
 }

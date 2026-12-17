@@ -36,6 +36,10 @@ Dorisha uses shadcn/ui's token names, so a shadcn theme feels familiar, and you 
 
 With Uniwind they become classes (`bg-primary`, `text-muted-foreground`, `border-border`). With Unistyles they're `theme.colors.primary` and so on.
 
+## Colour helpers
+
+`dorisha/color` makes lighter, darker and mixed variations of your palette's colors, in C++ shared by iOS and Android. Use them in `derive` to add values to every theme. [Colors](../colors/) covers each helper and the colour maths behind them.
+
 ## Palettes × modes
 
 A palette provides the tokens for each mode:

@@ -22,7 +22,7 @@ Dorisha is glue. Almost everything it does sits on someone else's work, and it o
 - **react-native-reusables** and **gluestack-ui** showed that the copy-in model works on React Native.
 - **Tamagui** set the bar for theming and tokens in React Native, and lends Dorisha a few names (`XStack`, `YStack`, `pressStyle`).
 - **Material Color Utilities** generates Material 3 colour roles from your theme for Android.
-- **nitro-ui-vector-icons** provides the icon packs, Material Design Icons by Pictogrammers and Iconoir by Luca Burgio among them. Dorisha colours and sizes them from your theme.
+- **nitro-ui-vector-icons** provides the icon packs, Material Design Icons by Pictogrammers and Iconoir by Luca Burgio among them. Dorisha colors and sizes them from your theme.
 - **react-native-vector-icons** is the model nitro-ui-vector-icons follows.
 
 ## Being a good neighbour

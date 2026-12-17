@@ -1,6 +1,6 @@
 # Dorisha
 
-Themes, colours, fonts, native materials and accessibility for [NitroUI](https://github.com/margelo/nitro-ui) apps, from one config. Built on [Unistyles](https://unistyl.es/v3/other/nitro-ui).
+Themes, colors, fonts, native materials and accessibility for [NitroUI](https://github.com/margelo/nitro-ui) apps, from one config. Built on [Unistyles](https://unistyl.es/v3/other/nitro-ui).
 
 NitroUI is the engine. Unistyles is the body. Dorisha is the drift car you build from them. ドリ車 (dorisha) is Japanese car slang for a drift car.
 
@@ -145,6 +145,28 @@ expect(
 ```
 
 `contrastRatio(a, b)` and `relativeLuminance(color)` from `dorisha/color` give the numbers directly.
+
+## Colour helpers
+
+`dorisha/color` makes variations of a colour, in C++ shared by iOS and Android:
+
+```ts
+import { darken, lighten, mix, withAlpha } from 'dorisha/color'
+
+lighten(theme.primary, 0.1) // a step lighter
+darken(theme.primary, 0.1) // a step darker
+mix(theme.background, theme.primary, 0.15) // the background, tinted with the accent
+withAlpha(theme.foreground, 0.5)
+```
+
+`lighten`, `darken` and `mix` work in OKLab, where lightness tracks what the eye sees: a 0.1 step looks the same on yellow as on blue, and mixes don't go grey in the middle. They take any colour NitroUI understands and return its packed 0xRRGGBBAA number, which every style and theme value accepts. The [Colors guide](https://anultravioletaurora.github.io/Dorisha/guides/colors/) explains the maths. Use them in `derive` to build theme values from a palette:
+
+```ts
+defineDorisha({
+	palettes,
+	derive: (palette) => ({ 'primary-pressed': darken(palette.primary, 0.08) }),
+})
+```
 
 ## Tests
 

@@ -9,12 +9,14 @@
 #include <NitroModules/HybridClassRegistry.hpp>
 #include <Dorisha/private/JHybridDorishaSystemSpec.hpp>
 #include <Dorisha/private/JCallback_void_AccessibilitySettings.hpp>
+#include <Dorisha/HybridDorishaColorSpec.hpp>
 
 namespace margelo::nitro::dorisha {
   void registerAllNatives() {
     margelo::nitro::dorisha::JHybridDorishaSystemSpec::CxxPart::registerNatives();
     margelo::nitro::dorisha::JCallback_void_AccessibilitySettings::registerNatives();
 
+    HybridClassRegistry::registerHybridClass("dorisha.DorishaColor", HybridDorishaColorSpec::Class::get());
     HybridClassRegistry::registerHybridClass("dorisha.DorishaSystem", JHybridDorishaSystemSpec::Class::get());
   }
 }

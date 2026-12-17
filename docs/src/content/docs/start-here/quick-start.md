@@ -94,4 +94,4 @@ export function NowPlaying() {
 }
 ```
 
-Text uses your font and its real metrics. The button takes its colours from the theme and presses with native feedback and haptics. The toast comes from the sibling library [nitro-ui-toasts](https://anultravioletaurora.github.io/nitro-ui-toasts/) and is drawn natively in the same font and colours.
+Text uses your font and its real metrics. The button takes its colors from the theme and presses with native feedback and haptics. The toast comes from the sibling library [nitro-ui-toasts](https://anultravioletaurora.github.io/nitro-ui-toasts/) and is drawn natively in the same font and colors.

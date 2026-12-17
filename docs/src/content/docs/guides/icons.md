@@ -5,7 +5,7 @@ sidebar:
   order: 3
 ---
 
-Dorisha doesn't ship icons of its own. The packs come from [nitro-ui-vector-icons](https://anultravioletaurora.github.io/nitro-ui-vector-icons/), the NitroUI counterpart of react-native-vector-icons, and Dorisha adds the part a theme needs: colours from your tokens, sizes from your scale, and baselines that line up with your text.
+Dorisha doesn't ship icons of its own. The packs come from [nitro-ui-vector-icons](https://anultravioletaurora.github.io/nitro-ui-vector-icons/), the NitroUI counterpart of react-native-vector-icons, and Dorisha adds the part a theme needs: colors from your tokens, sizes from your scale, and baselines that line up with your text.
 
 That's the gap you'd fill by hand with Tamagui and react-native-vector-icons: two libraries that don't know about each other, joined by an `Icon` wrapper in every app that reads the theme and passes plain values on. In Dorisha, the wrapper is the library's.
 

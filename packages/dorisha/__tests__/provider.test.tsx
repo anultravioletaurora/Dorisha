@@ -238,7 +238,7 @@ describe('without a provider', () => {
 })
 
 describe('updateTheme and updatePalette', () => {
-	it('change colours at runtime, in Unistyles and for useTheme readers', async () => {
+	it('change colors at runtime, in Unistyles and for useTheme readers', async () => {
 		const updated = spyOn(UnistylesRuntime, 'updateTheme').mockImplementation(() => {})
 		try {
 			await mount()

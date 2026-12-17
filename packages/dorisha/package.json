@@ -1,7 +1,7 @@
 {
 	"name": "dorisha",
-	"version": "0.3.0",
-	"description": "Themes, colours, fonts, native materials and accessibility for NitroUI apps, from one config. Built on Unistyles.",
+	"version": "0.4.0",
+	"description": "Themes, colors, fonts, native materials and accessibility for NitroUI apps, from one config. Built on Unistyles.",
 	"license": "MIT",
 	"author": "Violet Caulfield",
 	"type": "module",
@@ -41,6 +41,7 @@
 		"Package.swift",
 		"ios",
 		"android",
+		"cpp",
 		"nitrogen/generated",
 		"nitro.json",
 		"README.md",

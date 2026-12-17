@@ -1,6 +1,22 @@
 {
   "version": 2,
   "classes": {
+    "DorishaColor": {
+      "android": {
+        "implementation": {
+          "className": "HybridDorishaColor",
+          "include": "<HybridDorishaColor.hpp>"
+        },
+        "language": "c++"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridDorishaColor",
+          "include": "<HybridDorishaColor.hpp>"
+        },
+        "language": "c++"
+      }
+    },
     "DorishaSystem": {
       "android": {
         "implementation": {

@@ -1,6 +1,6 @@
 ---
 title: Accessibility
-description: Following the user's accessibility settings, and checking your colours' contrast.
+description: Following the user's accessibility settings, and checking your colors' contrast.
 sidebar:
   order: 5
 ---

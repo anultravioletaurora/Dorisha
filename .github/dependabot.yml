@@ -1,0 +1,31 @@
+version: 2
+
+updates:
+  # Workspace root: covers packages/dorisha via bun.lock
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Pinned to a specific nightly on purpose; bump it by hand
+      - dependency-name: nitro-core
+
+  # Docs site has its own lockfile
+  - package-ecosystem: bun
+    directory: /docs
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']

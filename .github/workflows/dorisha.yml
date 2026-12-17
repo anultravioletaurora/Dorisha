@@ -64,9 +64,11 @@ jobs:
         with:
           bun-version: ${{ env.BUN_VERSION }}
       - run: bun install --frozen-lockfile --ignore-scripts
-      - name: Publish dry run
+      # npm pack, not npm publish --dry-run: publish refuses a version that's already on npm, so it would fail
+      # every pull request that doesn't bump the version
+      - name: Pack
         working-directory: packages/dorisha
-        run: npm publish --dry-run
+        run: npm pack --dry-run
       - name: Native sources are in the tarball
         working-directory: packages/dorisha
         run: |
@@ -127,17 +129,24 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: ${{ env.BUN_VERSION }}
+      # NitroUI needs Xcode 27. Until GitHub's image has it, the job skips with a warning instead of failing every
+      # pull request, and starts running by itself once it's there.
       - name: Select Xcode 27
+        id: xcode
         run: |
           xcode=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
           if [[ -z "$xcode" ]]; then
-            echo "::error::NitroUI needs Xcode 27, and this runner image has: $(ls -d /Applications/Xcode*.app | xargs -n1 basename | tr '\n' ' ')"
-            exit 1
+            echo "::warning::iOS harness skipped: NitroUI needs Xcode 27, and this runner image has $(ls -d /Applications/Xcode*.app | xargs -n1 basename | tr '\n' ' ')"
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
           sudo xcode-select -s "$xcode"
           xcodebuild -version
-      - run: bun install --frozen-lockfile
+          echo "available=true" >> "$GITHUB_OUTPUT"
+      - if: steps.xcode.outputs.available == 'true'
+        run: bun install --frozen-lockfile
       - name: Create and boot a simulator
+        if: steps.xcode.outputs.available == 'true'
         id: sim
         run: |
           runtime=$(xcrun simctl list runtimes available | awk '/^iOS/ {id=$NF} END {print id}')
@@ -147,6 +156,7 @@ jobs:
           xcrun simctl bootstatus "$udid" -b
           echo "udid=$udid" >> "$GITHUB_OUTPUT"
       - name: Harness tests
+        if: steps.xcode.outputs.available == 'true'
         working-directory: example
         env:
           TEST_PATTERN: ${{ inputs.test_pattern }}
@@ -156,7 +166,7 @@ jobs:
           bunx nitro-ui test "${args[@]}" 2>&1 | tee ../harness-ios.log
           exit ${PIPESTATUS[0]}
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: always() && steps.xcode.outputs.available == 'true'
         with:
           name: harness-ios
           path: harness-ios.log

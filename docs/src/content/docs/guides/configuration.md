@@ -38,33 +38,7 @@ With Uniwind they become classes (`bg-primary`, `text-muted-foreground`, `border
 
 ## Colour helpers
 
-`dorisha/color` makes variations of a colour, in C++ shared by iOS and Android, so you don't hand-write every shade:
-
-| Helper | Gives |
-| --- | --- |
-| `lighten(color, amount)` | a lighter colour: `amount` is added to OKLab lightness, which runs from 0 to 1 |
-| `darken(color, amount)` | a darker colour |
-| `mix(from, to, amount)` | a colour between two, `amount` of the way from `from` to `to` |
-| `withAlpha(color, alpha)` | the colour with its alpha replaced |
-| `relativeLuminance(color)`, `contrastRatio(a, b)` | WCAG 2's numbers: see [Accessibility](../accessibility/) |
-
-Lightening, darkening and mixing happen in OKLab, where lightness tracks what the eye sees. A 0.1 step looks the same on yellow as on blue, and a mix of two colours doesn't go grey in the middle as an sRGB mix does. Each helper takes any colour NitroUI understands and returns its packed 0xRRGGBBAA number, which every style and theme value accepts.
-
-Use them in `derive` to build theme values from each palette:
-
-```ts
-import { darken, mix } from 'dorisha/color'
-
-defineDorisha({
-	palettes,
-	derive: (palette) => ({
-		'primary-pressed': darken(palette.primary, 0.08),
-		'primary-tint': mix(palette.background, palette.primary, 0.15),
-	}),
-})
-```
-
-In `bun test`, `dorisha/testing` runs a JS copy of the same maths.
+`dorisha/color` makes lighter, darker and mixed variations of your palette's colours, in C++ shared by iOS and Android. Use them in `derive` to add values to every theme. [Colours](../colors/) covers each helper and the colour maths behind them.
 
 ## Palettes × modes
 

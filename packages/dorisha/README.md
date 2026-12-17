@@ -159,7 +159,7 @@ mix(theme.background, theme.primary, 0.15) // the background, tinted with the ac
 withAlpha(theme.foreground, 0.5)
 ```
 
-`lighten`, `darken` and `mix` work in OKLab, where lightness tracks what the eye sees: a 0.1 step looks the same on yellow as on blue, and mixes don't go grey in the middle. They take any colour NitroUI understands and return its packed 0xRRGGBBAA number, which every style and theme value accepts. Use them in `derive` to build theme values from a palette:
+`lighten`, `darken` and `mix` work in OKLab, where lightness tracks what the eye sees: a 0.1 step looks the same on yellow as on blue, and mixes don't go grey in the middle. They take any colour NitroUI understands and return its packed 0xRRGGBBAA number, which every style and theme value accepts. The [Colours guide](https://anultravioletaurora.github.io/Dorisha/guides/colors/) explains the maths. Use them in `derive` to build theme values from a palette:
 
 ```ts
 defineDorisha({

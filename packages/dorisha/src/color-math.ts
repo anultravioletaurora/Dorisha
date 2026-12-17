@@ -1,7 +1,13 @@
 // A JS copy of cpp/ColorMath.hpp, which `dorisha/testing` puts in place of the native module so colour maths works
 // under `bun test`. Apps call the C++. __tests__/color-native.test.ts checks the two agree: change both together.
+// cpp/ColorMath.hpp explains each step, and the `dorisha/color` module docs explain the colour models.
 
-/** The colour maths `dorisha/color` calls, with colours as packed 0xRRGGBBAA numbers. */
+/**
+ * The colour maths `dorisha/color` calls, with colours as packed 0xRRGGBBAA numbers.
+ *
+ * @see {@link https://www.w3.org/TR/WCAG21/#dfn-relative-luminance | WCAG 2.1: relative luminance}
+ * @see {@link https://bottosson.github.io/posts/oklab/ | OKLab}
+ */
 export interface ColorMath {
 	relativeLuminance(color: number): number
 	contrastRatio(foreground: number, background: number): number
@@ -22,15 +28,24 @@ const channel = (value: number) => Math.round(clamp(value, 0, 255))
 
 const pack = ([r, g, b, a]: Rgba) => ((channel(r) << 24) | (channel(g) << 16) | (channel(b) << 8) | channel(a)) >>> 0
 
+/** sRGB's transfer function: a stored channel (0–255) decoded to linear light (0–1). */
 const toLinear = (channel: number) => {
 	const c = channel / 255
 	return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
 }
 
+/** Linear light (0–1) encoded back to a stored sRGB channel (0–255). */
 const fromLinear = (c: number) => (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055) * 255
 
+/** WCAG 2 relative luminance: linear light weighted by the Rec. 709 coefficients. */
 const luminance = (r: number, g: number, b: number) => 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b)
 
+/**
+ * sRGB → linear light → cone response (l, m, s) → cube root → OKLab.
+ *
+ * @see {@link https://bottosson.github.io/posts/oklab/#converting-from-linear-srgb-to-oklab | Converting from linear
+ * sRGB to OKLab}
+ */
 const toOklab = ([red, green, blue]: Rgba): Lab => {
 	const r = toLinear(red)
 	const g = toLinear(green)
@@ -45,6 +60,7 @@ const toOklab = ([red, green, blue]: Rgba): Lab => {
 	]
 }
 
+/** OKLab back to sRGB, clipping each linear channel to 0–1 so colours outside sRGB stay displayable. */
 const fromOklab = ([L, a, b]: Lab, alpha: number): Rgba => {
 	const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3
 	const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3
@@ -57,6 +73,7 @@ const fromOklab = ([L, a, b]: Lab, alpha: number): Rgba => {
 	]
 }
 
+/** Adds `amount` to OKLab lightness, keeping a and b. Past 0 or 1 it's black or white. */
 const lighten = (packed: number, amount: number) => {
 	const c = unpack(packed)
 	const [l, a, b] = toOklab(c)

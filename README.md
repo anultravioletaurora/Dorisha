@@ -38,6 +38,8 @@ bun run test:ios --device <simulator-UDID>
 bun run test:android --device <adb-serial>
 ```
 
+CI runs each check as its own job: typecheck, unit tests, package contents, and the harness tests on an Android emulator and an iOS simulator.
+
 ## Licence
 
 [MIT](LICENSE)

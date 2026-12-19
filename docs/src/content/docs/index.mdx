@@ -1,10 +1,10 @@
 ---
 title: Dorisha
-description: The layer between NitroUI and your app. Themes, fonts, icons, materials and components from one config.
+description: The theme layer for NitroUI apps. Themes, fonts, icons, materials and accessibility from one config.
 template: splash
 hero:
   title: Dorisha
-  tagline: NitroUI is the engine. Unistyles is the body. Dorisha is the drift car you build from them, so a new app gets themes, fonts, icons, native materials and components from one config file.
+  tagline: NitroUI is the engine. Unistyles is the body. Dorisha is the drift car you build from them. NitroUI's components, styled with Unistyles, themed by Dorisha from one config file.
   actions:
     - text: Get started
       link: start-here/introduction/
@@ -20,24 +20,27 @@ import { Card, CardGrid } from '@astrojs/starlight/components'
 
 <div class="speed-stripes" aria-hidden="true"></div>
 
-## Add components, own the code
+## The stack
 
-```sh
-bunx dorisha add button card sheet
-```
+| Layer | Gives you |
+| --- | --- |
+| **NitroUI** | the components: native views, text, inputs, lists, menus, navigation |
+| **Unistyles** | the styling: `StyleSheet.create`, variants, breakpoints, native theme switching |
+| **Dorisha** | the theme: palettes, fonts, materials and accessibility, for every component at once |
+
+Dorisha has no component kit, and none is planned. A component an app needs belongs in NitroUI, where every NitroUI app gets it. Dorisha makes whatever NitroUI ships look like your app. See [Components](guides/components/).
 
 ## One config, everything reads from it
 
 ```ts title="src/dorisha.ts"
 import { defineDorisha, defineFontFamily } from 'dorisha/config'
-import MaterialDesignIcons from '@nitro-ui-vector-icons/material-design-icons'
 
 export default defineDorisha({
 	palettes: { haze: hazePalette, ocean: oceanPalette },
-	modes: ['light', 'dark', 'oled'],
-	radius: 10,
-	fonts: { body: defineFontFamily.fromFolder('assets/fonts/Figtree') },
-	icons: MaterialDesignIcons,
+	fonts: { families: { figtree: defineFontFamily(figtreeFaces, figtreeMetrics) }, default: 'figtree' },
+	materials: (theme) => ({
+		accent: { glass: { effect: 'regular', tint: theme.primary }, solid: { background: theme.primary } },
+	}),
 })
 ```
 
@@ -45,19 +48,19 @@ export default defineDorisha({
 
 <CardGrid>
 	<Card title="Themes and tokens" icon="setting">
-		Palettes × modes with shadcn's token names, and typed Unistyles themes, generated from one `defineDorisha`.
+		Palettes × modes, with shadcn's token names, as typed Unistyles themes from one `defineDorisha`.
 	</Card>
 	<Card title="Fonts" icon="pencil">
-		Point it at a folder. Font metrics are read at build time, so line heights and baselines are right for any typeface.
+		Font families with metrics read at build time, so line heights and baselines are right for any typeface.
 	</Card>
 	<Card title="Native materials" icon="star">
 		Liquid Glass on iOS 26, Material 3 Expressive on Android, and themed fallbacks everywhere else, from one `<Surface>`.
 	</Card>
-	<Card title="Pressables" icon="approve-check">
-		React Native's responder semantics, Tamagui's `pressStyle`, haptics, and native ripples or glass on material surfaces.
+	<Card title="Accessibility" icon="approve-check">
+		Bold Text, Increase Contrast, Reduce Motion, Reduce Transparency and text size, followed live, and contrast checks for every theme.
 	</Card>
-	<Card title="Components you own" icon="puzzle">
-		`dorisha add button`, shadcn-style: the source lands in your app with familiar variants and composition. Edit anything.
+	<Card title="Icons and pressables" icon="puzzle">
+		Icon packs coloured by your tokens, and press feedback with haptics, for NitroUI's own views.
 	</Card>
 	<Card title="Every screen" icon="laptop">
 		Window classes, fold postures and pointer input, so phones, foldables, tablets and desktop windows all fit.
@@ -68,7 +71,7 @@ export default defineDorisha({
 
 ## Built on, and alongside
 
-Dorisha sits on [NitroUI, Unistyles and Uniwind](project/built-on/) and adds no styling engine of its own.
+Dorisha sits on [NitroUI, Unistyles and Uniwind](project/built-on/) and adds no styling engine or component kit of its own.
 
 ### Sibling libraries
 

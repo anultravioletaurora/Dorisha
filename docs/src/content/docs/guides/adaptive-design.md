@@ -43,12 +43,13 @@ The same values are available inside `StyleSheet.create` as Unistyles runtime ke
 
 Folding, unfolding, resizing and rotating keep scroll position, focus and playback.
 
-## Components adapt for you
+## What adapts for you
 
-- **Sheet:** a bottom sheet on `compact`; a side sheet or dialog on Android and a form sheet or popover on iOS when there's room.
+Components are NitroUI's and adapt the way NitroUI builds them. Dorisha adapts what it owns, and gives your styles the values to adapt the rest:
+
 - **Toasts** ([nitro-ui-toasts](https://anultravioletaurora.github.io/nitro-ui-toasts/)): island or cutout on phones; a corner on tablets and desktops; never across a hinge. Dorisha passes the window class and fold state through its adapter.
-- **Buttons and lists:** larger at a distance, never below 48 dp / 44 pt touch targets.
-- **Menus:** `<ContextMenu>` opens on long press with touch and on right-click with a pointer, using native menus.
+- **Pressables:** larger at a distance, never below 48 dp / 44 pt touch targets.
+- **Your styles:** window class, posture and viewing distance as Unistyles runtime values, so a sheet, list or menu of your own can change shape with one style.
 
 ## Beyond touch
 

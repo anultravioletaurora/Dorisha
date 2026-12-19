@@ -5,46 +5,67 @@ sidebar:
   order: 2
 ---
 
-:::caution[Planned]
-Dorisha isn't on npm yet. This page shows the intended setup.
-:::
-
-## Set up
+## Install
 
 ```sh
-bunx dorisha init
+bun add dorisha
 ```
 
-`init` installs Dorisha, adds its bundler plugin next to `unistyles/bundler` in `app.json`, writes a starter `src/dorisha.ts`, and asks which styling you want for components: Uniwind (`className`) or Unistyles (`StyleSheet`).
+Dorisha is a NitroUI library with a small native module, and `nitro-ui` and `unistyles` as peer dependencies. Add it to `app.json`, with its bundler plugin next to Unistyles':
 
-Dorisha is a NitroUI library with `nitro-ui` and `unistyles` as peer dependencies. The bundler plugin turns font folders into font families, reads font metrics, extracts the icon glyphs you use and generates the typings.
-
-Icons come from [nitro-ui-vector-icons](https://anultravioletaurora.github.io/nitro-ui-vector-icons/). Add the packs you want:
-
-```sh
-bun add @nitro-ui-vector-icons/material-design-icons
+```json title="app.json"
+{
+	"modules": ["node_modules/dorisha"],
+	"bundler": { "plugins": ["unistyles/bundler", "dorisha/bundler"] }
+}
 ```
+
+Then run `bun run nitro-ui prepare`.
 
 ## Your config
 
 ```ts title="src/dorisha.ts"
 import { defineDorisha, defineFontFamily } from 'dorisha/config'
-import MaterialDesignIcons from '@nitro-ui-vector-icons/material-design-icons'
+import figtreeMetrics from '../assets/fonts/Figtree-Regular.otf?dorisha-metrics'
+import Regular from '../assets/fonts/Figtree-Regular.otf'
+import Bold from '../assets/fonts/Figtree-Bold.otf'
 
-export default defineDorisha({
-	palettes: { haze: hazePalette },
-	modes: ['light', 'dark'],
-	radius: 10,
-	fonts: { body: defineFontFamily.fromFolder('assets/fonts/Figtree') },
-	icons: MaterialDesignIcons,
+const dorisha = defineDorisha({
+	palettes: {
+		haze: {
+			light: { background: '#ffffff', foreground: '#0c0622', primary: '#4b0fd6' },
+			dark: { background: '#19181c', foreground: '#ffffff', primary: '#887bff' },
+		},
+	},
+	fonts: {
+		families: { figtree: defineFontFamily({ 400: { normal: Regular }, 700: { normal: Bold } }, figtreeMetrics) },
+		default: 'figtree',
+	},
+	materials: (theme) => ({
+		accent: { glass: { effect: 'regular', tint: theme.primary }, solid: { background: theme.primary } },
+	}),
 })
+
+export default dorisha
+
+declare module 'dorisha/config' {
+	interface Register {
+		dorisha: typeof dorisha
+	}
+}
+
+type AppThemes = typeof dorisha.themes
+declare module 'unistyles' {
+	export interface UnistylesThemes extends AppThemes {}
+}
 ```
 
-Palettes use [shadcn's token names](../../guides/configuration/#colour-tokens): `background`, `foreground`, `primary`, `muted` and so on. See [Icons](../../guides/icons/) for using several icon packs.
+Palettes use [shadcn's token names](../../guides/configuration/#colour-tokens): `background`, `foreground`, `primary`, `muted` and so on. Every palette × mode pair becomes a typed Unistyles theme.
 
 ## Wrap the app
 
 ```tsx title="src/index.tsx"
+import { registerApp } from 'nitro-ui-renderer'
 import { DorishaProvider } from 'dorisha/theme'
 import dorisha from './dorisha'
 
@@ -55,43 +76,35 @@ registerApp(() => (
 ))
 ```
 
-## Add components
-
-```sh
-bunx dorisha add button card
-```
-
-The source lands in `src/components/ui/`. It's yours to edit.
-
 ## Build a screen
 
+The views come from NitroUI, the styles from Unistyles, and the theme from Dorisha:
+
 ```tsx title="src/screens/now-playing.tsx"
-import { Text } from 'dorisha'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { toast } from 'nitro-ui-toasts'
+import { StyleSheet, Text } from 'unistyles'
+import { lineBoxMetrics, useFont } from 'dorisha/fonts'
+import { Surface } from 'dorisha/material'
 
 export function NowPlaying() {
 	return (
-		<Card>
-			<CardHeader>
-				<CardTitle>Now playing</CardTitle>
-			</CardHeader>
-			<CardContent>
-				<Text variant='muted'>Nightcall · Kavinsky</Text>
-				<Button
-					haptic='light'
-					onPress={() => {
-						play()
-						toast.show({ preset: 'success', title: 'Playing' })
-					}}
-				>
-					Play
-				</Button>
-			</CardContent>
-		</Card>
+		<Surface material='accent' style={styles.card}>
+			<Text font={useFont(700)} style={styles.title} {...lineBoxMetrics(17, 22)}>
+				Now playing
+			</Text>
+			<Text font={useFont(400)} style={styles.artist} {...lineBoxMetrics(15, 20)}>
+				Nightcall · Kavinsky
+			</Text>
+		</Surface>
 	)
 }
+
+const styles = StyleSheet.create((theme) => ({
+	card: { padding: 16, borderRadius: 16, gap: 8 },
+	title: { color: theme.foreground },
+	artist: { color: theme.foreground, opacity: 0.7 },
+}))
 ```
 
-Text uses your font and its real metrics. The button takes its colors from the theme and presses with native feedback and haptics. The toast comes from the sibling library [nitro-ui-toasts](https://anultravioletaurora.github.io/nitro-ui-toasts/) and is drawn natively in the same font and colors.
+`Text` is NitroUI's, through Unistyles, so its styles follow the theme. It uses your font and its real metrics. The card draws Liquid Glass on iOS 26 and the `accent` material's solid style elsewhere. When the user switches theme, the styles switch natively without rendering again.
+
+Need a component NitroUI doesn't have yet? See [Components](../../guides/components/).

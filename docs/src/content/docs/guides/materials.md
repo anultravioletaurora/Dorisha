@@ -49,7 +49,7 @@ A missing tier falls through to the next one, and every material must define `so
 
 ```tsx
 <Surface material='chrome' style={styles.toolbar}>
-	<Button size='icon' variant='ghost'><Icon name='play' /></Button>
+	<Pressable onPress={play}><Icon name='play' /></Pressable>
 </Surface>
 
 <Surface.Group spacing={24}>
@@ -82,6 +82,6 @@ If a material defines `glass` but not `material`, Dorisha derives the Material 3
 - Glass follows the *app's* light or dark mode, not the system's.
 - Text and icons on a surface default to its `on*` colour, with a dev-mode contrast check.
 
-## Components with a material prop
+## Materials on your own components
 
-The registry's `Card`, `SheetContent` and toolbar components take `material`, and `Button variant='glass'` draws Liquid Glass on iOS and a filled tonal button on Android. Because the components are yours, adding a material to one of your own is a one-line change: wrap it in `<Surface>`. Toasts from [nitro-ui-toasts](https://anultravioletaurora.github.io/nitro-ui-toasts/) take the same material names through the Dorisha adapter. Native tab bars and headers from `nitro-ui-navigation` keep each platform's own look; Dorisha only passes them colors.
+Dorisha has no components, so materials go wherever you put a `<Surface>`. Wrapping one of your own components, or a NitroUI view, in `<Surface material='accent'>` draws Liquid Glass on iOS and a filled tonal container on Android. Toasts from [nitro-ui-toasts](https://anultravioletaurora.github.io/nitro-ui-toasts/) take the same material names through the Dorisha adapter. Native tab bars and headers from `nitro-ui-navigation` keep each platform's own look; Dorisha only passes them colors.

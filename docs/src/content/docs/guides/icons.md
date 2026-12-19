@@ -60,16 +60,16 @@ Any set made with `createIconSet` from `@nitro-ui-vector-icons/common` works the
 
 It updates when the theme changes, like everything else that reads the theme.
 
-Leave `color` out and the icon takes the **current foreground**, like `currentColor` in CSS. It's `foreground` at the root. Dorisha's `Text`, `Pressable` and `Surface` set it for their children, and so do the registry components: a default `Button` sets `primary-foreground`, an `outline` one `foreground`, a `destructive` one `destructive-foreground`. An icon inside a button matches the label without a prop:
+Leave `color` out and the icon takes the **current foreground**, like `currentColor` in CSS. It's `foreground` at the root. Dorisha's `Text`, `Pressable` and `Surface` set it for their children, so an icon inside a pressable matches its label without a prop:
 
 ```tsx
-<Button variant='secondary'>
+<Pressable foreground='primary-foreground' style={styles.play}>
 	<Icon name='play' />
 	<Text>Play</Text>
-</Button>
+</Pressable>
 ```
 
-Your own components set it with `foreground`:
+Any of them sets it with `foreground`:
 
 ```tsx
 <Surface material='chrome' foreground='muted-foreground'>
@@ -110,7 +110,7 @@ The SVGs are single-colour, and the tab bar tints them. `DorishaProvider` sets t
 - `name`, and `set` when you configured more than one.
 - `color`: a theme token, `'$token'` or a colour. Defaults to the current foreground.
 - `size`: a `fontSize` token or a number. Defaults to the surrounding text size.
-- `onPress`, with hit slop. For a full button with feedback, add the registry's `Button` and use `size='icon'`.
+- `onPress`, with hit slop. For press feedback and haptics, wrap it in a [`Pressable`](../pressable/).
 - Everything else `Text` takes, such as `layout` and `style`.
 
 SVG paths are supported too, through a vector graphics view, for icons that aren't in any font.

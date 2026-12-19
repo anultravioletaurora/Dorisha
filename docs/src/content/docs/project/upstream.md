@@ -7,6 +7,14 @@ sidebar:
 
 Dorisha can't ship patches to NitroUI or Unistyles, so these need to land upstream or be worked around inside Dorisha.
 
+## Components
+
+Dorisha has no components, so components Dorisha apps need are proposed to NitroUI. Apps build their own from NitroUI's views until they land:
+
+- A slider and a switch, with native tracks and thumbs.
+- A bottom sheet with snap points and scroll hand-off.
+- Native pickers and date pickers.
+
 ## Renderer and gestures
 
 - Touch location on tap and pan events.

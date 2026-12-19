@@ -11,7 +11,7 @@ export default defineConfig({
 		starlight({
 			title: 'Dorisha',
 			description:
-				'The layer between NitroUI and your app: themes, fonts, icons, materials, components and native toasts from one config.',
+				'The theme layer for NitroUI apps: themes, fonts, icons, materials and accessibility from one config, for NitroUI components styled with Unistyles.',
 			logo: { src: './src/assets/mark.svg', alt: '' },
 			favicon: '/favicon.svg',
 			social: [

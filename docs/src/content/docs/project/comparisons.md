@@ -9,26 +9,26 @@ The NitroUI ecosystem changes month to month, so this page gets re-checked regul
 
 ## The short version
 
-Each existing project covers one piece: animation, styling or components. Dorisha's pitch is **the integrated layer**: one config, one theme, and everything else reads from it.
+Each existing project covers one piece: components, styling or animation. Dorisha covers **the theme**: one config that every component and style reads. It isn't a component library and doesn't compete with one.
 
 ## In the NitroUI ecosystem
 
 | Project | Covers | How Dorisha relates |
 | --- | --- | --- |
-| NitroUI | renderer, navigation, layout, glass, animations, recognizers | the engine; Dorisha never duplicates it |
-| Unistyles for NitroUI | StyleSheet, themes, breakpoints, variants | the body; Dorisha configures it and wraps over it |
+| NitroUI | renderer, components, navigation, layout, glass, animations, recognizers | the engine; Dorisha never duplicates it, and new components belong there |
+| Unistyles for NitroUI | StyleSheet, themes, breakpoints, variants | the body; Dorisha configures it and builds its themes |
 | nitro-motion | Framer Motion-style animation | complementary: use it for animation alongside Dorisha |
 | nucss | real CSS on its own layout engine | an alternative to Unistyles; Dorisha bets on Unistyles |
-| Uniwind | Tailwind `className` for React Native, from the author of Unistyles | complementary: the intended styling for Dorisha's copied components, once it runs on NitroUI |
-| NitroUI Kit | a large component set | overlaps with Dorisha's registry; Dorisha's edge is theming, native materials and owning the code, not component count |
+| Uniwind | Tailwind `className` for React Native, from the author of Unistyles | complementary: Dorisha will generate its theme once it runs on NitroUI |
+| NitroUI Kit | a large component set | complementary: Dorisha has no components, and a kit built on NitroUI views and Unistyles picks up a Dorisha theme |
 
 ## React Native prior art
 
 | Project | How Dorisha relates |
 | --- | --- |
-| shadcn/ui | the model: primitives in a library, components copied into your app |
-| react-native-reusables, gluestack-ui v2 | the same copy-in model on React Native, with NativeWind. Proof the model works off the web |
-| Tamagui | an installed kit with a compiler. Dorisha keeps a few names (`XStack`, `pressStyle`) but not the model |
+| shadcn/ui | lends its token names; Dorisha doesn't follow its component model |
+| Tamagui | an installed kit with a compiler. Dorisha keeps `pressStyle`, but not the kit or the compiler |
+| react-native-paper | lends Material 3's colour roles, without the components |
 
 ## Other frameworks
 
@@ -38,9 +38,9 @@ Each existing project covers one piece: animation, styling or components. Dorish
 
 ## Where Dorisha stands out
 
-1. **The integrated layer.** One `defineDorisha` drives themes, fonts, icons, materials and component variants, and sibling libraries for toasts and widgets read the same theme.
+1. **The integrated theme.** One `defineDorisha` drives palettes, fonts, icons, materials and accessibility, and sibling libraries for toasts and widgets read the same theme.
 2. **Native and current on each platform.** Liquid Glass on iOS and Material 3 Expressive on Android, from one material declaration.
-3. **Small native surface.** Toasts and widgets are separate libraries, so Dorisha itself is mostly TypeScript with a few small native modules.
-4. **shadcn's model, on native.** `dorisha add`, components you own, shadcn's variants and tokens, with Liquid Glass and Material 3 Expressive underneath.
+3. **Nothing to keep in step with NitroUI.** With no components of its own, every NitroUI component is themed as soon as it ships.
+4. **Small native surface.** Toasts and widgets are separate libraries, so Dorisha itself is mostly TypeScript with a few small native modules.
 5. **Build-time tooling.** Font metrics, icon extraction and typings, generated for you.
 6. **Proven in production first.** Extracted from a full app with a parity harness.

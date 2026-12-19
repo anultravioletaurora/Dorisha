@@ -4,6 +4,8 @@ Themes, colors, fonts, native materials and accessibility for [NitroUI](https://
 
 NitroUI is the engine. Unistyles is the body. Dorisha is the drift car you build from them. ドリ車 (dorisha) is Japanese car slang for a drift car.
 
+The stack is NitroUI's components, styled with Unistyles, themed by Dorisha. Dorisha has no components of its own and no plans for any: components belong in NitroUI, and Dorisha themes whatever NitroUI ships.
+
 ```sh
 bun add dorisha
 ```

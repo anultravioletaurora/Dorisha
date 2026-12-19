@@ -5,36 +5,41 @@ sidebar:
   order: 1
 ---
 
-Dorisha has two layers, like shadcn/ui's split between Radix and the components you copy:
+Dorisha is one library, and it sits on top of the stack rather than beside it:
+
+```
+your app's components
+├─ NitroUI          the views: View, Text, TextInput, ScrollView, ContextMenu, navigation
+├─ Unistyles        the styles: StyleSheet.create, variants, breakpoints
+└─ Dorisha          the theme every style reads
+```
 
 ```
 dorisha (the library, from npm)
-├─ dorisha               Text, Pressable, Surface, Icon: the primitives components build on
+├─ dorisha               Text, Pressable, Surface, Icon: building blocks that theme NitroUI views
 ├─ dorisha/config        defineDorisha, definePalette, defineFontFamily
-├─ dorisha/theme         DorishaProvider, useTheme, useThemeName
+├─ dorisha/theme         DorishaProvider, useTheme, themed, updatePalette
 ├─ dorisha/fonts         useFont, metrics, line-box maths
+├─ dorisha/color         lighten, darken, mix, withAlpha, contrast
+├─ dorisha/accessibility system settings, checkContrast
 ├─ dorisha/icons         Icon, for any nitro-ui-vector-icons set
 ├─ dorisha/material      Surface, Surface.Group, useMaterial
 ├─ dorisha/native        haptics, reduced motion, Reduce Transparency, status bar, insets, blur view
-├─ dorisha/bundler       font folders, font metrics, icon glyph extraction, typings
-└─ dorisha (CLI)         init, add, diff
-
-registry (source you copy in)
-└─ button, card, sheet, slider, switch, … in a Uniwind flavour and a Unistyles flavour
+├─ dorisha/bundler       font metrics, font folders, icon glyph extraction, typings
+└─ dorisha/testing       stands in for the native module in bun test
 ```
 
 - The library ships as a NitroUI library, with `nitro-ui` and `unistyles` as peer dependencies, and `uniwind` as an optional one.
+- There's no component kit, registry or CLI. Components are NitroUI's, or your app's own built from NitroUI's views. See [Components](../../guides/components/).
 - Icon packs are the app's own dependencies, from [nitro-ui-vector-icons](https://anultravioletaurora.github.io/nitro-ui-vector-icons/). Dorisha doesn't depend on it: it reads any set's font, metrics and glyph map, so a pack can update without a Dorisha release.
 - `dorisha/bundler` goes next to `unistyles/bundler` in `app.json`.
-- The import graph is a tree: your components → Dorisha primitives → an internal motion layer → NitroUI. The motion layer isn't exported.
-- The registry lives in the Dorisha repo as plain component files plus metadata (dependencies on other registry items and on primitives). `dorisha add` resolves those, and `dorisha diff` compares your copy with the registry's.
+- The import graph is a tree: your components → Dorisha's building blocks → an internal motion layer → NitroUI. The motion layer isn't exported.
 
 ## Testing
 
-- `bun test` covers the pure logic: spring maths, colour interpolation, theme resolution, the press state machines and the CLI.
-- Every registry component is rendered in both flavours in the example app, so the Uniwind and Unistyles versions stay in step.
-- `nitro-ui-harness` device tests cover sheets, font rendering, materials and theme switches on iOS and Android.
-- An example app doubles as the visual regression target, with screenshots per window class.
+- `bun test` covers the pure logic: colour maths, theme resolution, font parsing, the press state machines and the bundler plugin.
+- `nitro-ui-harness` device tests cover the native module, font rendering, materials and theme switches on iOS and Android.
+- The example app doubles as the visual regression target, with screenshots per window class.
 
 ## Open questions
 

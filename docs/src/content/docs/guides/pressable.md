@@ -21,10 +21,10 @@ It follows React Native's responder semantics: when pressables are nested, the i
 
 ## Pressable and pressStyle
 
-`<Pressable>` is the component form, and the one the registry's components are built on. It also takes Tamagui's `pressStyle`:
+`<Pressable>` is the component form: a NitroUI `View` with press handling, for building your own buttons, rows and cards. It also takes Tamagui's `pressStyle`:
 
 ```tsx
-<Card pressStyle={{ scale: 0.95 }} onPress={open} />
+<Pressable style={styles.card} pressStyle={{ scale: 0.95 }} onPress={open} />
 ```
 
 On a surface with a native material, the press is native too: a bounded ripple on Android and interactive glass on iOS. See [Materials](../materials/).
@@ -36,7 +36,7 @@ Dorisha scroll views take `keyboardShouldPersistTaps` with React Native's values
 ## Haptics
 
 ```tsx
-<Button haptic='light' onPress={save}>Save</Button>
+<Pressable haptic='light' onPress={save} style={styles.save} />
 ```
 
 `haptic` accepts `'light'`, `'medium'`, `'heavy'`, `'selection'`, `'success'`, `'warning'` and `'error'`, backed by the [native haptics module](../native-utilities/).

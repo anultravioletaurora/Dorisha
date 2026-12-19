@@ -5,9 +5,9 @@ const { data } = Astro.locals.starlightRoute.entry
 const { title = data.title, tagline, actions = [] } = data.hero || {}
 
 const layers = [
-	{ stage: 'Stage 1', part: 'Engine', name: 'NitroUI', note: 'Native views, layout, navigation, animations, recognizers' },
-	{ stage: 'Stage 2', part: 'Body', name: 'Unistyles', note: 'StyleSheet, themes, breakpoints, variants' },
-	{ stage: 'Final stage', part: 'Build', name: 'Dorisha', note: 'The drift car you build from them', active: true },
+	{ stage: 'Stage 1', part: 'Engine', name: 'NitroUI', note: 'Components, layout, navigation, animations, recognizers' },
+	{ stage: 'Stage 2', part: 'Body', name: 'Unistyles', note: 'Styles, variants, breakpoints, native theme switching' },
+	{ stage: 'Final stage', part: 'Build', name: 'Dorisha', note: 'The theme: palettes, fonts, materials, accessibility', active: true },
 ]
 ---
 

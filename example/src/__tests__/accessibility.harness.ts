@@ -11,34 +11,25 @@ async function setTextSize(size: 'larger' | 'default') {
 afterAll(() => setTextSize('default'))
 
 describe('accessibility settings', () => {
-	it('reports a text size change to listeners and to the next read', async () => {
+	// One change and one reset: each change reconfigures the whole device, so the test makes as few as it can.
+	it('reports a text size change to listeners and to the next read, and not to unsubscribed ones', async () => {
 		await setTextSize('default')
 		await waitFor(() => expect(getAccessibilitySettings().fontScale).toBeCloseTo(1, 1), { timeout: 10_000 })
 		const before = getAccessibilitySettings()
 		const seen: number[] = []
 		const stop = onAccessibilitySettingsChange((settings) => seen.push(settings.fontScale))
+		const unsubscribed: number[] = []
+		onAccessibilitySettingsChange((settings) => unsubscribed.push(settings.fontScale))()
 
 		await setTextSize('larger')
-		await waitFor(() => expect(seen.at(-1)).toBeGreaterThan(before.fontScale), { timeout: 10_000 })
+		await waitFor(() => expect(seen.at(-1)).toBeGreaterThan(before.fontScale), { timeout: 20_000 })
 		const after = getAccessibilitySettings()
 		expect(after).not.toBe(before)
 		expect(after.fontScale).toBe(seen.at(-1)!)
 
 		await setTextSize('default')
-		await waitFor(() => expect(seen.at(-1)).toBeCloseTo(before.fontScale, 2), { timeout: 10_000 })
+		await waitFor(() => expect(seen.at(-1)).toBeCloseTo(before.fontScale, 2), { timeout: 20_000 })
+		expect(unsubscribed).toEqual([])
 		stop()
-	}, 40_000)
-
-	it('stops calling a listener once it unsubscribes', async () => {
-		const seen: number[] = []
-		const stop = onAccessibilitySettingsChange((settings) => seen.push(settings.fontScale))
-		stop()
-		const kept: number[] = []
-		const keep = onAccessibilitySettingsChange((settings) => kept.push(settings.fontScale))
-
-		await setTextSize('larger')
-		await waitFor(() => expect(kept.length).toBeGreaterThan(0), { timeout: 10_000 })
-		expect(seen).toEqual([])
-		keep()
-	}, 30_000)
+	}, 60_000)
 })

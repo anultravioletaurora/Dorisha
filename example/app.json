@@ -3,5 +3,13 @@
 	"modules": ["node_modules/dorisha", "node_modules/nitro-ui-glass"],
 	"bundler": {
 		"plugins": ["unistyles/bundler", "dorisha/bundler"]
+	},
+	"harness": {
+		"servers": [
+			{
+				"command": ["bun", "test-server/system.ts"],
+				"port": 9877
+			}
+		]
 	}
 }

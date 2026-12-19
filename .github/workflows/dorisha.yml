@@ -1,11 +1,17 @@
 name: Dorisha
 
+# Every test file runs as its own job, so each one shows up as a separate check on a pull request:
+#   Unit / <file>           bun test, one job per packages/dorisha/__tests__/*.test.ts(x)
+#   iOS / <file>            harness tests in the example app on a simulator, one job per *.harness.ts(x)
+#   Android / <file>        the same on an emulator
+# The example app is built once per platform and shared with that platform's harness jobs.
+
 on:
   push:
     branches: [main]
-    paths: ['packages/**', 'example/**', 'package.json', 'bun.lock', '.github/workflows/dorisha.yml']
+    paths: ['packages/**', 'example/**', 'scripts/**', 'package.json', 'bun.lock', '.github/workflows/dorisha.yml']
   pull_request:
-    paths: ['packages/**', 'example/**', 'package.json', 'bun.lock', '.github/workflows/dorisha.yml']
+    paths: ['packages/**', 'example/**', 'scripts/**', 'package.json', 'bun.lock', '.github/workflows/dorisha.yml']
   workflow_dispatch:
     inputs:
       test_pattern:
@@ -24,10 +30,32 @@ env:
   BUN_VERSION: 1.4.2
 
 jobs:
+  discover:
+    name: Discover tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      unit: ${{ steps.list.outputs.unit }}
+      ios: ${{ steps.list.outputs.ios }}
+      android: ${{ steps.list.outputs.android }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - id: list
+        run: bun scripts/list-tests.ts
+
   typecheck:
-    name: Typecheck
+    name: Typecheck / ${{ matrix.project.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - { name: package, directory: packages/dorisha }
+          - { name: example, directory: example }
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
@@ -35,13 +63,31 @@ jobs:
           bun-version: ${{ env.BUN_VERSION }}
       # The example's postinstall prepares native projects; type checks don't need them
       - run: bun install --frozen-lockfile --ignore-scripts
-      - name: Package, tests and type-level tests
-        run: bun run typecheck
-      - name: Example app
-        run: bun run --cwd example typecheck
+      # The package's typecheck covers its tests and the type-level tests too
+      - run: bun run typecheck
+        working-directory: ${{ matrix.project.directory }}
 
   unit:
-    name: Unit tests
+    name: Unit / ${{ matrix.test.name }}
+    needs: discover
+    if: needs.discover.outputs.unit != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        test: ${{ fromJSON(needs.discover.outputs.unit) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun test ./${{ matrix.test.file }}
+        working-directory: packages/dorisha
+
+  coverage:
+    name: Unit / coverage
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -50,9 +96,10 @@ jobs:
         with:
           bun-version: ${{ env.BUN_VERSION }}
       - run: bun install --frozen-lockfile --ignore-scripts
-      # Includes color-native.test.ts, which compiles cpp/ColorMath.hpp and checks it against the JS copy
-      - name: Test with coverage
-        run: bun test --cwd packages/dorisha --coverage
+      # The whole suite at once, against the thresholds in bunfig.toml. Includes color-native.test.ts, which compiles
+      # cpp/ColorMath.hpp and checks it against the JS copy.
+      - run: bun test --coverage
+        working-directory: packages/dorisha
 
   package:
     name: Package contents
@@ -78,10 +125,12 @@ jobs:
             grep -qx "$required" <<<"$files" || { echo "::error::$required is missing from the package"; exit 1; }
           done
 
-  android:
-    name: Android emulator
+  build-android:
+    name: Build / Android
+    needs: discover
+    if: needs.discover.outputs.android != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
@@ -94,16 +143,53 @@ jobs:
           cache: gradle
       - name: Android SDK packages NitroUI builds with
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "ndk;29.0.14206865" "cmake;3.22.1" > /dev/null
+      - run: bun install --frozen-lockfile
+      # x86_64 only: the emulators in the harness jobs are x86_64, and one ABI builds much faster
+      - name: Build the Debug APK
+        working-directory: example
+        run: bunx nitro-ui android --build-only --abi x86_64
+      # `nitro-ui test --skip-build` finds the APK through this metadata, which holds its absolute path.
+      # Every job checks out to the same path, so the path still holds in the harness jobs.
+      - name: Pack the build
+        run: |
+          apk=$(jq -r '.elements[0].outputFile' example/.nitro/android/apks/debug.json)
+          tar -cf android-build.tar example/.nitro/android/apks "${apk#"$PWD/"}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android-build
+          path: android-build.tar
+          retention-days: 1
+
+  harness-android:
+    name: Android / ${{ matrix.test.name }}
+    needs: [discover, build-android]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        test: ${{ fromJSON(needs.discover.outputs.android) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
       - name: Enable KVM for the emulator
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v7
+        with:
+          name: android-build
+      - run: tar -xf android-build.tar
       - name: Harness tests
         uses: reactivecircus/android-emulator-runner@v2
         env:
+          TEST_FILE: ${{ matrix.test.pattern }}
           TEST_PATTERN: ${{ inputs.test_pattern }}
+          LOG: harness-android-${{ matrix.test.name }}.log
         with:
           api-level: 34
           target: google_apis
@@ -112,24 +198,28 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           working-directory: example
-          script: bash -c 'args=(--platform android --device emulator-5554 --launch-timeout 300000); [[ -n "$TEST_PATTERN" ]] && args+=(-t "$TEST_PATTERN"); bunx nitro-ui test "${args[@]}" 2>&1 | tee ../harness-android.log; exit ${PIPESTATUS[0]}'
+          script: bash -c 'args=(--platform android --device emulator-5554 --skip-build --launch-timeout 300000); [[ -n "$TEST_PATTERN" ]] && args+=(-t "$TEST_PATTERN"); bunx nitro-ui test "${args[@]}" "$TEST_FILE" 2>&1 | tee "../$LOG"; exit ${PIPESTATUS[0]}'
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: harness-android
-          path: harness-android.log
+          name: harness-android-${{ matrix.test.name }}
+          path: harness-android-${{ matrix.test.name }}.log
           retention-days: 14
 
-  ios:
-    name: iOS simulator
+  build-ios:
+    name: Build / iOS
+    needs: discover
+    if: needs.discover.outputs.ios != '[]'
     runs-on: macos-26
-    timeout-minutes: 60
+    timeout-minutes: 45
+    outputs:
+      available: ${{ steps.xcode.outputs.available }}
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: ${{ env.BUN_VERSION }}
-      # NitroUI needs Xcode 27. Until GitHub's image has it, the job skips with a warning instead of failing every
+      # NitroUI needs Xcode 27. Until GitHub's image has it, iOS is skipped with a warning instead of failing every
       # pull request, and starts running by itself once it's there.
       - name: Select Xcode 27
         id: xcode
@@ -145,8 +235,44 @@ jobs:
           echo "available=true" >> "$GITHUB_OUTPUT"
       - if: steps.xcode.outputs.available == 'true'
         run: bun install --frozen-lockfile
-      - name: Create and boot a simulator
+      - name: Build the Debug app
         if: steps.xcode.outputs.available == 'true'
+        working-directory: example
+        run: bunx nitro-ui ios --build-only
+      - name: Pack the build
+        if: steps.xcode.outputs.available == 'true'
+        run: tar -cf ios-build.tar example/.nitro/build/Build/Products/Debug-iphonesimulator
+      - uses: actions/upload-artifact@v7
+        if: steps.xcode.outputs.available == 'true'
+        with:
+          name: ios-build
+          path: ios-build.tar
+          retention-days: 1
+
+  harness-ios:
+    name: iOS / ${{ matrix.test.name }}
+    needs: [discover, build-ios]
+    if: needs.build-ios.outputs.available == 'true'
+    runs-on: macos-26
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        test: ${{ fromJSON(needs.discover.outputs.ios) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - name: Select Xcode 27
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_27*.app | sort -V | tail -1)"
+      # postinstall prepares the Xcode project, which `nitro-ui test` reads the built app's location from
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v7
+        with:
+          name: ios-build
+      - run: tar -xf ios-build.tar
+      - name: Create and boot a simulator
         id: sim
         run: |
           runtime=$(xcrun simctl list runtimes available | awk '/^iOS/ {id=$NF} END {print id}')
@@ -156,18 +282,19 @@ jobs:
           xcrun simctl bootstatus "$udid" -b
           echo "udid=$udid" >> "$GITHUB_OUTPUT"
       - name: Harness tests
-        if: steps.xcode.outputs.available == 'true'
         working-directory: example
         env:
+          TEST_FILE: ${{ matrix.test.pattern }}
           TEST_PATTERN: ${{ inputs.test_pattern }}
+          LOG: harness-ios-${{ matrix.test.name }}.log
         run: |
-          args=(--platform ios --device ${{ steps.sim.outputs.udid }} --launch-timeout 300000)
+          args=(--platform ios --device ${{ steps.sim.outputs.udid }} --skip-build --launch-timeout 300000)
           [[ -n "$TEST_PATTERN" ]] && args+=(-t "$TEST_PATTERN")
-          bunx nitro-ui test "${args[@]}" 2>&1 | tee ../harness-ios.log
+          bunx nitro-ui test "${args[@]}" "$TEST_FILE" 2>&1 | tee "../$LOG"
           exit ${PIPESTATUS[0]}
       - uses: actions/upload-artifact@v7
-        if: always() && steps.xcode.outputs.available == 'true'
+        if: always()
         with:
-          name: harness-ios
-          path: harness-ios.log
+          name: harness-ios-${{ matrix.test.name }}
+          path: harness-ios-${{ matrix.test.name }}.log
           retention-days: 14

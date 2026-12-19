@@ -27,9 +27,13 @@ class HybridDorishaSystem : HybridDorishaSystemSpec() {
 
     override fun getDisplayScale(): Double = context.resources.displayMetrics.density.toDouble()
 
+    // The last configuration a change delivered. The context's resources can lag behind it, and reading them would see
+    // the old font scale and drop or undo the change.
+    @Volatile private var delivered: Configuration? = null
+
     override fun getAccessibilitySettings(): AccessibilitySettings {
+      val configuration = delivered ?: context.resources.configuration
       val resolver = context.contentResolver
-      val configuration = context.resources.configuration
       val accessibility = context.getSystemService(Context.ACCESSIBILITY_SERVICE) as AccessibilityManager
       return AccessibilitySettings(
         reduceTransparency = false,
@@ -109,7 +113,10 @@ class HybridDorishaSystem : HybridDorishaSystemSpec() {
 
       // Font scale and bold text arrive as configuration changes.
       context.applicationContext.registerComponentCallbacks(object : ComponentCallbacks {
-        override fun onConfigurationChanged(newConfig: Configuration) = emit()
+        override fun onConfigurationChanged(newConfig: Configuration) {
+          delivered = Configuration(newConfig)
+          emit()
+        }
 
         @Deprecated("Required by ComponentCallbacks")
         override fun onLowMemory() {}

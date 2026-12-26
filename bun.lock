@@ -24,7 +24,7 @@
     },
     "packages/dorisha": {
       "name": "dorisha",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "dependencies": {
         "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
       },
@@ -431,16 +431,6 @@
 
     "cliui/string-width": ["string-width@7.2.0", "", { "dependencies": { "emoji-regex": "^10.3.0", "get-east-asian-width": "^1.0.0", "strip-ansi": "^7.1.0" } }, "sha512-tsaTIkKW9b4N+AEj+SVA+WhJzV7/zMhcSu78mLKWSk7cXMOSHsBKFWUs0fWwq8QyK3MgJBQRX6Gbi4kYbdvGkQ=="],
 
-    "unistyles/nitro-ui-renderer": ["nitro-ui-renderer@0.6.1", "", { "dependencies": { "@types/react-reconciler": "0.34.1", "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8", "nitro-ui-core": "0.6.1", "nitro-ui-layout": "0.6.1", "nitro-ui-runtime": "0.6.1", "react": "19.3.0", "react-reconciler": "0.34.0" } }, "sha512-ues6RPe7cGpzV914Rn90s089WmI2gF4zdle1beruZHhfIGOpUQFGPApkDRFMSpR9sBsnZ2Z3p6ZH2RIRQNalUg=="],
-
     "wrap-ansi/string-width": ["string-width@7.2.0", "", { "dependencies": { "emoji-regex": "^10.3.0", "get-east-asian-width": "^1.0.0", "strip-ansi": "^7.1.0" } }, "sha512-tsaTIkKW9b4N+AEj+SVA+WhJzV7/zMhcSu78mLKWSk7cXMOSHsBKFWUs0fWwq8QyK3MgJBQRX6Gbi4kYbdvGkQ=="],
-
-    "unistyles/nitro-ui-renderer/nitro-ui-core": ["nitro-ui-core@0.6.1", "", { "dependencies": { "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8" } }, "sha512-HXGvw6Or6r49YpyDOv7uyKMo03yvzOnwYQgDk/4iDxAo6jj1cyjMYT0uRxqDGMnPLa9b/UGYWGv9CgEHTvRL9A=="],
-
-    "unistyles/nitro-ui-renderer/nitro-ui-layout": ["nitro-ui-layout@0.6.1", "", {}, "sha512-ZuVb+3DVM31lovR8Cr2Yd3vrsL7X0zba8hMUh1ZybLZ1p6Ml/984qhL3jLbR9RR6Ey7TbmNxJTNOBmf2YxtWYw=="],
-
-    "unistyles/nitro-ui-renderer/nitro-ui-runtime": ["nitro-ui-runtime@0.6.1", "", { "dependencies": { "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8", "nitro-networking": "0.6.1", "nitro-ui-core": "0.6.1" } }, "sha512-hM+RYhwbZXyuGpeG6anRzpthFWKUx6wdSGY0+B+Kxz2p0ZLg4hayYyxYRq5YdnFedeqZFC0FwuRrh6E6C2GC4w=="],
-
-    "unistyles/nitro-ui-renderer/nitro-ui-runtime/nitro-networking": ["nitro-networking@0.6.1", "", { "dependencies": { "event-target-shim": "5.0.1", "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8", "web-streams-polyfill": "4.2.0" } }, "sha512-dKLbFgsE8gcjRfUBe56OtB1mgkpS9yYYTpNgJZ+AhZystWXrZR1tteXq1uRsO1tBlwYVzXh5vt5cI/KGtS9Mig=="],
   }
 }

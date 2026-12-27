@@ -1,8 +1,10 @@
 import type { ComponentProps, ReactNode } from 'react'
 import { isLiquidGlassSupported, LiquidGlassView, type LiquidGlassEffect } from 'nitro-ui-glass'
+import { processColor } from 'nitro-ui-renderer'
 import { createUnistylesComponent, StyleSheet, View, type StyleProp } from 'unistyles'
 import { glassTint, type PackedColor } from '../color'
-import { getDorisha, type MaterialName, type Dorisha, type ThemeKey } from '../config'
+import { getDorisha, type Material, type MaterialName, type Dorisha, type ThemeKey } from '../config'
+import { getRippleSupport, RippleView } from '../native'
 import { useReduceTransparency } from '../accessibility'
 import { themed, useDorishaState } from '../theme'
 
@@ -18,13 +20,26 @@ export interface GlassProps {
 	tintColor?: PackedColor
 }
 
+/** How a solid material shows presses with Material's touch ripple. */
+export interface RippleProps {
+	/** The ripple's colour, or `undefined` for the platform's. */
+	color?: PackedColor
+}
+
 /**
  * How a material draws on this device: `glass` with props for `LiquidGlassView`, or `solid` with a style for a plain
- * view.
+ * view, and a `ripple` where the device draws one.
  */
 export type ResolvedMaterial =
-	| { kind: 'glass'; props: GlassProps; style?: undefined }
-	| { kind: 'solid'; props?: undefined; style: StyleProp }
+	| { kind: 'glass'; props: GlassProps; style?: undefined; ripple?: undefined }
+	| { kind: 'solid'; props?: undefined; style: StyleProp; ripple?: RippleProps }
+
+/**
+ * Whether this device draws Material's touch ripple: Android, on a build that has Dorisha's native ripple. Apps that
+ * update their JavaScript over the air can reach builds from before Dorisha had it, which keep their other press
+ * feedback.
+ */
+export const isRippleSupported: boolean = getRippleSupport()
 
 /** Changes to how a material draws in one place. */
 export interface MaterialOptions {
@@ -42,6 +57,16 @@ export interface MaterialEnvironment {
 	glassSupported: boolean
 	/** Whether iOS's Reduce Transparency is on. */
 	reduceTransparency: boolean
+	/** Whether the device draws Material's touch ripple. Defaults to `false`. */
+	rippleSupported?: boolean
+}
+
+/** A material's ripple, from its Material 3 tier or, without one, its glass: interactive glass ripples. */
+function rippleOf(material: Material, environment: MaterialEnvironment): RippleProps | undefined {
+	if (!environment.rippleSupported) return undefined
+	const ripple = material.material === undefined ? material.glass?.interactive : material.material.ripple
+	if (!ripple) return undefined
+	return ripple === true || ripple.color === undefined ? {} : { color: processColor(ripple.color) }
 }
 
 /**
@@ -84,12 +109,14 @@ export function resolveMaterial(
 		}
 	}
 
+	const ripple = rippleOf(material, environment)
 	return {
 		kind: 'solid',
 		style:
 			options.tint === undefined
 				? surfaceStyles.solid(name as MaterialName)
 				: [surfaceStyles.solid(name as MaterialName), themed.background(options.tint)],
+		...(ripple === undefined ? {} : { ripple }),
 	}
 }
 
@@ -112,10 +139,13 @@ export function useMaterial(name: MaterialName, options: MaterialOptions = {}): 
 	return resolveMaterial(config as unknown as Dorisha, theme as Record<string, unknown>, name, options, {
 		glassSupported: isLiquidGlassSupported,
 		reduceTransparency,
+		rippleSupported: getRippleSupport(),
 	})
 }
 
 const GlassView = createUnistylesComponent(LiquidGlassView, 'View')
+
+const RippleSurface = createUnistylesComponent(RippleView, 'View')
 
 /** A view's props, plus the material to draw it in. */
 export type SurfaceProps = Omit<ComponentProps<typeof View>, 'style' | 'children'> & {
@@ -130,7 +160,8 @@ export type SurfaceProps = Omit<ComponentProps<typeof View>, 'style' | 'children
 }
 
 /**
- * A view drawn in one of your theme's materials: Liquid Glass on iOS 26 and later, its solid style elsewhere.
+ * A view drawn in one of your theme's materials: Liquid Glass on iOS 26 and later, its solid style elsewhere, with
+ * Material's touch ripple on Android when the material asks for one.
  *
  * @example <Surface material="accent" tint="danger" layout={{ padding: 12 }} />
  */
@@ -143,8 +174,16 @@ export function Surface({ material, tint, style, children, ...props }: SurfacePr
 			</GlassView>
 		)
 	}
+	const solidStyle = style === undefined ? resolved.style : [resolved.style, style]
+	if (resolved.ripple !== undefined) {
+		return (
+			<RippleSurface {...(props as object)} rippleColor={resolved.ripple.color} style={solidStyle}>
+				{children}
+			</RippleSurface>
+		)
+	}
 	return (
-		<View {...props} style={style === undefined ? resolved.style : [resolved.style, style]}>
+		<View {...props} style={solidStyle}>
 			{children}
 		</View>
 	)

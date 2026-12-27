@@ -1,4 +1,4 @@
-import { useMemo, useRef, useSyncExternalStore, type ReactNode } from 'react'
+import { useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { getDisplayScale } from 'dorisha'
 import { contrastRatio, useAccessibilitySettings } from 'dorisha/accessibility'
 import type { ThemeKey } from 'dorisha/config'
@@ -157,12 +157,19 @@ function AccentControls() {
 }
 
 function Materials() {
+	const [presses, setPresses] = useState(0)
 	return (
 		<Section title="Materials">
 			<View layout={{ flexDirection: 'row', gap: 12 }}>
-				<Surface material="accent" style={styles.surface} layout={{ flex: 1, padding: 16 }}>
+				{/* Interactive glass on iOS, a ripple on Android */}
+				<Surface
+					material="accent"
+					style={styles.surface}
+					layout={{ flex: 1, padding: 16 }}
+					gestureRecognizers={useTap(() => setPresses((count) => count + 1))}
+				>
 					<Text style={styles.onPrimary} fontSize={15}>
-						accent
+						{presses === 0 ? 'accent: press me' : `accent: pressed ${presses}×`}
 					</Text>
 				</Surface>
 				<Surface material="card" style={styles.surface} layout={{ flex: 1, padding: 16 }}>

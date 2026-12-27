@@ -295,3 +295,23 @@ h1#_top {
 	--sl-card-border: var(--dorisha-pink) !important;
 	--sl-card-bg: var(--sl-color-accent-low) !important;
 }
+
+/* Device captures beside a demo */
+.ripple-captures {
+	display: grid;
+	gap: 0.5rem;
+	margin: 1.5rem 0;
+}
+
+.ripple-captures img {
+	width: 100%;
+	height: auto;
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: 0.75rem;
+}
+
+.ripple-captures figcaption {
+	font-size: var(--sl-text-xs);
+	color: var(--sl-color-gray-3);
+	text-align: center;
+}

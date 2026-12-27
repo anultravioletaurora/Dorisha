@@ -1,0 +1,399 @@
+---
+/**
+ * A live demo of how one interactive material presses on each platform: Liquid Glass on iOS, Material 3 with a
+ * touch ripple on Android. Press the chips; they toggle like filter chips.
+ */
+const chips = ['Drift', 'Grip', 'Touge']
+---
+
+<figure class="press-demo not-content" data-press-demo>
+	<div class="devices">
+		<section class="device ios" aria-label="iOS 26: Liquid Glass">
+			<header>
+				<span class="os">iOS 26</span>
+				<span class="tier">glass · interactive</span>
+			</header>
+			<div class="screen">
+				<div class="backdrop" aria-hidden="true">
+					<span class="blob pink"></span>
+					<span class="blob amber"></span>
+					<span class="blob violet"></span>
+				</div>
+				<div class="chips">
+					{
+						chips.map((label, index) => (
+							<button type="button" class="chip glass" aria-pressed={index === 0 ? 'true' : 'false'}>
+								<span class="sheen" aria-hidden="true" />
+								<svg class="check" viewBox="0 0 24 24" aria-hidden="true">
+									<path d="M5 12.5l4.5 4.5L19 7.5" />
+								</svg>
+								<span class="label">{label}</span>
+							</button>
+						))
+					}
+				</div>
+			</div>
+			<figcaption>Grows and catches the light while held</figcaption>
+		</section>
+
+		<section class="device android" aria-label="Android: Material 3">
+			<header>
+				<span class="os">Android</span>
+				<span class="tier">material · ripple</span>
+			</header>
+			<div class="screen">
+				<div class="chips">
+					{
+						chips.map((label, index) => (
+							<button type="button" class="chip m3" aria-pressed={index === 0 ? 'true' : 'false'}>
+								<svg class="check" viewBox="0 0 24 24" aria-hidden="true">
+									<path d="M5 12.5l4.5 4.5L19 7.5" />
+								</svg>
+								<span class="label">{label}</span>
+							</button>
+						))
+					}
+				</div>
+			</div>
+			<figcaption>Ripples out from your touch</figcaption>
+		</section>
+	</div>
+	<p class="hint">Press and hold the chips. Both rows come from the same material.</p>
+</figure>
+
+<style>
+	.press-demo {
+		margin: 2rem 0;
+		--demo-radius: 1.75rem;
+	}
+
+	.devices {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		gap: 1rem;
+	}
+
+	.device {
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+		margin: 0;
+		padding: 0.9rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: var(--demo-radius);
+		background: var(--sl-color-gray-7, var(--sl-color-black));
+	}
+
+	.device header {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		padding: 0 0.35rem;
+		font-size: var(--sl-text-xs);
+	}
+
+	.os {
+		font-family: var(--dorisha-font-display);
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--sl-color-white);
+	}
+
+	.tier {
+		font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+		color: var(--sl-color-gray-3);
+	}
+
+	.screen {
+		position: relative;
+		display: grid;
+		place-items: center;
+		min-height: 9.5rem;
+		overflow: hidden;
+		border-radius: calc(var(--demo-radius) - 0.6rem);
+	}
+
+	.chips {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.5rem;
+		padding: 1rem;
+	}
+
+	figcaption,
+	.hint {
+		margin: 0;
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+		text-align: center;
+	}
+
+	.hint {
+		margin-top: 0.75rem;
+	}
+
+	.chip {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		overflow: hidden;
+		border: 0;
+		font: inherit;
+		font-size: 0.875rem;
+		font-weight: 600;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+		touch-action: manipulation;
+		user-select: none;
+	}
+
+	.chip:focus-visible {
+		outline: 2px solid var(--dorisha-pink-bright);
+		outline-offset: 3px;
+	}
+
+	.check {
+		width: 1.1rem;
+		height: 1.1rem;
+		margin-left: -0.2rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		display: none;
+	}
+
+	.chip[aria-pressed='true'] .check {
+		display: block;
+	}
+
+	.label {
+		position: relative;
+	}
+
+	/* iOS: Liquid Glass over a colourful backdrop */
+	.ios .screen {
+		background: #0d0f1a;
+	}
+
+	:global(:root[data-theme='light']) .ios .screen {
+		background: #f3f1f6;
+	}
+
+	.backdrop {
+		position: absolute;
+		inset: 0;
+		filter: blur(18px) saturate(1.3);
+	}
+
+	.blob {
+		position: absolute;
+		width: 9rem;
+		height: 9rem;
+		border-radius: 50%;
+		opacity: 0.85;
+		animation: drift 14s ease-in-out infinite alternate;
+	}
+
+	.blob.pink {
+		left: -1rem;
+		top: -2rem;
+		background: var(--dorisha-pink);
+	}
+
+	.blob.amber {
+		right: -1.5rem;
+		top: 1.5rem;
+		background: var(--dorisha-amber);
+		animation-delay: -5s;
+	}
+
+	.blob.violet {
+		left: 35%;
+		bottom: -4rem;
+		background: #6d4bff;
+		animation-delay: -9s;
+	}
+
+	@keyframes drift {
+		to {
+			transform: translate(2.5rem, 1.5rem) scale(1.15);
+		}
+	}
+
+	.chip.glass {
+		padding: 0.55rem 1rem;
+		border-radius: 999px;
+		color: #fff;
+		background: rgba(255, 255, 255, 0.14);
+		backdrop-filter: blur(14px) saturate(1.8);
+		-webkit-backdrop-filter: blur(14px) saturate(1.8);
+		box-shadow:
+			inset 0 1px 0 rgba(255, 255, 255, 0.55),
+			inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+			0 6px 18px rgba(0, 0, 0, 0.25);
+		/* A spring that overshoots, like interactive glass */
+		transition:
+			transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+			background-color 0.25s ease,
+			box-shadow 0.25s ease;
+	}
+
+	:global(:root[data-theme='light']) .chip.glass {
+		color: #1b1530;
+		background: rgba(255, 255, 255, 0.45);
+	}
+
+	.chip.glass[aria-pressed='true'] {
+		background: color-mix(in srgb, var(--dorisha-pink) 72%, transparent);
+		color: #fff;
+	}
+
+	.chip.glass.is-pressed {
+		transform: scale(1.12);
+		box-shadow:
+			inset 0 1px 0 rgba(255, 255, 255, 0.7),
+			inset 0 -1px 0 rgba(255, 255, 255, 0.2),
+			0 10px 28px rgba(0, 0, 0, 0.3);
+	}
+
+	.sheen {
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		background: radial-gradient(
+			circle at var(--x, 50%) var(--y, 50%),
+			rgba(255, 255, 255, 0.55),
+			rgba(255, 255, 255, 0) 60%
+		);
+		opacity: 0;
+		transition: opacity 0.3s ease;
+		pointer-events: none;
+	}
+
+	.chip.glass.is-pressed .sheen {
+		opacity: 1;
+	}
+
+	/* Android: a Material 3 filter chip with a ripple */
+	.android .screen {
+		background: var(--sl-color-bg);
+	}
+
+	.chip.m3 {
+		height: 2rem;
+		padding: 0 1rem;
+		border-radius: 0.5rem;
+		color: var(--sl-color-white);
+		background: transparent;
+		box-shadow: inset 0 0 0 1px var(--sl-color-gray-4);
+		transition:
+			background-color 0.2s ease,
+			box-shadow 0.2s ease;
+	}
+
+	.chip.m3[aria-pressed='true'] {
+		padding-left: 0.5rem;
+		color: #fff;
+		background: var(--dorisha-pink);
+		box-shadow: none;
+	}
+
+	:global(.ripple) {
+		position: absolute;
+		border-radius: 50%;
+		background: currentColor;
+		opacity: 0.22;
+		transform: scale(0);
+		pointer-events: none;
+		animation: ripple-in 0.45s cubic-bezier(0.2, 0, 0, 1) forwards;
+	}
+
+	:global(.ripple.is-leaving) {
+		animation:
+			ripple-in 0.45s cubic-bezier(0.2, 0, 0, 1) forwards,
+			ripple-out 0.35s ease forwards;
+	}
+
+	@keyframes ripple-in {
+		to {
+			transform: scale(1);
+		}
+	}
+
+	@keyframes ripple-out {
+		to {
+			opacity: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.blob {
+			animation: none;
+		}
+
+		.chip.glass,
+		.chip.glass.is-pressed {
+			transition: background-color 0.2s ease;
+			transform: none;
+		}
+
+		:global(.ripple),
+		:global(.ripple.is-leaving) {
+			animation: ripple-out 0.4s ease forwards;
+			transform: scale(1);
+		}
+	}
+</style>
+
+<script>
+	for (const demo of document.querySelectorAll<HTMLElement>('[data-press-demo]')) {
+		for (const chip of demo.querySelectorAll<HTMLButtonElement>('.chip')) {
+			const release = () => {
+				chip.classList.remove('is-pressed')
+				for (const ripple of chip.querySelectorAll('.ripple:not(.is-leaving)')) {
+					ripple.classList.add('is-leaving')
+					// Long enough for the ripple to finish growing, then fade
+					setTimeout(() => ripple.remove(), 800)
+				}
+			}
+
+			chip.addEventListener('pointerdown', (event) => {
+				const bounds = chip.getBoundingClientRect()
+				const x = event.clientX - bounds.left
+				const y = event.clientY - bounds.top
+				chip.classList.add('is-pressed')
+				chip.style.setProperty('--x', `${x}px`)
+				chip.style.setProperty('--y', `${y}px`)
+
+				if (chip.classList.contains('m3')) {
+					// The ripple grows from the touch until it covers the chip's farthest corner
+					const radius = Math.hypot(Math.max(x, bounds.width - x), Math.max(y, bounds.height - y))
+					const ripple = document.createElement('span')
+					ripple.className = 'ripple'
+					ripple.style.width = ripple.style.height = `${radius * 2}px`
+					ripple.style.left = `${x - radius}px`
+					ripple.style.top = `${y - radius}px`
+					chip.append(ripple)
+				}
+			})
+
+			chip.addEventListener('pointermove', (event) => {
+				const bounds = chip.getBoundingClientRect()
+				chip.style.setProperty('--x', `${event.clientX - bounds.left}px`)
+				chip.style.setProperty('--y', `${event.clientY - bounds.top}px`)
+			})
+
+			for (const type of ['pointerup', 'pointerleave', 'pointercancel']) chip.addEventListener(type, release)
+
+			chip.addEventListener('click', () => {
+				chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') === 'true' ? 'false' : 'true')
+			})
+		}
+	}
+</script>

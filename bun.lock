@@ -24,7 +24,7 @@
     },
     "packages/dorisha": {
       "name": "dorisha",
-      "version": "0.4.2",
+      "version": "0.5.0",
       "dependencies": {
         "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
       },

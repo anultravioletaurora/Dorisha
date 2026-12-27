@@ -5,6 +5,8 @@
 /// Copyright © Marc Rousavy @ Margelo
 ///
 #include <Dorisha/private/Dorisha-Swift-Cxx-Umbrella.hpp>
+#include <NitroUIRendererAppleCxx/NitroUIRendererAppleCxx.h>
+#include <Dorisha/private/HybridDorishaRippleSpecSwift.hpp>
 #include <Dorisha/private/HybridDorishaSystemSpecSwift.hpp>
 
 #include <Dorisha/private/AccessibilitySettings-Swift.hpp>
@@ -12,6 +14,44 @@
 #include <NitroModules/SwiftResult.hpp>
 
 namespace margelo::nitro::dorisha::swift_bridge {
+  std__shared_ptr_margelo__nitro__renderer__HybridViewSpec_ create_std__shared_ptr_margelo__nitro__renderer__HybridViewSpec_(void* NON_NULL pointer) {
+    return margelo::nitro::renderer::swift_bridge::create_std__shared_ptr_margelo__nitro__renderer__HybridViewSpec_(pointer);
+  }
+
+  void* NON_NULL get_std__shared_ptr_margelo__nitro__renderer__HybridViewSpec_(const std::shared_ptr<HybridObject>& value) {
+    return margelo::nitro::renderer::swift_bridge::get_std__shared_ptr_margelo__nitro__renderer__HybridViewSpec_(value);
+  }
+
+  std__shared_ptr_margelo__nitro__renderer__HybridAnimatorSpec_ create_std__shared_ptr_margelo__nitro__renderer__HybridAnimatorSpec_(void* NON_NULL pointer) {
+    return margelo::nitro::renderer::swift_bridge::create_std__shared_ptr_margelo__nitro__renderer__HybridAnimatorSpec_(pointer);
+  }
+
+  void* NON_NULL get_std__shared_ptr_margelo__nitro__renderer__HybridAnimatorSpec_(const std::shared_ptr<HybridObject>& value) {
+    return margelo::nitro::renderer::swift_bridge::get_std__shared_ptr_margelo__nitro__renderer__HybridAnimatorSpec_(value);
+  }
+
+  std__shared_ptr_margelo__nitro__renderer__HybridGestureRecognizerSpec_ create_std__shared_ptr_margelo__nitro__renderer__HybridGestureRecognizerSpec_(void* NON_NULL pointer) {
+    return margelo::nitro::renderer::swift_bridge::create_std__shared_ptr_margelo__nitro__renderer__HybridGestureRecognizerSpec_(pointer);
+  }
+
+  void* NON_NULL get_std__shared_ptr_margelo__nitro__renderer__HybridGestureRecognizerSpec_(const std::shared_ptr<HybridObject>& value) {
+    return margelo::nitro::renderer::swift_bridge::get_std__shared_ptr_margelo__nitro__renderer__HybridGestureRecognizerSpec_(value);
+  }
+
+  std__shared_ptr_margelo__nitro__dorisha__HybridDorishaRippleSpec_ create_std__shared_ptr_margelo__nitro__dorisha__HybridDorishaRippleSpec_(void* NON_NULL pointer) {
+    return std::make_shared<margelo::nitro::dorisha::HybridDorishaRippleSpecSwift>(::Dorisha::HybridDorishaRippleSpec_cxx::fromUnsafe(pointer));
+  }
+
+  void* NON_NULL get_std__shared_ptr_margelo__nitro__dorisha__HybridDorishaRippleSpec_(const std::shared_ptr<HybridObject>& value) {
+    auto wrapper = std::dynamic_pointer_cast<margelo::nitro::dorisha::HybridDorishaRippleSpecSwift>(value);
+    if (!wrapper) throw std::runtime_error("HybridDorishaRippleSpec is not implemented in Swift");
+    return wrapper->getSwiftPart().toUnsafe();
+  }
+
+  std::shared_ptr<margelo::nitro::renderer::HybridViewSpecSwift> upcast_DorishaRipple_to_View(const std__shared_ptr_margelo__nitro__dorisha__HybridDorishaRippleSpec_& value) {
+    return value;
+  }
+
   std__shared_ptr_margelo__nitro__dorisha__HybridDorishaSystemSpec_ create_std__shared_ptr_margelo__nitro__dorisha__HybridDorishaSystemSpec_(void* NON_NULL pointer) {
     return std::make_shared<margelo::nitro::dorisha::HybridDorishaSystemSpecSwift>(::Dorisha::HybridDorishaSystemSpec_cxx::fromUnsafe(pointer));
   }

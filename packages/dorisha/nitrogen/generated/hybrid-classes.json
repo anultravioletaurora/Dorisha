@@ -17,6 +17,20 @@
         "language": "c++"
       }
     },
+    "DorishaRipple": {
+      "android": {
+        "implementation": {
+          "className": "HybridDorishaRipple"
+        },
+        "language": "kotlin"
+      },
+      "apple": {
+        "implementation": {
+          "className": "HybridDorishaRipple"
+        },
+        "language": "swift"
+      }
+    },
     "DorishaSystem": {
       "android": {
         "implementation": {

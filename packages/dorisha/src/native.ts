@@ -1,8 +1,11 @@
-import { Appearance } from 'nitro-ui-renderer'
+import { NitroModules } from 'nitro-core'
+import { Platform } from 'nitro-ui-core'
+import { Appearance, registerView, viewPropsSetters, type SharedViewProps } from 'nitro-ui-renderer'
 import type { ColorScheme } from './config'
 import type { ColorMath } from './color-math'
 import type { AccessibilitySettings } from './specs/AccessibilitySettings'
 import { DorishaColor } from './specs/DorishaColor.nitro'
+import { DorishaRipple } from './specs/DorishaRipple.nitro'
 import { DorishaSystem } from './specs/DorishaSystem.nitro'
 import { createSystem } from './system'
 
@@ -51,3 +54,34 @@ export function setPlatformColorScheme(chosen: ColorScheme | 'system', inUse: Co
 	Appearance.setColorScheme(chosen === 'system' ? 'auto' : chosen)
 	DorishaSystem.setStatusBarScheme(inUse)
 }
+
+/**
+ * Whether this device draws Material's touch ripple: Android, on a build that has Dorisha's native ripple. Apps that
+ * update their JavaScript over the air can reach builds from before Dorisha had it.
+ */
+export function getRippleSupport(): boolean {
+	rippleSupport ??= Platform.OS === 'android' && NitroModules.hasHybridClass('dorisha.DorishaRipple')
+	return rippleSupport
+}
+
+let rippleSupport: boolean | undefined
+
+/** Props for the native ripple view. */
+export interface RippleViewProps extends SharedViewProps {
+	/** The ripple's colour as `0xRRGGBBAA`, or `undefined` for the platform's. */
+	rippleColor?: number
+}
+
+declare module 'nitro-ui-renderer' {
+	interface ViewDefinitionMap {
+		DorishaRipple: { view: DorishaRipple; props: RippleViewProps }
+	}
+}
+
+/** A view that draws Material's touch ripple over its content on Android, clipped to its corner radius. */
+export const RippleView = registerView('DorishaRipple', () => new DorishaRipple(), {
+	...viewPropsSetters,
+	rippleColor: (view, color) => {
+		view.rippleColor = color
+	},
+})

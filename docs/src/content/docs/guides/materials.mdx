@@ -5,6 +5,11 @@ sidebar:
   order: 4
 ---
 
+import { Image } from 'astro:assets'
+import PressDemo from '../../../components/PressDemo.astro'
+import rippleHeld from '../../../assets/ripple-android-pressed.png'
+import rippleReleased from '../../../assets/ripple-android-rest.png'
+
 Glass is part of the theme, not a branch in every component. A theme declares named **materials** (`chrome`, `card`, `overlay`, `accent`, …), each describing what it looks like on each design system. `<Surface material='chrome'>` draws the best version the device can show.
 
 Each platform gets its own native design system, and the **newest** one: Liquid Glass on iOS, Material 3 Expressive on Android. A material names its role once, and each platform renders that role its own way.
@@ -69,10 +74,54 @@ If a material defines `glass` but not `material`, Dorisha derives the Material 3
 | `effect: 'regular'` with a `tint` | the container role for that tint (`primary` → `primaryContainer`, none → `surfaceContainer`) |
 | `effect: 'clear'` | `surfaceContainerLow` at reduced opacity, or `scrim` for full-screen overlays |
 | `tintAlpha` | how far up the container scale it sits (`Low` → `Highest`) |
-| `interactive: true` | a ripple, an M3 state layer and a press scale |
+| `interactive: true` | a touch ripple (see [Ripples](#ripples)) |
 | the depth glass draws itself | `elevation` 0–5 |
 | `cornerRadius` | an M3 Expressive shape token |
 | glass adapting text colour | the matching `on*` colour for text and icons |
+
+## Ripples
+
+Interactive glass grows and catches the light when you press it. Material 3's version of that is the touch ripple, so on Android Dorisha draws a native `RippleDrawable` over any surface whose material is interactive, clipped to the surface's own corners. The touch still goes to the gestures on and inside the surface: the ripple only shows it.
+
+<PressDemo />
+
+On a device, the example app's `accent` surface, an interactive glass material, ripples while it's held and gets its tap when released:
+
+<figure class="ripple-captures">
+	<Image src={rippleHeld} alt="The pink accent surface darkened by a ripple while it's held" />
+	<Image src={rippleReleased} alt="The accent surface after release, back to its colour, counting the tap" />
+	<figcaption>Held, then released, on Android 16</figcaption>
+</figure>
+
+A material ripples when its glass is `interactive`, unless its `material` tier says otherwise. Give the ripple a colour, or turn it off, there:
+
+```ts title="src/dorisha.ts"
+materials: (theme) => ({
+	// Interactive glass, so it ripples in the platform's colour
+	button: { glass: { interactive: true }, solid: {} },
+	// Ripples in the theme's text colour
+	chip: {
+		material: { ripple: { color: theme.color } },
+		solid: { borderColor: theme.border, borderWidth: 1 },
+	},
+	// Interactive glass on iOS, no ripple on Android
+	tab: {
+		glass: { interactive: true },
+		material: { ripple: false },
+		solid: {},
+	},
+}),```
+
+`<Surface>` draws the ripple for you. A component that branches on `useMaterial` finds `ripple` on the solid result wherever the device draws one, for example to drop a press scale the ripple replaces:
+
+```tsx
+const button = useMaterial('button')
+// Solid with no ripple: shrink on press instead
+const shrinks = button.kind === 'solid' && button.ripple === undefined
+const scale = shrinks ? 0.95 : undefined
+```
+
+The ripple is native, so a build only has it once its app includes this version of Dorisha. JavaScript sent over the air can reach older builds: `isRippleSupported` from `dorisha/material` is `false` on them, and on iOS, so check it before dropping another press effect.
 
 ## Theme-aware on every tier
 

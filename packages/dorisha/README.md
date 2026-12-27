@@ -68,7 +68,7 @@ declare module 'unistyles' {
 - **Settings** belong to your store. Dorisha reads the palette, appearance (`'system'` or a mode) and font family from it, and follows its changes. Change them there, and the whole app follows.
 - **The platform** follows the appearance too: the status bar shows dark icons on a light theme and light icons on a dark one, and native sheets, menus and alerts match, even when the device is set the other way. `light` and `dark` modes are what they say, and other modes are judged by their `background`. Name one with `colorSchemes: { sepia: 'light' }`, or opt out with `platformColorScheme: false`.
 - **Fonts** list faces by weight. Missing weights use the nearest declared one, as CSS does. `?dorisha-metrics` reads the font's ascent, descent and line gap when you build.
-- **Materials** name the roles surfaces play. Each one has a `solid` style, and optionally `glass`.
+- **Materials** name the roles surfaces play. Each one has a `solid` style, and optionally `glass` and a Material 3 `material` tier, such as `material: { ripple: true }`.
 
 ## Use
 
@@ -101,7 +101,7 @@ updatePalette('haze', (theme) => ({ ...theme, primary: '#ff066f' }))
 - Styles from `StyleSheet.create((theme) => …)` and `themed.*` switch natively when the theme changes, without rendering again. `useTheme()` readers render again.
 - `useFont(weight, italic)` returns a face of the family in use.
 - `lineBoxMetrics(fontSize, lineBox)` centres glyphs in a line box from the font's own metrics, as React Native and the web do. NitroUI's iOS labels otherwise put all the leading above the glyphs.
-- `<Surface material>` draws Liquid Glass on iOS 26 and later, and the material's `solid` style elsewhere. `useMaterial(name)` returns the same decision for components that branch themselves.
+- `<Surface material>` draws Liquid Glass on iOS 26 and later, and the material's `solid` style elsewhere. On Android, an interactive material shows presses with Material's native touch ripple. `useMaterial(name)` returns the same decision for components that branch themselves, and `isRippleSupported` says whether this build has the ripple.
 
 ## Accessibility
 
@@ -183,7 +183,7 @@ preload = ["dorisha/testing"]
 
 `getPlatformColorScheme()` returns what `DorishaProvider` last told the platform, such as `{ chosen: 'system', inUse: 'dark' }`, and `resetPlatformColorScheme()` forgets it.
 
-Dorisha's own suite covers font parsing, the bundler and Bun plugins, theme resolution, the provider and every hook (rendered with React), materials on glass and solid devices, every accessibility setting and contrast check, and the registered types (`bun run typecheck` compiles type-level tests). `bun test --coverage` enforces 95% line coverage.
+Dorisha's own suite covers font parsing, the bundler and Bun plugins, theme resolution, the provider and every hook (rendered with React), materials on glass, solid and ripple devices, every accessibility setting and contrast check, and the registered types (`bun run typecheck` compiles type-level tests). `bun test --coverage` enforces 95% line coverage.
 
 For types of `?dorisha-metrics` imports, add `/// <reference types="dorisha/env" />` to a declaration file.
 

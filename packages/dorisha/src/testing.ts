@@ -15,6 +15,7 @@ export const DEFAULT_ACCESSIBILITY_SETTINGS: AccessibilitySettings = Object.free
 })
 
 let settings: AccessibilitySettings = DEFAULT_ACCESSIBILITY_SETTINGS
+let rippleSupported = false
 let platformColorScheme: PlatformColorScheme | undefined
 const listeners = new Set<(settings: AccessibilitySettings) => void>()
 
@@ -36,6 +37,8 @@ mock.module(new URL('./native.ts', import.meta.url).pathname, () => ({
 		}
 	},
 	isReduceTransparencyEnabled: () => settings.reduceTransparency,
+	getRippleSupport: () => rippleSupported,
+	RippleView: () => null,
 	onReduceTransparencyChange: (listener: (enabled: boolean) => void) => {
 		let last = settings.reduceTransparency
 		const each = (next: AccessibilitySettings) => {
@@ -90,4 +93,14 @@ export function getPlatformColorScheme(): PlatformColorScheme | undefined {
 /** Forgets what `DorishaProvider` told the platform, so a test can check whether it says anything. */
 export function resetPlatformColorScheme(): void {
 	platformColorScheme = undefined
+}
+
+/**
+ * Simulates a device that draws Material's touch ripple, as an Android build with Dorisha's native ripple does.
+ * Devices don't draw it until you call this.
+ *
+ * @param supported Whether the device draws the ripple.
+ */
+export function setRippleSupported(supported: boolean): void {
+	rippleSupported = supported
 }

@@ -58,10 +58,30 @@ export interface GlassMaterial {
 	interactive?: boolean
 }
 
+/** Material's touch ripple, on Android. */
+export interface RippleMaterial {
+	/** The ripple's colour. Defaults to the platform's, Android's own `colorControlHighlight`. */
+	color?: ColorValue
+}
+
+/** How a material behaves on Android, as Material 3. */
+export interface Material3Tier {
+	/**
+	 * Shows presses with Material's touch ripple, clipped to the surface's corners. `true` uses the platform's colour.
+	 * Defaults to the glass tier's `interactive`.
+	 */
+	ripple?: boolean | RippleMaterial
+}
+
 /** A role a surface plays, and how it looks on each tier. Every material needs `solid`. */
 export interface Material {
 	/** The surface as Liquid Glass. Without it, the material is always `solid`. */
 	glass?: GlassMaterial
+	/**
+	 * The surface on Android, drawn over its `solid` style. Without it, Dorisha derives it from `glass`: interactive
+	 * glass gets a ripple.
+	 */
+	material?: Material3Tier
 	/** A style: what the surface looks like without glass. */
 	solid: Record<string, unknown>
 }
